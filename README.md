@@ -32,6 +32,8 @@ Each topic contains:
 |---|---|---|
 | [HTML](HTML.md) | 🚧 In progress | 37 |
 | [CSS](CSS.md) | 🚧 In progress | 45 |
+| [JavaScript](JavaScript.md) | 🚧 In progress | 32 |
+| [JavaScript Coding Problems](JavaScript-Coding-Problems.md) | 🚧 In progress | 20 |
 
 ## How to Use
 
