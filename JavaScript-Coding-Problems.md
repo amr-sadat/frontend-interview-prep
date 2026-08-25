@@ -9,6 +9,7 @@ This is a standalone set of the JS coding problems that show up most consistentl
 ## Table of Contents
 
 **🟢 Easy**
+
 1. [🟢 FizzBuzz](#1--fizzbuzz)
 2. [🟢 Reverse a string](#2--reverse-a-string)
 3. [🟢 Check if a string is a palindrome](#3--check-if-a-string-is-a-palindrome)
@@ -18,6 +19,7 @@ This is a standalone set of the JS coding problems that show up most consistentl
 7. [🟢 Find the longest word in a string](#7--find-the-longest-word-in-a-string)
 
 **🟡 Medium**
+
 8. [🟡 Two Sum](#8--two-sum)
 9. [🟡 Check for balanced parentheses/brackets](#9--check-for-balanced-parenthesesbrackets)
 10. [🟡 Group an array of objects by a key (`groupBy`)](#10--group-an-array-of-objects-by-a-key-groupby)
@@ -27,6 +29,7 @@ This is a standalone set of the JS coding problems that show up most consistentl
 14. [🟡 Implement `Array.prototype.flat(depth)` for arbitrary depth](#14--implement-arrayprototypeflatdepth-for-arbitrary-depth)
 
 **🔴 Advanced**
+
 15. [🔴 Implement your own `new` operator](#15--implement-your-own-new-operator)
 16. [🔴 Implement `instanceof` from scratch](#16--implement-instanceof-from-scratch)
 17. [🔴 Deep clone an object, handling circular references](#17--deep-clone-an-object-handling-circular-references)
