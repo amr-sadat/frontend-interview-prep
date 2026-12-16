@@ -1,47 +1,63 @@
-# 🚀 Most Popular JavaScript Coding Interview Problems
+# 🚀 JavaScript Coding Interview Problems
 
 > 🟢 Easy | 🟡 Medium | 🔴 Advanced
 
-This is a standalone set of the JS coding problems that show up most consistently across interview prep resources — the classic algorithm warm-ups (FizzBuzz, palindrome, anagram, Two Sum) alongside the "implement it from scratch" staples (custom `bind`, custom `new`, deep clone). It deliberately overlaps only lightly with a separate frontend-utility-focused coding doc (debounce/throttle/curry/flatten/`Promise.all` polyfills) — if you have that file too, these two together cover almost everything a JS coding round draws from.
+Hands-on JavaScript coding problems frequently asked in frontend and senior JS interviews — from warm-ups and array/object utilities to polyfills, async concurrency control, and DOM/runtime challenges. For conceptual and modern ECMAScript questions, see [JavaScript.md](JavaScript.md).
 
 ---
 
 ## Table of Contents
 
-**🟢 Easy**
+### 🟢 Easy (7)
 
-1. [🟢 FizzBuzz](#1--fizzbuzz)
-2. [🟢 Reverse a string](#2--reverse-a-string)
-3. [🟢 Check if a string is a palindrome](#3--check-if-a-string-is-a-palindrome)
-4. [🟢 Check if two strings are anagrams](#4--check-if-two-strings-are-anagrams)
-5. [🟢 Find the second-largest number in an array](#5--find-the-second-largest-number-in-an-array)
-6. [🟢 Remove duplicates from an array](#6--remove-duplicates-from-an-array)
-7. [🟢 Find the longest word in a string](#7--find-the-longest-word-in-a-string)
+- [🟢 P1 - FizzBuzz](#-p1-fizzbuzz)
+- [🟢 P2 - Check if a string is a palindrome (and two-pointer string reversal)](#-p2-check-if-a-string-is-a-palindrome-and-two-pointer-string-reversal)
+- [🟢 P3 - Check if two strings are anagrams](#-p3-check-if-two-strings-are-anagrams)
+- [🟢 P4 - Remove duplicates from an array](#-p4-remove-duplicates-from-an-array)
+- [🟢 P5 - Implement `sleep`, `once`, and `promisify`](#-p5-implement-sleep-once-and-promisify)
+- [🟢 P6 - Implement a `classnames` utility](#-p6-implement-a-classnames-utility)
+- [🟢 P7 - Chunk an array into groups of size `N`](#-p7-chunk-an-array-into-groups-of-size-n)
 
-**🟡 Medium**
+### 🟡 Medium (17)
 
-8. [🟡 Two Sum](#8--two-sum)
-9. [🟡 Check for balanced parentheses/brackets](#9--check-for-balanced-parenthesesbrackets)
-10. [🟡 Group an array of objects by a key (`groupBy`)](#10--group-an-array-of-objects-by-a-key-groupby)
-11. [🟡 Chunk an array into groups of size N](#11--chunk-an-array-into-groups-of-size-n)
-12. [🟡 Implement `Function.prototype.bind` from scratch](#12--implement-functionprototypebind-from-scratch)
-13. [🟡 Find the most frequently occurring element](#13--find-the-most-frequently-occurring-element)
-14. [🟡 Implement `Array.prototype.flat(depth)` for arbitrary depth](#14--implement-arrayprototypeflatdepth-for-arbitrary-depth)
+- [🟡 P8 - Two Sum](#-p8-two-sum)
+- [🟡 P9 - Check for balanced parentheses / brackets](#-p9-check-for-balanced-parentheses--brackets)
+- [🟡 P10 - Group an array of objects by a key (`groupBy`)](#-p10-group-an-array-of-objects-by-a-key-groupby)
+- [🟡 P11 - Find the most frequently occurring element](#-p11-find-the-most-frequently-occurring-element)
+- [🟡 P12 - Implement `Function.prototype.bind` from scratch](#-p12-implement-functionprototypebind-from-scratch)
+- [🟡 P13 - Implement `Array.prototype.map`, `filter`, and `reduce` from scratch](#-p13-implement-arrayprototypemap-filter-and-reduce-from-scratch)
+- [🟡 P14 - Implement `Array.prototype.flat(depth)` for arbitrary depth](#-p14-implement-arrayprototypeflatdepth-for-arbitrary-depth)
+- [🟡 P15 - Implement `debounce` (with `leading`, `trailing`, `cancel`, `flush`) and `throttle`](#-p15-implement-debounce-with-leading-trailing-cancel-flush-and-throttle)
+- [🟡 P16 - Implement `memoize` (with multi-argument object support)](#-p16-implement-memoize-with-multi-argument-object-support)
+- [🟡 P17 - Implement `curry`, infinite currying, and `pipe` / `compose`](#-p17-implement-curry-infinite-currying-and-pipe--compose)
+- [🟡 P18 - Implement `Promise.all`, `Promise.allSettled`, `Promise.any`, and `Promise.race` from scratch](#-p18-implement-promiseall-promiseallsettled-promiseany-and-promiserace-from-scratch)
+- [🟡 P19 - Implement an `EventEmitter` (`on`, `off`, `once`, `emit`)](#-p19-implement-an-eventemitter-on-off-once-emit)
+- [🟡 P20 - Implement an O(1) LRU (Least Recently Used) Cache](#-p20-implement-an-o1-lru-least-recently-used-cache)
+- [🟡 P21 - Implement Deep Equal (`isEqual`)](#-p21-implement-deep-equal-isequal)
+- [🟡 P22 - Implement Lodash-style `get(obj, path, defaultValue)` and `set(obj, path, value)`](#-p22-implement-lodash-style-getobj-path-defaultvalue-and-setobj-path-value)
+- [🟡 P23 - Flatten and unflatten nested object keys](#-p23-flatten-and-unflatten-nested-object-keys)
+- [🟡 P24 - Convert a flat array with `parentId` into a nested tree](#-p24-convert-a-flat-array-with-parentid-into-a-nested-tree)
 
-**🔴 Advanced**
+### 🔴 Advanced (10)
 
-15. [🔴 Implement your own `new` operator](#15--implement-your-own-new-operator)
-16. [🔴 Implement `instanceof` from scratch](#16--implement-instanceof-from-scratch)
-17. [🔴 Deep clone an object, handling circular references](#17--deep-clone-an-object-handling-circular-references)
-18. [🔴 Retry an async function with exponential backoff](#18--retry-an-async-function-with-exponential-backoff)
-19. [🔴 Implement a simple rate limiter](#19--implement-a-simple-rate-limiter)
-20. [🔴 Implement `Promise.race` from scratch](#20--implement-promiserace-from-scratch)
+- [🔴 P25 - Implement your own `new` operator](#-p25-implement-your-own-new-operator)
+- [🔴 P26 - Implement `instanceof` from scratch](#-p26-implement-instanceof-from-scratch)
+- [🔴 P27 - Deep clone an object, handling circular references](#-p27-deep-clone-an-object-handling-circular-references)
+- [🔴 P28 - Implement a `Promise` from scratch (`MyPromise`)](#-p28-implement-a-promise-from-scratch-mypromise)
+- [🔴 P29 - Implement a Promise Pool / Concurrency-Limited `mapAsync`](#-p29-implement-a-promise-pool--concurrency-limited-mapasync)
+- [🔴 P30 - Retry an async function with exponential backoff, jitter, and `shouldRetry`](#-p30-retry-an-async-function-with-exponential-backoff-jitter-and-shouldretry)
+- [🔴 P31 - Implement a cancelable / latest-only async wrapper (`takeLatest`)](#-p31-implement-a-cancelable--latest-only-async-wrapper-takelatest)
+- [🔴 P32 - Implement a Rate Limiter (Sliding Window & O(1) Token Bucket)](#-p32-implement-a-rate-limiter-sliding-window--o1-token-bucket)
+- [🔴 P33 - Render a Virtual DOM JSON tree & implement `getElementsByClassName`](#-p33-render-a-virtual-dom-json-tree--implement-getelementsbyclassname)
+- [🔴 P34 - Implement `JSON.stringify` from scratch](#-p34-implement-jsonstringify-from-scratch)
 
 ---
 
-## 1. 🟢 FizzBuzz
+## Coding Problems
 
-**Problem:** Print numbers 1 to `n`. Multiples of 3 → "Fizz". Multiples of 5 → "Buzz". Multiples of both → "FizzBuzz". Otherwise, the number itself.
+### 🟢 P1. FizzBuzz
+
+**Problem:** Return an array for numbers `1` to `n`. Multiples of 3 → `"Fizz"`, multiples of 5 → `"Buzz"`, multiples of both → `"FizzBuzz"`, otherwise the number as a string.
 
 **Answer:**
 ```javascript
@@ -51,7 +67,7 @@ function fizzBuzz(n) {
     let output = "";
     if (i % 3 === 0) output += "Fizz";
     if (i % 5 === 0) output += "Buzz";
-    result.push(output || String(i)); // falls back to the number if neither matched
+    result.push(output || String(i));
   }
   return result;
 }
@@ -60,309 +76,288 @@ fizzBuzz(15);
 // ['1','2','Fizz','4','Buzz','Fizz','7','8','Fizz','Buzz','11','Fizz','13','14','FizzBuzz']
 ```
 
-**Why this trivial-looking problem still gets asked:** it's not testing algorithmic ability — it's a filter for whether you can translate a simple spec into working code without freezing up. The one detail that separates a clean answer from a clunky one: **building the string incrementally** (`output += "Fizz"`, then `output += "Buzz"`) instead of writing four separate `if/else if` branches with `i % 15 === 0` as a special case. The incremental version naturally produces "FizzBuzz" for multiples of both without needing to special-case it — `15 % 3 === 0` and `15 % 5 === 0` are both true, so both strings get appended in order.
+**Why building the string incrementally is cleaner:** appending `"Fizz"` then `"Buzz"` naturally produces `"FizzBuzz"` for multiples of 15 without a special `i % 15 === 0` branch, and scales easily when the interviewer asks to make rules configurable:
 
-**Common follow-up:** "make it configurable" — accept a list of `[divisor, word]` pairs instead of hardcoding 3/5:
 ```javascript
 function fizzBuzzGeneric(n, rules = [[3, "Fizz"], [5, "Buzz"]]) {
-  const result = [];
-  for (let i = 1; i <= n; i++) {
-    const output = rules.reduce((acc, [divisor, word]) => acc + (i % divisor === 0 ? word : ""), "");
-    result.push(output || String(i));
-  }
-  return result;
+  return Array.from({ length: n }, (_, idx) => {
+    const i = idx + 1;
+    const output = rules.reduce((acc, [div, word]) => acc + (i % div === 0 ? word : ""), "");
+    return output || String(i);
+  });
 }
 ```
 
 ---
 
-## 2. 🟢 Reverse a string
+### 🟢 P2. Check if a string is a palindrome (and two-pointer string reversal)
 
-**Problem:** Given a string, return it reversed, without using `.split('').reverse().join('')` (the interviewer usually wants to see you can do it manually).
-
-**Answer:**
-```javascript
-// Manual, in-place-style approach using two pointers
-function reverseString(str) {
-  const chars = str.split("");
-  let left = 0;
-  let right = chars.length - 1;
-  while (left < right) {
-    [chars[left], chars[right]] = [chars[right], chars[left]]; // swap via array destructuring
-    left++;
-    right--;
-  }
-  return chars.join("");
-}
-
-reverseString("hello"); // 'olleh'
-```
-
-**Why the two-pointer version matters over the one-liner:** `split('').reverse().join('')` is fine in production code, but interviewers ask this specifically to see the two-pointer *technique* — swapping from both ends toward the middle — because that same pattern reappears in palindrome checks, array reversal, and in-place array manipulation generally. Showing you understand the mechanism, not just the shortcut, is the actual point.
-
-**Gotcha worth mentioning:** this approach breaks on multi-byte Unicode characters (emoji, some non-Latin scripts) that are represented as **surrogate pairs** — `"hello".split('')` splits on UTF-16 code units, not visual characters, so reversing can corrupt a surrogate pair into two invalid characters. The fix: `[...str]` (spread) or `Array.from(str)` iterates by Unicode code point instead of code unit, handling most (though not all — combined grapheme clusters like flag emoji are still tricky) multi-byte characters correctly.
-
----
-
-## 3. 🟢 Check if a string is a palindrome
-
-**Problem:** Return whether a string reads the same forwards and backwards, ignoring case and non-alphanumeric characters (the "ignoring punctuation" part is what usually separates a naive answer from a correct one).
+**Problem:** Determine whether a string reads the same forwards and backwards, ignoring case and non-alphanumeric characters.
 
 **Answer:**
 ```javascript
 function isPalindrome(str) {
-  const cleaned = str.toLowerCase().replace(/[^a-z0-9]/g, ""); // strip spaces, punctuation, casing
+  const cleaned = str.toLowerCase().replace(/[^a-z0-9]/g, "");
   let left = 0;
   let right = cleaned.length - 1;
+
   while (left < right) {
-    if (cleaned[left] !== cleaned[right]) return false;
+    if (cleaned[left] !== cleaned[right]) return false; // short-circuits on first mismatch
     left++;
     right--;
   }
   return true;
 }
 
-isPalindrome("racecar");                     // true
-isPalindrome("A man, a plan, a canal: Panama"); // true — punctuation/case ignored
-isPalindrome("hello");                        // false
+isPalindrome("racecar");                         // true
+isPalindrome("A man, a plan, a canal: Panama");  // true
+isPalindrome("hello");                           // false
 ```
 
-**Why two pointers instead of `cleaned === cleaned.split('').reverse().join('')`:** functionally identical result, but the two-pointer version can **short-circuit** — it returns `false` the instant it finds a mismatch, instead of always building a fully reversed copy of the string first. For a very long non-palindrome, that's a real (if usually minor) efficiency difference, and again demonstrates the technique rather than relying on built-ins.
+**Two-pointer technique & Unicode gotcha (also applies to reversing a string manually):**
+- Swapping or comparing from both ends (`left++`, `right--`) avoids allocating a reversed copy and short-circuits early.
+- **Unicode pitfall:** `str.split("")` splits on UTF-16 code units, corrupting surrogate pairs (emoji like `"👋"`). Use `[...str]` or `Array.from(str)` to iterate by code point, or `Intl.Segmenter` for full grapheme clusters (like family/flag emoji).
 
-**Common follow-up — "check if a string can be *rearranged* into a palindrome"** (a different, sneakier problem): a string can form a palindrome if and only if **at most one character has an odd count** — count character frequencies and check that constraint, rather than trying to check actual arrangements:
+**Common follow-up — can a string be *rearranged* into a palindrome?**
+A string can form a palindrome iff **at most one** character has an odd frequency:
 ```javascript
 function canFormPalindrome(str) {
-  const counts = {};
+  const odd = new Set();
   for (const ch of str.toLowerCase().replace(/[^a-z0-9]/g, "")) {
-    counts[ch] = (counts[ch] || 0) + 1;
+    odd.has(ch) ? odd.delete(ch) : odd.add(ch);
   }
-  const oddCounts = Object.values(counts).filter(c => c % 2 !== 0).length;
-  return oddCounts <= 1;
+  return odd.size <= 1;
 }
-canFormPalindrome("carrace"); // true — rearranges to 'racecar'
+canFormPalindrome("carrace"); // true ('racecar')
 ```
 
 ---
 
-## 4. 🟢 Check if two strings are anagrams
+### 🟢 P3. Check if two strings are anagrams
 
-**Problem:** Determine if two strings are anagrams of each other (same characters, same frequency, different order).
+**Problem:** Determine if two strings contain the exact same characters with the exact same frequencies, in any order.
 
-**Answer:**
+**Answer (O(n) frequency map — preferred over O(n log n) sorting):**
 ```javascript
 function isAnagram(a, b) {
-  const normalize = (str) =>
-    str.toLowerCase().replace(/[^a-z0-9]/g, "").split("").sort().join("");
-  return normalize(a) === normalize(b);
+  const cleanA = a.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const cleanB = b.toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (cleanA.length !== cleanB.length) return false; // fast early exit
+
+  const counts = new Map();
+  for (const ch of cleanA) counts.set(ch, (counts.get(ch) ?? 0) + 1);
+  for (const ch of cleanB) {
+    const remaining = counts.get(ch);
+    if (!remaining) return false;
+    counts.set(ch, remaining - 1);
+  }
+  return true;
 }
 
 isAnagram("listen", "silent"); // true
 isAnagram("hello", "world");   // false
 ```
 
-**Why this is the go-to answer, and its actual complexity:** sorting both strings and comparing is O(n log n) due to the sort — clean and easy to explain, and fine for the vast majority of interview-sized inputs.
-
-**The O(n) follow-up interviewers often want:** count character frequencies with a hash map instead of sorting — avoids the log n factor entirely:
-```javascript
-function isAnagramCounting(a, b) {
-  const cleanA = a.toLowerCase().replace(/[^a-z0-9]/g, "");
-  const cleanB = b.toLowerCase().replace(/[^a-z0-9]/g, "");
-  if (cleanA.length !== cleanB.length) return false; // early exit — different lengths can't match
-
-  const counts = {};
-  for (const ch of cleanA) counts[ch] = (counts[ch] || 0) + 1;
-  for (const ch of cleanB) {
-    if (!counts[ch]) return false; // character missing, or count already exhausted back to 0
-    counts[ch]--;
-  }
-  return true;
-}
-```
-**Interview tip:** mention the length-mismatch early exit and the O(n) vs O(n log n) trade-off proactively — being asked to optimize your own first answer is one of the most common live follow-ups for this exact problem.
+**Interview tip:** mention the sorting one-liner (`O(n log n)`) and immediately offer the `O(n)` frequency-map version above — optimizing from sort to hash map is the standard follow-up.
 
 ---
 
-## 5. 🟢 Find the second-largest number in an array
+### 🟢 P4. Remove duplicates from an array
 
-**Problem:** Return the second-largest distinct value in an array of numbers, in a single pass (not by sorting).
-
-**Answer:**
-```javascript
-function secondLargest(nums) {
-  let largest = -Infinity;
-  let second = -Infinity;
-  for (const n of nums) {
-    if (n > largest) {
-      second = largest; // the old largest becomes the new second-largest
-      largest = n;
-    } else if (n > second && n < largest) { // n < largest excludes duplicates of the max
-      second = n;
-    }
-  }
-  return second === -Infinity ? null : second; // null if no valid second-largest exists
-}
-
-secondLargest([3, 1, 4, 1, 5, 9, 2, 6]); // 6
-secondLargest([5, 5, 5]);                 // null — no distinct second value
-```
-
-**Why single-pass over `[...new Set(nums)].sort((a,b)=>b-a)[1]`:** the sort-based one-liner is O(n log n) and easy to write, but this is specifically an O(n) single-pass question — the point is tracking two running values simultaneously and correctly updating both when a new maximum is found (the trickiest line is `second = largest` happening *before* `largest = n`, not after).
-
-**Edge cases to name unprompted:** arrays with fewer than 2 distinct values (return `null` or throw, per the interviewer's preference — ask), and duplicate maximum values (`[5, 5, 5]` has no valid "second largest" even though the array has 3 elements) — the `n < largest` condition in the `else if` is specifically there to reject duplicates of the current max from being counted as the second-largest.
-
----
-
-## 6. 🟢 Remove duplicates from an array
-
-**Problem:** Return an array with duplicate values removed, preserving original order.
+**Problem:** Return a new array with duplicate values removed while preserving first-seen order.
 
 **Answer:**
 ```javascript
-// Modern, idiomatic — Set preserves insertion order
-function unique(arr) {
-  return [...new Set(arr)];
-}
+// Idiomatic O(n) — Set preserves insertion order
+const unique = (arr) => [...new Set(arr)];
 
-unique([1, 2, 2, 3, 1, 4]); // [1, 2, 3, 4]
-```
-
-**The manual version interviewers sometimes want** (to check you understand *why* `Set` works, not just that it exists):
-```javascript
-function uniqueManual(arr) {
+// Deduplicate objects by a key or selector function
+function uniqueBy(arr, keyFn) {
   const seen = new Set();
   const result = [];
   for (const item of arr) {
-    if (!seen.has(item)) {
-      seen.add(item);
+    const key = typeof keyFn === "function" ? keyFn(item) : item[keyFn];
+    if (!seen.has(key)) {
+      seen.add(key);
       result.push(item);
     }
   }
   return result;
 }
-```
-Both are O(n) — `Set` lookups (`has`/`add`) are O(1) average case, same as a hash map.
 
-**The gotcha worth raising proactively:** `Set` uses **`SameValueZero`** equality — this correctly treats `NaN` as equal to itself (`new Set([NaN, NaN]).size === 1`, unlike `NaN === NaN` which is `false`), but it does **not** deduplicate objects/arrays by structural equality — `[{a:1}, {a:1}]` stays as two elements, since `Set` compares object *references*, not contents. Deduplicating by object structure requires either `JSON.stringify` as a comparison key (with its own caveats — see the deep-clone question) or a custom equality check.
+unique([1, 2, 2, 3, 1, 4]); // [1, 2, 3, 4]
+uniqueBy([{ id: 1 }, { id: 2 }, { id: 1 }], "id"); // [{ id: 1 }, { id: 2 }]
+```
+
+**Gotcha to name:** `Set` uses **`SameValueZero`** equality — it treats `NaN` as equal to `NaN` (`new Set([NaN, NaN]).size === 1`), but compares objects by **reference**, not structure. For objects, use `uniqueBy` (or a structural key).
 
 ---
 
-## 7. 🟢 Find the longest word in a string
+### 🟢 P5. Implement `sleep`, `once`, and `promisify`
 
-**Problem:** Given a sentence, return the longest word. On a tie, return the first one that appears.
+**Problem:** Implement three staple JS utility functions frequently used as quick warm-ups.
 
 **Answer:**
 ```javascript
-function longestWord(sentence) {
-  return sentence
-    .split(/\s+/) // split on whitespace, handles multiple spaces between words
-    .reduce((longest, word) => (word.length > longest.length ? word : longest), "");
+// 1. sleep(ms) — resolves after ms milliseconds
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// 2. once(fn) — invokes fn at most once and caches its first return value
+function once(fn) {
+  let called = false;
+  let result;
+  return function (...args) {
+    if (!called) {
+      called = true;
+      result = fn.apply(this, args); // preserve `this`
+    }
+    return result;
+  };
 }
 
-longestWord("The quick brown fox jumps over the lazy dog"); // 'quick'
-```
-
-**Why `reduce` with a strict `>` comparison, not `>=`:** using `>=` instead of `>` would make the comparison prefer the *last* word of equal max length instead of the first — the strict `>` is what guarantees "first word wins ties," matching the problem's usual spec. This small detail (`>` vs `>=`) is a common place candidates get the tie-breaking behavior backwards without realizing it.
-
-**Follow-up — strip punctuation before comparing lengths:**
-```javascript
-function longestWordClean(sentence) {
-  return sentence
-    .split(/\s+/)
-    .map(w => w.replace(/[^a-zA-Z0-9]/g, "")) // strip trailing punctuation like "dog."
-    .reduce((longest, word) => (word.length > longest.length ? word : longest), "");
+// 3. promisify(fn) — wraps a Node-style (err, result) callback function into a Promise
+function promisify(fn) {
+  return function (...args) {
+    return new Promise((resolve, reject) => {
+      fn.call(this, ...args, (err, value) => {
+        if (err) return reject(err);
+        resolve(value);
+      });
+    });
+  };
 }
 ```
+
+**Detail interviewers check:** forwarding `this` via `.apply(this, args)` / `.call(this, ...)` so `once` and `promisify` still work when attached as object methods.
 
 ---
 
-## 8. 🟡 Two Sum
+### 🟢 P6. Implement a `classnames` utility
 
-**Problem:** Given an array of numbers and a target, return the indices of the two numbers that add up to the target. Assume exactly one solution exists.
+**Problem:** Implement `classNames(...args)` (like the popular `clsx` / `classnames` npm package) that joins truthy class names from strings, numbers, nested arrays, and `{ className: boolean }` objects.
 
 **Answer:**
+```javascript
+function classNames(...args) {
+  const classes = [];
+
+  for (const arg of args) {
+    if (!arg) continue; // skips false, null, undefined, "", 0, NaN
+
+    if (typeof arg === "string" || typeof arg === "number") {
+      classes.push(String(arg));
+    } else if (Array.isArray(arg)) {
+      const inner = classNames(...arg);
+      if (inner) classes.push(inner);
+    } else if (typeof arg === "object") {
+      for (const [key, value] of Object.entries(arg)) {
+        if (value) classes.push(key);
+      }
+    }
+  }
+
+  return classes.join(" ");
+}
+
+classNames("btn", ["btn-lg", { active: true, disabled: false }], null, { dark: 1 });
+// "btn btn-lg active dark"
+```
+
+**Why this is asked:** tests clean type discrimination, recursion on arbitrary array nesting, and handling falsy values without extra spaces.
+
+---
+
+### 🟢 P7. Chunk an array into groups of size `N`
+
+**Problem:** Split an array into sub-arrays of at most `size` elements.
+
+**Answer:**
+```javascript
+function chunk(arr, size) {
+  if (!Number.isInteger(size) || size <= 0) {
+    throw new RangeError("Chunk size must be a positive integer");
+  }
+  const result = [];
+  for (let i = 0; i < arr.length; i += size) {
+    result.push(arr.slice(i, i + size)); // slice clamps automatically on the last chunk
+  }
+  return result;
+}
+
+chunk([1, 2, 3, 4, 5, 6, 7], 3); // [[1, 2, 3], [4, 5, 6], [7]]
+```
+
+**Practical use case:** batching API requests (e.g., sending 100 IDs in chunks of 20 to respect rate limits or URL length caps) and client-side pagination.
+
+---
+
+### 🟡 P8. Two Sum
+
+**Problem:** Given an array of numbers and a `target`, return the indices of two numbers that add up to `target`.
+
+**Answer (O(n) time, O(n) space):**
 ```javascript
 function twoSum(nums, target) {
-  const seen = new Map(); // value -> index of previously seen numbers
+  const seen = new Map(); // value -> index
   for (let i = 0; i < nums.length; i++) {
     const complement = target - nums[i];
     if (seen.has(complement)) {
       return [seen.get(complement), i];
     }
-    seen.set(nums[i], i);
+    seen.set(nums[i], i); // insert AFTER checking so an element can't pair with itself
   }
-  return []; // no solution found
+  return [];
 }
 
-twoSum([2, 7, 11, 15], 9); // [0, 1] — nums[0] + nums[1] = 2 + 7 = 9
+twoSum([2, 7, 11, 15], 9); // [0, 1]
 ```
 
-**Why this is one of the most-asked coding questions across the entire industry, not just frontend:** it's the canonical example of trading space for time. The brute-force nested-loop approach is O(n²) — for each number, scan the rest of the array for its complement. The hash-map version above is O(n) time / O(n) space — as you iterate once, you check whether you've *already seen* the number that would complete the current one, storing each number's index as you go.
-
-**The detail that trips people up:** you check `seen.has(complement)` **before** adding the current number to the map, not after — otherwise a value could incorrectly pair with itself (e.g., target `4`, current number `2` — you don't want `2` to match against itself unless the array genuinely has two separate `2`s at different indices).
-
-**Common follow-up — "what if there are multiple valid pairs and you need all of them?"**
-```javascript
-function twoSumAll(nums, target) {
-  const seen = new Map();
-  const pairs = [];
-  for (let i = 0; i < nums.length; i++) {
-    const complement = target - nums[i];
-    if (seen.has(complement)) pairs.push([seen.get(complement), i]);
-    seen.set(nums[i], i); // overwrites — only tracks the MOST RECENT index per value
-  }
-  return pairs;
-}
-```
+**Key detail:** check `seen.has(complement)` **before** storing `nums[i]` so an element at index `i` can't accidentally match itself (e.g., `nums = [2, 5]`, `target = 4`).
 
 ---
 
-## 9. 🟡 Check for balanced parentheses/brackets
+### 🟡 P9. Check for balanced parentheses / brackets
 
-**Problem:** Given a string of brackets (`()[]{}`, possibly mixed with other characters), determine if every opening bracket has a matching closing bracket in the correct order.
+**Problem:** Determine whether every opening bracket (`(`, `[`, `{`) in a string is closed by the matching bracket in the correct order.
 
 **Answer:**
 ```javascript
 function isBalanced(str) {
   const pairs = { ")": "(", "]": "[", "}": "{" };
+  const openings = new Set(["(", "[", "{"]);
   const stack = [];
 
-  for (const char of str) {
-    if (char === "(" || char === "[" || char === "{") {
-      stack.push(char);
-    } else if (char === ")" || char === "]" || char === "}") {
-      if (stack.pop() !== pairs[char]) return false; // mismatched or nothing to pop
+  for (const ch of str) {
+    if (openings.has(ch)) {
+      stack.push(ch);
+    } else if (ch in pairs) {
+      if (stack.pop() !== pairs[ch]) return false;
     }
-    // any other character is ignored
   }
-
-  return stack.length === 0; // an unclosed opening bracket leaves the stack non-empty
+  return stack.length === 0; // catches unclosed openings like "((("
 }
 
 isBalanced("{[()()]}"); // true
-isBalanced("{[(])}");   // false — brackets close out of order
-isBalanced("(()");      // false — unclosed opening paren
+isBalanced("{[(])}");   // false
+isBalanced("(()");      // false
 ```
 
-**Why a stack is the correct data structure here (worth stating explicitly):** brackets nest in **LIFO order** — the *most recently opened* bracket must be the *next one closed*. A stack's `push`/`pop` naturally models exactly that constraint. Trying to solve this with counters (counting `(` vs `)`) fails on inputs like `")("`, which has equal counts but is clearly unbalanced — order matters, not just totals.
-
-**Two failure modes to check for explicitly, both of which the code above handles:**
-1. **A closing bracket with nothing to match** — `stack.pop()` on an empty stack returns `undefined`, which correctly fails the `!== pairs[char]` check.
-2. **Leftover opening brackets at the end** — the final `stack.length === 0` check catches strings like `"((("` that never got closed at all.
+**Why a stack:** nested brackets follow **LIFO** order — simple counters fail on `")("`.
 
 ---
 
-## 10. 🟡 Group an array of objects by a key (`groupBy`)
+### 🟡 P10. Group an array of objects by a key (`groupBy`)
 
-**Problem:** Given an array of objects, group them into an object keyed by some property (or a custom function of the element).
+**Problem:** Group items in an array into an object keyed by a property name or selector function.
 
 **Answer:**
 ```javascript
-function groupBy(arr, keyFn) {
+function groupBy(arr, keyOrFn) {
   return arr.reduce((groups, item) => {
-    const key = typeof keyFn === "function" ? keyFn(item) : item[keyFn];
-    (groups[key] ??= []).push(item); // ??= creates the array on first encounter of a key
+    const key = typeof keyOrFn === "function" ? keyOrFn(item) : item[keyOrFn];
+    (groups[key] ??= []).push(item);
     return groups;
-  }, {});
+  }, Object.create(null)); // null-prototype avoids collisions with "constructor", "toString", etc.
 }
 
 const people = [
@@ -372,114 +367,29 @@ const people = [
 ];
 
 groupBy(people, "age");
-// { 25: [{name:'Alice',age:25}, {name:'Carol',age:25}], 30: [{name:'Bob',age:30}] }
-
 groupBy(people, (p) => (p.age >= 30 ? "senior" : "junior"));
-// { junior: [Alice, Carol], senior: [Bob] }
 ```
 
-**Why accept both a string key AND a function:** matches the ergonomics of Lodash's `_.groupBy` (and the native `Object.groupBy`, added in ES2024) — a string is convenient for the common case (`groupBy(arr, 'age')`), but a function handles derived/computed grouping keys that don't correspond to a literal property (like the junior/senior bucketing above). Supporting both with one small `typeof` check is a good signal of API design thinking, not just algorithm correctness.
-
-**`??=` (logical nullish assignment) explained inline, since it's easy to skim past:** `(groups[key] ??= [])` means "if `groups[key]` is `null`/`undefined`, assign it `[]`; either way, evaluate to the (possibly just-created) array" — a compact way to write the common "initialize on first use" pattern without a separate `if (!groups[key])` check.
-
-**Note on the modern native alternative:** `Object.groupBy(arr, keyFn)` (ES2024) does exactly this natively now — worth mentioning you're aware of it, while still being able to implement it by hand, since interviewers are testing the underlying pattern (reduce + accumulator object), not whether you've memorized the newest API.
+**Modern note:** ES2024 added native **`Object.groupBy(arr, fn)`** and **`Map.groupBy(arr, fn)`** (also returning a null-prototype object for `Object.groupBy`). Mention it, while still implementing cleanly by hand.
 
 ---
 
-## 11. 🟡 Chunk an array into groups of size N
+### 🟡 P11. Find the most frequently occurring element
 
-**Problem:** Split an array into sub-arrays ("chunks") of a given maximum size.
-
-**Answer:**
-```javascript
-function chunk(arr, size) {
-  if (size <= 0) throw new Error("Chunk size must be positive");
-  const result = [];
-  for (let i = 0; i < arr.length; i += size) {
-    result.push(arr.slice(i, i + size)); // slice handles the final, possibly shorter, chunk automatically
-  }
-  return result;
-}
-
-chunk([1, 2, 3, 4, 5, 6, 7], 3); // [[1,2,3], [4,5,6], [7]]
-```
-
-**Why `slice` handles the edge case for free:** `arr.slice(i, i + size)` never throws or needs special-casing when `i + size` exceeds `arr.length` — `slice` simply clamps to the array's actual end, which is exactly why the last chunk (`[7]`) comes out shorter without any extra conditional logic.
-
-**The `reduce`-based one-liner version, if asked for something more compact:**
-```javascript
-const chunkReduce = (arr, size) =>
-  arr.reduce((chunks, item, i) => {
-    const chunkIndex = Math.floor(i / size);
-    (chunks[chunkIndex] ??= []).push(item);
-    return chunks;
-  }, []);
-```
-
-**Practical use case worth naming:** batching API requests (send 100 IDs in chunks of 20 to respect a rate limit or URL length cap), or paginating a large in-memory list for rendering — this is a genuinely common real-world utility, not just an academic exercise.
-
----
-
-## 12. 🟡 Implement `Function.prototype.bind` from scratch
-
-**Problem:** Implement your own version of `.bind()` — fixing `this` and optionally partial-applying leading arguments, without using the native `bind`.
-
-**Answer:**
-```javascript
-Function.prototype.myBind = function (context, ...boundArgs) {
-  const originalFn = this; // 'this' inside myBind is the function .myBind() was called on
-
-  return function (...callArgs) {
-    // Support being called with 'new' — if so, 'this' should be the new instance, not the bound context
-    const isNewCall = this instanceof boundFn;
-    return originalFn.apply(isNewCall ? this : context, [...boundArgs, ...callArgs]);
-  };
-
-  function boundFn() {} // placeholder used only for the instanceof check above — see note below
-};
-
-function greet(greeting, punctuation) {
-  return `${greeting}, ${this.name}${punctuation}`;
-}
-
-const user = { name: "Alice" };
-const boundGreet = greet.myBind(user, "Hello");
-boundGreet("!"); // 'Hello, Alice!'
-```
-
-**What this tests beyond "can you write a wrapper function":**
-- **Closures** — the returned function closes over `originalFn`, `context`, and `boundArgs` from the outer scope.
-- **Partial application** — arguments passed to `.myBind()` itself (`boundArgs`) are prepended to whatever arguments the bound function is later called with (`callArgs`), via `[...boundArgs, ...callArgs]`.
-- **Correct `this` forwarding** — `originalFn.apply(context, ...)`, not `originalFn.call(context, ...)`, since we're spreading an already-assembled array of arguments.
-
-**The `new` edge case above is a genuinely advanced detail, worth flagging as optional/bonus:** the real spec says a bound function, if called with `new`, should ignore the bound `this` and use the newly constructed object instead — the `isNewCall` check (a simplified approximation) is a nod to that behavior. Most interviewers are satisfied with the simpler version that omits this entirely:
-```javascript
-Function.prototype.myBindSimple = function (context, ...boundArgs) {
-  const originalFn = this;
-  return function (...callArgs) {
-    return originalFn.apply(context, [...boundArgs, ...callArgs]);
-  };
-};
-```
-**Lead with the simple version, then mention the `new`-interaction edge case exists** if you want to signal depth — implementing the simple version correctly and clearly is worth more than a half-correct attempt at the full spec.
-
----
-
-## 13. 🟡 Find the most frequently occurring element
-
-**Problem:** Given an array (or string), return the element that appears most often. On a tie, return whichever appeared first.
+**Problem:** Return the element that appears most often in an array. On a tie, return the one that reached the max count first.
 
 **Answer:**
 ```javascript
 function mostFrequent(arr) {
+  if (arr.length === 0) return undefined;
   const counts = new Map();
   let maxCount = 0;
   let result = arr[0];
 
   for (const item of arr) {
-    const count = (counts.get(item) || 0) + 1;
+    const count = (counts.get(item) ?? 0) + 1;
     counts.set(item, count);
-    if (count > maxCount) { // strict > preserves "first to reach the max" on ties
+    if (count > maxCount) { // strict > keeps the first element to reach maxCount
       maxCount = count;
       result = item;
     }
@@ -487,70 +397,729 @@ function mostFrequent(arr) {
   return result;
 }
 
-mostFrequent([1, 3, 2, 3, 4, 3, 2]); // 3 (appears 3 times)
-mostFrequent("aabbbcc".split(""));    // 'b'
+mostFrequent([1, 3, 2, 3, 4, 3, 2]); // 3
 ```
 
-**Why tracking `maxCount`/`result` inline during the single pass, instead of building the full frequency map first and then scanning it separately:** it's still O(n) either way, but the inline version avoids a second full pass over the map — a small but real efficiency habit worth mentioning, and it naturally produces "first element to reach the current max wins ties" behavior via the strict `>` check, same tie-breaking principle as the longest-word problem above.
-
-**Common follow-up — "return ALL elements tied for most frequent":**
+**Follow-up — return ALL elements tied for most frequent:**
 ```javascript
 function allMostFrequent(arr) {
+  if (arr.length === 0) return [];
   const counts = new Map();
-  for (const item of arr) counts.set(item, (counts.get(item) || 0) + 1);
-  const maxCount = Math.max(...counts.values());
-  return [...counts.entries()].filter(([, count]) => count === maxCount).map(([item]) => item);
+  let max = 0;
+  for (const item of arr) {
+    const c = (counts.get(item) ?? 0) + 1;
+    counts.set(item, c);
+    if (c > max) max = c;
+  }
+  return [...counts.entries()].filter(([, c]) => c === max).map(([k]) => k);
 }
 ```
 
 ---
 
-## 14. 🟡 Implement `Array.prototype.flat(depth)` for arbitrary depth
+### 🟡 P12. Implement `Function.prototype.bind` from scratch
 
-**Problem:** Flatten a nested array up to a given depth (default depth 1, matching the native method's default), without using the built-in `.flat()`.
+**Problem:** Implement `myBind(context, ...boundArgs)` replicating `Function.prototype.bind`, including partial application and `new` operator compatibility.
+
+**Answer:**
+```javascript
+Function.prototype.myBind = function (context, ...boundArgs) {
+  if (typeof this !== "function") {
+    throw new TypeError("myBind must be called on a function");
+  }
+  const originalFn = this;
+
+  function bound(...callArgs) {
+    // If invoked with `new`, ignore `context` and use the newly constructed `this`
+    const isNewCall = this instanceof bound;
+    return originalFn.apply(isNewCall ? this : context, [...boundArgs, ...callArgs]);
+  }
+
+  // Preserve the original prototype chain when `bound` is used as a constructor
+  if (originalFn.prototype) {
+    bound.prototype = Object.create(originalFn.prototype);
+  }
+
+  return bound;
+};
+
+function greet(greeting, punctuation) {
+  return `${greeting}, ${this.name}${punctuation}`;
+}
+const boundGreet = greet.myBind({ name: "Alice" }, "Hello");
+boundGreet("!"); // "Hello, Alice!"
+
+function Person(name, role) {
+  this.name = name;
+  this.role = role;
+}
+Person.prototype.say = function () { return `${this.name} (${this.role})`; };
+const BoundPerson = Person.myBind({}, "Bob");
+const p = new BoundPerson("Engineer");
+p.say();                // "Bob (Engineer)"
+p instanceof Person;    // true
+```
+
+**Interview tip:** start with the simple 4-line version (closure + `apply`), then add the `this instanceof bound` + `Object.create(originalFn.prototype)` handling for `new` calls — that's the exact detail senior interviewers look for.
+
+---
+
+### 🟡 P13. Implement `Array.prototype.map`, `filter`, and `reduce` from scratch
+
+**Problem:** Write spec-faithful polyfills for `map`, `filter`, and `reduce` (including sparse array holes and optional `initialValue` in `reduce`).
+
+**Answer:**
+```javascript
+Array.prototype.myMap = function (callback, thisArg) {
+  const result = new Array(this.length);
+  for (let i = 0; i < this.length; i++) {
+    if (i in this) { // skip sparse array holes, matching native spec
+      result[i] = callback.call(thisArg, this[i], i, this);
+    }
+  }
+  return result;
+};
+
+Array.prototype.myFilter = function (callback, thisArg) {
+  const result = [];
+  for (let i = 0; i < this.length; i++) {
+    if (i in this && callback.call(thisArg, this[i], i, this)) {
+      result.push(this[i]);
+    }
+  }
+  return result;
+};
+
+Array.prototype.myReduce = function (callback, initialValue) {
+  const hasInitial = arguments.length >= 2; // NOT `initialValue !== undefined`!
+  let acc = initialValue;
+  let startIndex = 0;
+
+  if (!hasInitial) {
+    // Find the first non-hole element
+    while (startIndex < this.length && !(startIndex in this)) startIndex++;
+    if (startIndex >= this.length) {
+      throw new TypeError("Reduce of empty array with no initial value");
+    }
+    acc = this[startIndex++];
+  }
+
+  for (let i = startIndex; i < this.length; i++) {
+    if (i in this) {
+      acc = callback(acc, this[i], i, this);
+    }
+  }
+  return acc;
+};
+```
+
+**Three edge cases that make this a senior answer:**
+1. Checking `arguments.length >= 2` (not `initialValue !== undefined`), because `undefined` is a valid explicit `initialValue`.
+2. Throwing a `TypeError` when reducing an empty array with no `initialValue`.
+3. Checking `i in this` to skip sparse holes (`[1, , 3]`).
+
+---
+
+### 🟡 P14. Implement `Array.prototype.flat(depth)` for arbitrary depth
+
+**Problem:** Flatten a nested array up to `depth` levels (default `1`, supports `Infinity`), skipping empty slots like native `.flat()`.
 
 **Answer:**
 ```javascript
 function customFlat(arr, depth = 1) {
-  if (depth <= 0) return arr.slice(); // depth exhausted — return a shallow copy, don't flatten further
-
-  return arr.reduce((acc, item) => {
-    if (Array.isArray(item)) {
-      acc.push(...customFlat(item, depth - 1)); // recurse with one less depth remaining
+  const result = [];
+  for (let i = 0; i < arr.length; i++) {
+    if (!(i in arr)) continue; // native Array.prototype.flat strips sparse holes
+    const item = arr[i];
+    if (Array.isArray(item) && depth > 0) {
+      result.push(...customFlat(item, depth - 1));
     } else {
-      acc.push(item);
+      result.push(item);
     }
-    return acc;
-  }, []);
+  }
+  return result;
 }
 
-customFlat([1, [2, [3, [4]]]]);        // [1, 2, [3, [4]]]  — default depth 1
-customFlat([1, [2, [3, [4]]]], 2);      // [1, 2, 3, [4]]
-customFlat([1, [2, [3, [4]]]], Infinity); // [1, 2, 3, 4] — fully flat
+customFlat([1, [2, [3, [4]]]]);            // [1, 2, [3, [4]]]
+customFlat([1, [2, [3, [4]]]], 2);         // [1, 2, 3, [4]]
+customFlat([1, [2, [3, [4]]]], Infinity);  // [1, 2, 3, 4]
+customFlat([1, , 3], 0);                   // [1, 3] (shallow copy, holes removed)
 ```
 
-**Why this is a different (and more general) problem than the plain "flatten an array" question:** the plain flatten problem always goes infinitely deep; this one specifically tests whether you correctly **thread a decrementing depth counter through the recursion** — the base case (`depth <= 0`) is what makes shallow, partial flattening actually work, rather than either "flatten everything" or "flatten nothing."
-
-**Edge case worth naming:** `depth = 0` should be a genuine no-op (return an equivalent but shallow-copied array, matching native `[].flat(0)` behavior) — the `arr.slice()` in the base case handles this correctly rather than accidentally mutating or returning the original reference.
+**Iterative alternative (avoids call-stack overflow on deeply nested arrays):** use an explicit stack of `[item, currentDepth]` pairs and `reverse()` at the end.
 
 ---
 
-## 15. 🔴 Implement your own `new` operator
+### 🟡 P15. Implement `debounce` (with `leading`, `trailing`, `cancel`, `flush`) and `throttle`
 
-**Problem:** Implement a function `myNew(Constructor, ...args)` that replicates what the `new` keyword does internally.
+**Problem:** Implement production-ready `debounce` (supporting `leading`, `trailing`, `.cancel()`, `.flush()`) and `throttle` (supporting trailing call so the final event isn't lost).
+
+**Answer:**
+```javascript
+function debounce(fn, delay, { leading = false, trailing = true } = {}) {
+  let timer = null;
+  let lastArgs = null;
+  let lastThis = null;
+
+  function invoke() {
+    const args = lastArgs;
+    const ctx = lastThis;
+    lastArgs = lastThis = null;
+    fn.apply(ctx, args);
+  }
+
+  function debounced(...args) {
+    const isFirstInBurst = timer === null;
+    lastArgs = args;
+    lastThis = this;
+
+    if (timer !== null) clearTimeout(timer);
+
+    timer = setTimeout(() => {
+      timer = null;
+      if (trailing && lastArgs !== null) invoke();
+    }, delay);
+
+    if (leading && isFirstInBurst) invoke();
+  }
+
+  debounced.cancel = () => {
+    if (timer !== null) clearTimeout(timer);
+    timer = lastArgs = lastThis = null;
+  };
+
+  debounced.flush = () => {
+    if (timer !== null) {
+      clearTimeout(timer);
+      timer = null;
+      if (lastArgs !== null) invoke();
+    }
+  };
+
+  return debounced;
+}
+
+// Throttle with trailing call (guarantees the final state after a burst is delivered)
+function throttle(fn, interval) {
+  let lastTime = 0;
+  let timer = null;
+  let lastArgs = null;
+  let lastThis = null;
+
+  return function (...args) {
+    const now = Date.now();
+    const remaining = interval - (now - lastTime);
+
+    if (remaining <= 0) {
+      if (timer) {
+        clearTimeout(timer);
+        timer = null;
+      }
+      lastTime = now;
+      fn.apply(this, args);
+    } else {
+      lastArgs = args;
+      lastThis = this;
+      if (!timer) {
+        timer = setTimeout(() => {
+          lastTime = Date.now();
+          timer = null;
+          fn.apply(lastThis, lastArgs);
+          lastArgs = lastThis = null;
+        }, remaining);
+      }
+    }
+  };
+}
+```
+
+**Why interviewers love the `.cancel()` / `.flush()` follow-up:** in SPAs, calling `debounced.cancel()` on component unmount prevents memory leaks and stale state updates; `.flush()` ensures pending saves run before page navigation.
+
+---
+
+### 🟡 P16. Implement `memoize` (with multi-argument object support)
+
+**Problem:** Implement a `memoize(fn, resolver)` helper that caches results of pure functions without relying on fragile `JSON.stringify` keys.
+
+**Answer:**
+```javascript
+// Clean version with optional custom key resolver (like Lodash's _.memoize)
+function memoize(fn, resolver) {
+  const cache = new Map();
+
+  function memoized(...args) {
+    const key = resolver ? resolver.apply(this, args) : args[0];
+    if (cache.has(key)) return cache.get(key);
+    const result = fn.apply(this, args);
+    cache.set(key, result);
+    return result;
+  }
+
+  memoized.cache = cache; // allows callers to clear() or inspect cache
+  return memoized;
+}
+
+// Multi-argument reference-equality memoize using a Map/WeakMap trie (handles objects cleanly!)
+const RESULT = Symbol("result");
+function memoizeArgs(fn) {
+  const root = new Map();
+  return function (...args) {
+    let node = root;
+    for (const arg of args) {
+      if (!node.has(arg)) node.set(arg, new Map());
+      node = node.get(arg);
+    }
+    if (node.has(RESULT)) return node.get(RESULT);
+    const res = fn.apply(this, args);
+    node.set(RESULT, res);
+    return res;
+  };
+}
+```
+
+**Why the trie approach beats `JSON.stringify(args)`:** it handles functions, symbols, `undefined`, `NaN` (`Map` uses `SameValueZero`), and circular object references without serialization cost or key collisions (`memoize(fn)(1, "2")` vs `memoize(fn)("1,2")`). For bounded memory, combine with an LRU cache (P20).
+
+---
+
+### 🟡 P17. Implement `curry`, infinite currying, and `pipe` / `compose`
+
+**Problem:** Implement generic `curry(fn, arity)`, infinite currying `sum(1)(2)(3)()`, and function composition helpers `pipe` and `compose`.
+
+**Answer:**
+```javascript
+// 1. Generic curry (explicit arity handles default/rest params where fn.length is unreliable)
+function curry(fn, arity = fn.length) {
+  return function curried(...args) {
+    if (args.length >= arity) {
+      return fn.apply(this, args);
+    }
+    return function (...nextArgs) {
+      return curried.apply(this, [...args, ...nextArgs]);
+    };
+  };
+}
+
+const sum3 = (a, b, c) => a + b + c;
+const cSum = curry(sum3);
+cSum(1)(2)(3);   // 6
+cSum(1, 2)(3);   // 6
+
+// 2. Infinite currying — invoke with no args to evaluate
+function sum(a) {
+  return function next(b) {
+    if (b === undefined) return a;
+    return sum(a + b);
+  };
+}
+sum(1)(2)(3)(4)(); // 10
+
+// 3. pipe (left-to-right) & compose (right-to-left)
+const pipe = (...fns) => (x) => fns.reduce((v, fn) => fn(v), x);
+const compose = (...fns) => (x) => fns.reduceRight((v, fn) => fn(v), x);
+
+const process = pipe(
+  (s) => s.trim(),
+  (s) => s.toLowerCase(),
+  (s) => s.replace(/\s+/g, "-")
+);
+process("  Hello World  "); // "hello-world"
+```
+
+---
+
+### 🟡 P18. Implement `Promise.all`, `Promise.allSettled`, `Promise.any`, and `Promise.race` from scratch
+
+**Problem:** Implement all four Promise combinators handling non-promise values, empty iterables, and input order preservation.
+
+**Answer:**
+```javascript
+function promiseAll(iterable) {
+  return new Promise((resolve, reject) => {
+    const items = Array.from(iterable);
+    if (items.length === 0) return resolve([]);
+
+    const results = new Array(items.length);
+    let completed = 0;
+
+    items.forEach((item, i) => {
+      Promise.resolve(item).then((val) => {
+        results[i] = val; // indexed assignment preserves input order
+        if (++completed === items.length) resolve(results);
+      }, reject); // fail-fast on first rejection
+    });
+  });
+}
+
+function promiseAllSettled(iterable) {
+  const items = Array.from(iterable);
+  return promiseAll(
+    items.map((item) =>
+      Promise.resolve(item).then(
+        (value) => ({ status: "fulfilled", value }),
+        (reason) => ({ status: "rejected", reason })
+      )
+    )
+  );
+}
+
+function promiseRace(iterable) {
+  return new Promise((resolve, reject) => {
+    // Empty iterable intentionally stays pending forever (matches spec)
+    for (const item of iterable) {
+      Promise.resolve(item).then(resolve, reject); // Promise settles at most once
+    }
+  });
+}
+
+function promiseAny(iterable) {
+  return new Promise((resolve, reject) => {
+    const items = Array.from(iterable);
+    if (items.length === 0) {
+      return reject(new AggregateError([], "All promises were rejected"));
+    }
+
+    const errors = new Array(items.length);
+    let rejected = 0;
+
+    items.forEach((item, i) => {
+      Promise.resolve(item).then(resolve, (err) => {
+        errors[i] = err;
+        if (++rejected === items.length) {
+          reject(new AggregateError(errors, "All promises were rejected"));
+        }
+      });
+    });
+  });
+}
+```
+
+**Spec details interviewers check:**
+1. Accepting any **iterable** (`Array.from(iterable)`), not just arrays.
+2. Wrapping every item with `Promise.resolve(item)` so plain values work.
+3. Empty input edge cases: `all([])` / `allSettled([])` → `[]`, `race([])` → never settles, `any([])` → rejects with `AggregateError`.
+
+---
+
+### 🟡 P19. Implement an `EventEmitter` (`on`, `off`, `once`, `emit`)
+
+**Problem:** Build an `EventEmitter` class supporting `on`, `off`, `once`, `emit`, and an unsubscribe handle returned from `on`/`once`.
+
+**Answer:**
+```javascript
+class EventEmitter {
+  #events = new Map();
+
+  on(eventName, listener) {
+    if (!this.#events.has(eventName)) {
+      this.#events.set(eventName, []);
+    }
+    this.#events.get(eventName).push(listener);
+    return { unsubscribe: () => this.off(eventName, listener) };
+  }
+
+  once(eventName, listener) {
+    const wrapper = (...args) => {
+      this.off(eventName, wrapper);
+      listener(...args);
+    };
+    wrapper._original = listener; // allows off(eventName, listener) before it fires
+    return this.on(eventName, wrapper);
+  }
+
+  off(eventName, listener) {
+    const listeners = this.#events.get(eventName);
+    if (!listeners) return;
+
+    const idx = listeners.findIndex((fn) => fn === listener || fn._original === listener);
+    if (idx !== -1) listeners.splice(idx, 1);
+    if (listeners.length === 0) this.#events.delete(eventName); // prevent empty-key memory leak
+  }
+
+  emit(eventName, ...args) {
+    const listeners = this.#events.get(eventName);
+    if (!listeners || listeners.length === 0) return false;
+
+    // Iterate over a snapshot so removing a listener (e.g. `once`) during emit doesn't skip the next one!
+    for (const listener of [...listeners]) {
+      listener(...args);
+    }
+    return true;
+  }
+}
+
+const emitter = new EventEmitter();
+const sub = emitter.on("msg", (text) => console.log("A:", text));
+emitter.once("msg", (text) => console.log("B (once):", text));
+emitter.emit("msg", "hi"); // A: hi, B (once): hi
+sub.unsubscribe();
+emitter.emit("msg", "again"); // nothing logged
+```
+
+**Two subtle bugs this avoids:**
+1. Iterating `[...listeners]` (a snapshot) inside `emit` so a `once` listener calling `off()` mid-loop doesn't shift indices and skip the next listener.
+2. Deleting the `Map` key when its listener array becomes empty, preventing memory leaks for dynamic event names.
+
+---
+
+### 🟡 P20. Implement an O(1) LRU (Least Recently Used) Cache
+
+**Problem:** Design an `LRUCache(capacity)` with **O(1)** `get(key)` and `put(key, value)` operations, evicting the least recently used entry when full.
+
+**Answer:**
+```javascript
+class LRUCache {
+  #capacity;
+  #cache = new Map(); // JS Map preserves insertion order: oldest first, newest last
+
+  constructor(capacity) {
+    if (capacity <= 0) throw new RangeError("Capacity must be positive");
+    this.#capacity = capacity;
+  }
+
+  get(key) {
+    if (!this.#cache.has(key)) return -1;
+    const value = this.#cache.get(key);
+    // Refresh recency: delete and re-insert at the end in O(1)
+    this.#cache.delete(key);
+    this.#cache.set(key, value);
+    return value;
+  }
+
+  put(key, value) {
+    if (this.#cache.has(key)) {
+      this.#cache.delete(key); // move to most-recent position
+    } else if (this.#cache.size >= this.#capacity) {
+      // First key from .keys() is always the least recently used
+      const oldestKey = this.#cache.keys().next().value;
+      this.#cache.delete(oldestKey);
+    }
+    this.#cache.set(key, value);
+  }
+}
+
+const lru = new LRUCache(2);
+lru.put("a", 1);
+lru.put("b", 2);
+lru.get("a");     // 1 — 'a' is now most recent, 'b' is oldest
+lru.put("c", 3);  // evicts 'b'
+lru.get("b");     // -1
+```
+
+**Why JS `Map` achieves O(1) without a manual doubly linked list:** ECMAScript guarantees `Map` preserves insertion order and supports O(1) average `get`, `set`, `delete`, and first-element iteration (`keys().next()`). Mention that in languages without an ordered hash map (or if asked to avoid `Map` ordering tricks), you combine a hash map with a doubly linked list.
+
+---
+
+### 🟡 P21. Implement Deep Equal (`isEqual`)
+
+**Problem:** Compare two values for deep structural equality — handling `NaN`, arrays vs plain objects, `Date`, `RegExp`, and circular references.
+
+**Answer:**
+```javascript
+function isEqual(a, b, seen = new WeakMap()) {
+  // Handles identical references, primitives, and NaN === NaN (via Object.is)
+  if (Object.is(a, b)) return true;
+
+  if (a === null || b === null || typeof a !== "object" || typeof b !== "object") {
+    return false;
+  }
+
+  // Distinguish arrays from plain objects
+  if (Array.isArray(a) !== Array.isArray(b)) return false;
+
+  // Built-in value types
+  if (a instanceof Date && b instanceof Date) return a.getTime() === b.getTime();
+  if (a instanceof RegExp && b instanceof RegExp) return a.source === b.source && a.flags === b.flags;
+  if (Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)) return false;
+
+  // Cycle guard: if we already paired `a` with `b`, assume equal for this branch
+  if (seen.get(a) === b) return true;
+  seen.set(a, b);
+
+  const keysA = Object.keys(a);
+  const keysB = Object.keys(b);
+  if (keysA.length !== keysB.length) return false;
+
+  for (const key of keysA) {
+    if (!Object.hasOwn(b, key)) return false; // distinguishes { a: undefined } from {}
+    if (!isEqual(a[key], b[key], seen)) return false;
+  }
+  return true;
+}
+
+isEqual({ a: [1, NaN], b: new Date(0) }, { a: [1, NaN], b: new Date(0) }); // true
+isEqual({ a: undefined }, { b: undefined }); // false (caught by Object.hasOwn)
+```
+
+**Subtle edge case:** `{ a: undefined }` vs `{ b: undefined }` have the same key count (`1`), and `b["a"]` is `undefined`, so without `Object.hasOwn(b, key)` a naive check returns `true`!
+
+---
+
+### 🟡 P22. Implement Lodash-style `get(obj, path, defaultValue)` and `set(obj, path, value)`
+
+**Problem:** Safely read or write a deeply nested property using dot/bracket paths like `"a.b[0].c"` or `["a", "b", 0, "c"]`.
+
+**Answer:**
+```javascript
+function parsePath(path) {
+  if (Array.isArray(path)) return path.map(String);
+  // Matches non-empty segments separated by dots or brackets (handles 'a.b[0].c' and "a['x.y']")
+  return path
+    .replace(/\[(['"]?)([^[\]'"]+)\1\]/g, ".$2")
+    .split(".")
+    .filter(Boolean);
+}
+
+function get(obj, path, defaultValue) {
+  const keys = parsePath(path);
+  let current = obj;
+
+  for (const key of keys) {
+    if (current == null) return defaultValue;
+    current = current[key];
+  }
+  return current === undefined ? defaultValue : current;
+}
+
+function set(obj, path, value) {
+  const keys = parsePath(path);
+  let current = obj;
+
+  for (let i = 0; i < keys.length; i++) {
+    const key = keys[i];
+    if (key === "__proto__" || key === "constructor" || key === "prototype") {
+      throw new Error("Blocked prototype pollution attempt");
+    }
+    if (i === keys.length - 1) {
+      current[key] = value;
+    } else {
+      if (current[key] == null || typeof current[key] !== "object") {
+        // Create an array if the next key is a non-negative integer index, else an object
+        current[key] = /^\d+$/.test(keys[i + 1]) ? [] : {};
+      }
+      current = current[key];
+    }
+  }
+  return obj;
+}
+
+const data = { a: { b: [{ c: 42 }] } };
+get(data, "a.b[0].c");           // 42
+get(data, "a.b[1].c", "none");   // "none"
+set({}, "users[0].name", "Ada"); // { users: [{ name: "Ada" }] }
+```
+
+**Security detail interviewers love:** guarding against `__proto__` / `constructor` / `prototype` in `set()` prevents **prototype pollution**.
+
+---
+
+### 🟡 P23. Flatten and unflatten nested object keys
+
+**Problem:** Convert `{ a: { b: 1, c: [2, 3] } }` into `{ "a.b": 1, "a.c.0": 2, "a.c.1": 3 }`, and implement the reverse.
+
+**Answer:**
+```javascript
+function flattenObject(obj, prefix = "", result = {}) {
+  for (const [key, value] of Object.entries(obj)) {
+    const nextKey = prefix ? `${prefix}.${key}` : key;
+    if (value !== null && typeof value === "object" && !(value instanceof Date)) {
+      if (Object.keys(value).length === 0) {
+        result[nextKey] = value; // preserve empty {} or []
+      } else {
+        flattenObject(value, nextKey, result);
+      }
+    } else {
+      result[nextKey] = value;
+    }
+  }
+  return result;
+}
+
+function unflattenObject(flat) {
+  const result = {};
+  for (const [path, value] of Object.entries(flat)) {
+    const keys = path.split(".");
+    let cur = result;
+    for (let i = 0; i < keys.length - 1; i++) {
+      const key = keys[i];
+      if (!(key in cur)) {
+        cur[key] = /^\d+$/.test(keys[i + 1]) ? [] : {};
+      }
+      cur = cur[key];
+    }
+    cur[keys.at(-1)] = value;
+  }
+  return result;
+}
+
+const flat = flattenObject({ user: { name: "Ada", scores: [10, 20] } });
+// { "user.name": "Ada", "user.scores.0": 10, "user.scores.1": 20 }
+unflattenObject(flat);
+// { user: { name: "Ada", scores: [10, 20] } }
+```
+
+---
+
+### 🟡 P24. Convert a flat array with `parentId` into a nested tree
+
+**Problem:** Given a flat list of nodes `{ id, parentId, ... }` (in arbitrary order — children may appear before parents), build a nested tree with `children: []` in **O(n)** time.
+
+**Answer:**
+```javascript
+function buildTree(items) {
+  const byId = new Map();
+  const roots = [];
+
+  // Pass 1: clone each item with an empty children array and index by id
+  for (const item of items) {
+    byId.set(item.id, { ...item, children: [] });
+  }
+
+  // Pass 2: link each node to its parent (or roots if top-level)
+  for (const node of byId.values()) {
+    if (node.parentId == null) {
+      roots.push(node);
+    } else {
+      const parent = byId.get(node.parentId);
+      if (parent) parent.children.push(node);
+      else roots.push(node); // orphan handling (ask interviewer: drop or promote to root?)
+    }
+  }
+
+  return roots;
+}
+
+buildTree([
+  { id: 3, parentId: 2, name: "Leaf" },
+  { id: 1, parentId: null, name: "Root" },
+  { id: 2, parentId: 1, name: "Branch" },
+]);
+// [{ id: 1, ..., children: [{ id: 2, ..., children: [{ id: 3, ..., children: [] }] }] }]
+```
+
+**Why two passes (O(n)) instead of recursive `items.filter()` (O(n²)):** works regardless of input order, doesn't mutate the input array, and handles deep trees without risking stack overflow.
+
+---
+
+### 🔴 P25. Implement your own `new` operator
+
+**Problem:** Implement `myNew(Constructor, ...args)` replicating what the `new` keyword does internally.
 
 **Answer:**
 ```javascript
 function myNew(Constructor, ...args) {
-  // 1. Create a new plain object, linked to the constructor's prototype
-  const obj = Object.create(Constructor.prototype);
+  if (typeof Constructor !== "function") {
+    throw new TypeError(`${Constructor} is not a constructor`);
+  }
 
-  // 2. Call the constructor with 'this' bound to the new object
-  const result = Constructor.apply(obj, args);
+  // 1. Create a new object linked to Constructor.prototype
+  const instance = Object.create(Constructor.prototype);
 
-  // 3. If the constructor explicitly returned an OBJECT, use that instead of 'obj'
-  //    (this matches real 'new' semantics — returning a primitive from a constructor is ignored)
-  return result !== null && typeof result === "object" ? result : obj;
+  // 2. Execute Constructor with `this` bound to the new object
+  const result = Constructor.apply(instance, args);
+
+  // 3. If Constructor explicitly returns an object OR function, use it; otherwise return `instance`
+  const isObjectOrFn = (typeof result === "object" && result !== null) || typeof result === "function";
+  return isObjectOrFn ? result : instance;
 }
 
 function Person(name) {
@@ -559,220 +1128,470 @@ function Person(name) {
 Person.prototype.greet = function () { return `Hi, I'm ${this.name}`; };
 
 const p = myNew(Person, "Alice");
-p.greet();               // "Hi, I'm Alice"
-p instanceof Person;     // true — the prototype chain is correctly wired up
+p.greet();           // "Hi, I'm Alice"
+p instanceof Person; // true
 ```
 
-**The four steps `new` actually performs internally, which this implementation is deliberately structured to mirror:**
-1. Create a brand-new empty object.
-2. Link that object's `[[Prototype]]` to the constructor function's `.prototype` property (`Object.create(Constructor.prototype)` does exactly this).
-3. Execute the constructor function with `this` bound to the new object.
-4. Return the new object — **unless** the constructor explicitly returned its own object (in which case that object wins instead; returning a primitive like a string or number from a constructor is silently ignored by real `new`, which is why step 3 checks `typeof result === "object"` specifically).
-
-**Why step 4's object-vs-primitive check is the detail that separates a correct answer from an almost-correct one:** many first attempts either always return `obj` (ignoring the case where the constructor returns its own object) or always return whatever the constructor returned (breaking for constructors that return `undefined`, which is the overwhelmingly common case). Getting this exactly right is what interviewers are specifically listening for.
+**Edge case many implementations miss:** returning a **function** from a constructor also overrides `instance` in real JS (`typeof fn === "function"`, not `"object"`), while returning a primitive (`42`, `"hi"`, `null`) is ignored.
 
 ---
 
-## 16. 🔴 Implement `instanceof` from scratch
+### 🔴 P26. Implement `instanceof` from scratch
 
-**Problem:** Implement `myInstanceof(obj, Constructor)`, replicating the `instanceof` operator's prototype-chain walk.
+**Problem:** Implement `myInstanceof(value, Constructor)` replicating the `instanceof` operator.
 
 **Answer:**
 ```javascript
-function myInstanceof(obj, Constructor) {
-  if (typeof obj !== "object" || obj === null) return false; // primitives are never instances of anything
+function myInstanceof(value, Constructor) {
+  if (typeof Constructor !== "function") {
+    throw new TypeError("Right-hand side of instanceof is not callable");
+  }
 
-  let proto = Object.getPrototypeOf(obj);
+  // Respect custom Symbol.hasInstance if defined (e.g., static [Symbol.hasInstance](x))
+  if (typeof Constructor[Symbol.hasInstance] === "function" && Constructor[Symbol.hasInstance] !== Function.prototype[Symbol.hasInstance]) {
+    return Boolean(Constructor[Symbol.hasInstance](value));
+  }
+
+  // Primitives (including null) are never instances — but functions ARE objects!
+  if (value === null || (typeof value !== "object" && typeof value !== "function")) {
+    return false;
+  }
+
   const target = Constructor.prototype;
+  let proto = Object.getPrototypeOf(value);
 
   while (proto !== null) {
-    if (proto === target) return true; // found the constructor's prototype somewhere up the chain
-    proto = Object.getPrototypeOf(proto); // walk one level further up
+    if (proto === target) return true;
+    proto = Object.getPrototypeOf(proto);
   }
-  return false; // reached the end of the chain (null) without finding a match
+  return false;
 }
 
-class Animal {}
-class Dog extends Animal {}
-const d = new Dog();
-
-myInstanceof(d, Dog);    // true
-myInstanceof(d, Animal); // true — walks past Dog.prototype to find Animal.prototype up the chain
-myInstanceof(d, Array);  // false
+myInstanceof(() => {}, Function); // true!
+myInstanceof([], Array);          // true
+myInstanceof("hi", String);       // false (primitive string)
 ```
 
-**What `instanceof` is actually checking, which this makes explicit:** it does **not** check the constructor's *name* or check `obj.constructor === Constructor` (a common but incorrect assumption) — it walks `obj`'s prototype chain (`Object.getPrototypeOf` repeatedly) looking for whether `Constructor.prototype` appears anywhere in that chain. This is exactly why `instanceof` correctly reports `true` for a subclass instance against a parent class (`d instanceof Animal`) — inheritance via `extends` works by chaining prototypes, so `Animal.prototype` genuinely does appear further up `d`'s chain.
-
-**Why this breaks across realms/iframes (worth mentioning as a known limitation, matching the real operator's behavior):** each iframe/worker has its own global objects, including its own `Array.prototype` — an array created in one iframe will correctly walk its *own* realm's prototype chain, but will never match `Constructor.prototype` from a *different* realm's `Array`, since they're different object references even though they represent conceptually "the same" built-in. This is a real `instanceof` limitation, not a bug in this implementation — `Array.isArray()` exists specifically to sidestep this problem for arrays.
+**Two details that catch candidates out:**
+1. Allowing `typeof value === "function"` so `myInstanceof(fn, Function)` and `myInstanceof(fn, Object)` return `true`.
+2. Knowing `instanceof` breaks across iframes/realms (different `Array.prototype` references), which is why `Array.isArray()` and ES2026 `Error.isError()` exist.
 
 ---
 
-## 17. 🔴 Deep clone an object, handling circular references
+### 🔴 P27. Deep clone an object, handling circular references
 
-**Problem:** Implement `deepClone(obj)` that correctly handles nested objects/arrays AND objects that reference themselves (directly or indirectly) — without stack-overflowing or infinite-looping.
+**Problem:** Implement `deepClone(value)` supporting nested objects/arrays, `Date`, `RegExp`, `Map`, `Set`, symbol keys, and circular references without infinite recursion.
 
 **Answer:**
 ```javascript
 function deepClone(value, seen = new WeakMap()) {
-  if (value === null || typeof value !== "object") return value; // primitives: return as-is
+  if (value === null || typeof value !== "object") return value;
+  if (seen.has(value)) return seen.get(value); // breaks circular references
 
-  if (seen.has(value)) return seen.get(value); // already cloned this exact object — reuse the clone
+  if (value instanceof Date) return new Date(value.getTime());
+  if (value instanceof RegExp) return new RegExp(value.source, value.flags);
 
-  let clone;
-  if (Array.isArray(value)) {
-    clone = [];
-  } else if (value instanceof Date) {
-    clone = new Date(value.getTime());
-    seen.set(value, clone);
-    return clone; // Date has no enumerable own keys to iterate — clone and return immediately
-  } else if (value instanceof Map) {
-    clone = new Map();
+  if (value instanceof Map) {
+    const clone = new Map();
     seen.set(value, clone);
     value.forEach((v, k) => clone.set(deepClone(k, seen), deepClone(v, seen)));
     return clone;
-  } else {
-    clone = {};
   }
 
-  seen.set(value, clone); // register BEFORE recursing — this is what breaks the circular loop
+  if (value instanceof Set) {
+    const clone = new Set();
+    seen.set(value, clone);
+    value.forEach((v) => clone.add(deepClone(v, seen)));
+    return clone;
+  }
 
-  for (const key of Object.keys(value)) {
+  const clone = Array.isArray(value) ? [] : Object.create(Object.getPrototypeOf(value));
+  seen.set(value, clone); // register BEFORE recursing!
+
+  for (const key of Reflect.ownKeys(value)) { // includes string AND Symbol keys
     clone[key] = deepClone(value[key], seen);
   }
   return clone;
 }
 
-const obj = { name: "Alice" };
-obj.self = obj; // circular reference
-
-const cloned = deepClone(obj);
-cloned.self === cloned; // true — the clone correctly points to ITSELF, not the original
-cloned !== obj;          // true — genuinely a separate object
+const a = { name: "Alice" };
+a.self = a;
+const b = deepClone(a);
+b.self === b && b !== a; // true
 ```
 
-**The mechanism that makes circular references work, which is the entire point of this question:** a `WeakMap` (`seen`) maps each **original** object to its **already-created clone**. Critically, the clone is registered in `seen` **before** its properties are recursively cloned — so when the recursion loops back around to the same original object (because it references itself), `seen.has(value)` is now `true`, and the *already-in-progress* clone is returned instead of recursing infinitely.
-
-**Why `WeakMap` specifically, not a plain `Map` or array:** `WeakMap` keys are weakly held — if the original object being cloned has no other references once cloning finishes, both the original and the `seen` map entry can be garbage collected. A regular `Map` would hold a strong reference to every object ever cloned for the lifetime of the `seen` map, which is a memory leak risk in long-running processes that call `deepClone` repeatedly.
-
-**Explicitly name what's still missing, since a truly complete version is a lot of code:** this handles the two most commonly-tested types (`Date`, `Map`) beyond plain objects/arrays, but a fully general version would also need `Set`, `RegExp`, `ArrayBuffer`/typed arrays, and would need to decide what to do with functions and Symbols (usually: skip them, since they generally shouldn't be "cloned"). For production code, prefer the native `structuredClone()` — it handles all of this correctly out of the box; implementing it by hand is specifically an exercise in understanding *why* circular references are hard, not a suggestion to replace the native function.
+**Why `WeakMap` + registering before recursing:** registering `seen.set(value, clone)` *before* recursing into children ensures any cycle pointing back to `value` immediately resolves to `clone`. In production, use native **`structuredClone()`** unless you need to preserve prototypes or functions.
 
 ---
 
-## 18. 🔴 Retry an async function with exponential backoff
+### 🔴 P28. Implement a `Promise` from scratch (`MyPromise`)
 
-**Problem:** Given an async function that might fail (e.g., a flaky network request), implement a `retry` wrapper that retries it up to N times, waiting progressively longer between attempts.
+**Problem:** Implement a minimal Promises/A+-style `MyPromise` supporting states (`pending`/`fulfilled`/`rejected`), async resolution, microtask scheduling, and `.then()` / `.catch()` chaining.
 
 **Answer:**
 ```javascript
-function retry(fn, { retries = 3, baseDelay = 200, factor = 2 } = {}) {
+const PENDING = "pending";
+const FULFILLED = "fulfilled";
+const REJECTED = "rejected";
+
+class MyPromise {
+  #state = PENDING;
+  #value = undefined;
+  #handlers = [];
+
+  constructor(executor) {
+    const resolve = (val) => this.#settle(FULFILLED, val);
+    const reject = (err) => this.#settle(REJECTED, err);
+
+    try {
+      executor(resolve, reject);
+    } catch (err) {
+      reject(err);
+    }
+  }
+
+  #settle(state, value) {
+    if (this.#state !== PENDING) return; // settle-once guarantee
+
+    // Unwrap if resolved with another Promise / thenable
+    if (state === FULFILLED && value && typeof value.then === "function") {
+      value.then(
+        (v) => this.#settle(FULFILLED, v),
+        (e) => this.#settle(REJECTED, e)
+      );
+      return;
+    }
+
+    this.#state = state;
+    this.#value = value;
+    this.#flush();
+  }
+
+  #flush() {
+    if (this.#state === PENDING) return;
+    queueMicrotask(() => {
+      while (this.#handlers.length) {
+        const { onFulfilled, onRejected, resolve, reject } = this.#handlers.shift();
+        const cb = this.#state === FULFILLED ? onFulfilled : onRejected;
+
+        if (typeof cb !== "function") {
+          // Pass-through when no handler was provided for this state
+          (this.#state === FULFILLED ? resolve : reject)(this.#value);
+          continue;
+        }
+
+        try {
+          resolve(cb(this.#value));
+        } catch (err) {
+          reject(err);
+        }
+      }
+    });
+  }
+
+  then(onFulfilled, onRejected) {
+    return new MyPromise((resolve, reject) => {
+      this.#handlers.push({ onFulfilled, onRejected, resolve, reject });
+      this.#flush();
+    });
+  }
+
+  catch(onRejected) {
+    return this.then(null, onRejected);
+  }
+
+  static resolve(val) {
+    return val instanceof MyPromise ? val : new MyPromise((res) => res(val));
+  }
+
+  static reject(err) {
+    return new MyPromise((_, rej) => rej(err));
+  }
+}
+```
+
+**Key invariants interviewers check:**
+1. **Settle-once:** calling `resolve` or `reject` a second time is a no-op.
+2. **Always async:** `.then()` callbacks run in a **microtask** (`queueMicrotask`), even if the promise was already resolved synchronously.
+3. **Chaining & unwrapping:** `.then()` returns a *new* `MyPromise`; returning a promise from a `.then()` handler unwraps it; omitting a handler passes the value/error down the chain.
+
+---
+
+### 🔴 P29. Implement a Promise Pool / Concurrency-Limited `mapAsync`
+
+**Problem:** Run an array of async tasks with **at most `limit` tasks executing concurrently**, preserving input order in the returned results array.
+
+**Answer:**
+```javascript
+async function mapAsyncLimit(items, limit, asyncFn) {
+  if (limit <= 0) throw new RangeError("Concurrency limit must be positive");
+  const results = new Array(items.length);
+  let nextIndex = 0;
+
+  // Spawn `min(limit, items.length)` worker coroutines sharing `nextIndex`
+  async function worker() {
+    while (nextIndex < items.length) {
+      const i = nextIndex++; // claim next task synchronously before `await`
+      results[i] = await asyncFn(items[i], i);
+    }
+  }
+
+  const workers = Array.from({ length: Math.min(limit, items.length) }, worker);
+  await Promise.all(workers);
+  return results;
+}
+
+// Example: fetch 20 URLs, at most 3 in flight at once
+const responses = await mapAsyncLimit(urls, 3, (url) => fetch(url).then((r) => r.json()));
+```
+
+**Why the worker-pool pattern is the cleanest interview solution:**
+- Each worker loops, grabs `const i = nextIndex++` synchronously (safe in single-threaded JS), awaits `asyncFn`, stores `results[i]` in order, and immediately picks up the next item — zero idle slots while work remains.
+- Fail-fast automatically via `Promise.all(workers)`; for partial-failure tolerance, wrap `asyncFn` in `try/catch` and store `{ status, value/reason }`.
+
+---
+
+### 🔴 P30. Retry an async function with exponential backoff, jitter, and `shouldRetry`
+
+**Problem:** Wrap a flaky async operation so it retries up to `retries` times with exponential backoff, random jitter, and an optional `shouldRetry(err)` predicate.
+
+**Answer:**
+```javascript
+function retry(
+  fn,
+  { retries = 3, baseDelay = 200, factor = 2, maxDelay = 10_000, shouldRetry = () => true } = {}
+) {
   return async function (...args) {
     let lastError;
+
     for (let attempt = 0; attempt <= retries; attempt++) {
       try {
-        return await fn(...args); // success — return immediately, no further attempts
+        return await fn.apply(this, args);
       } catch (err) {
         lastError = err;
-        if (attempt === retries) break; // out of retries — stop and throw below
-        const delay = baseDelay * factor ** attempt; // exponential growth: 200, 400, 800, 1600...
-        await new Promise(resolve => setTimeout(resolve, delay));
+        if (attempt === retries || !shouldRetry(err)) break;
+
+        // Exponential backoff + full/equal jitter to prevent thundering herds
+        const expDelay = Math.min(maxDelay, baseDelay * factor ** attempt);
+        const jittered = expDelay * (0.5 + Math.random() * 0.5);
+        await new Promise((r) => setTimeout(r, jittered));
       }
     }
-    throw lastError; // all attempts exhausted — surface the LAST error encountered
+    throw lastError;
   };
 }
 
-const flakyFetch = () => fetch("/api/data").then(r => {
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  return r.json();
-});
-
-const reliableFetch = retry(flakyFetch, { retries: 4, baseDelay: 300 });
-reliableFetch().then(data => console.log(data)).catch(err => console.error("All retries failed:", err));
+const reliableFetch = retry(
+  async (url) => {
+    const res = await fetch(url);
+    if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
+    return res.json();
+  },
+  {
+    retries: 4,
+    shouldRetry: (err) => !err.status || err.status >= 500 || err.status === 429, // don't retry 400/401/404!
+  }
+);
 ```
-
-**Why exponential (not fixed-interval) backoff is the "correct" answer to name explicitly:** retrying immediately, or at a fixed interval, tends to hammer a struggling server right when it's least able to handle load (this is a real-world failure pattern called a "retry storm"). Exponential backoff (`baseDelay * factor ** attempt`) spaces out retries progressively — giving the failing dependency more time to recover with each subsequent attempt, which is standard practice in real production retry logic (AWS SDKs, gRPC, most HTTP client libraries default to some form of this).
-
-**A genuinely important production follow-up worth raising proactively — jitter:** if many clients all start retrying a failed shared dependency at the exact same moment, pure exponential backoff means they all retry *again* at the same synchronized intervals — still a thundering-herd problem, just spaced out. Adding random jitter desynchronizes clients:
-```javascript
-const delay = baseDelay * factor ** attempt * (0.5 + Math.random() * 0.5); // ±50% randomization
-```
-
-**Edge case to name:** not every error should be retried — a `404 Not Found` or a `401 Unauthorized` will fail identically on every retry (retrying is pure wasted time/load), while a `503 Service Unavailable` or a network timeout genuinely might succeed on a later attempt. A production-grade version accepts a `shouldRetry(error)` predicate rather than retrying unconditionally on any thrown error.
 
 ---
 
-## 19. 🔴 Implement a simple rate limiter
+### 🔴 P31. Implement a cancelable / latest-only async wrapper (`takeLatest`)
 
-**Problem:** Implement a function that only allows an action to run at most N times within a rolling time window (a common building block for API throttling, both client- and server-side).
+**Problem:** Wrap an async function (like search-as-you-type `fetch`) so that starting a new call **aborts any previous in-flight call** and guarantees stale responses never resolve into the UI.
 
 **Answer:**
 ```javascript
-// Sliding-window rate limiter using a timestamp log
-function createRateLimiter(maxCalls, windowMs) {
-  let timestamps = [];
+function takeLatest(asyncFn) {
+  let controller = null;
+
+  const wrapped = async function (...args) {
+    controller?.abort(); // cancel previous in-flight call
+    controller = new AbortController();
+    const { signal } = controller;
+
+    return asyncFn.call(this, ...args, { signal });
+  };
+
+  wrapped.cancel = () => {
+    controller?.abort();
+    controller = null;
+  };
+
+  return wrapped;
+}
+
+const searchUsers = takeLatest(async (query, { signal }) => {
+  const res = await fetch(`/api/users?q=${encodeURIComponent(query)}`, { signal });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+});
+
+// Calling rapidly cancels the earlier network request automatically
+searchUsers("a").catch((e) => { if (e.name !== "AbortError") throw e; });
+const latest = await searchUsers("alice");
+```
+
+**Why this is a top senior FE question:** directly tests `AbortController`, preventing stale-response race conditions, and clean unmount cancellation (`searchUsers.cancel()`).
+
+---
+
+### 🔴 P32. Implement a Rate Limiter (Sliding Window & O(1) Token Bucket)
+
+**Problem:** Allow an action to run at most `maxCalls` times per `windowMs`. Explain and implement both a **Sliding Window** and an **O(1) Token Bucket**.
+
+**Answer:**
+```javascript
+// 1. Sliding-Window Log — exact rolling window, O(maxCalls) per check
+function createSlidingWindowLimiter(maxCalls, windowMs) {
+  const timestamps = [];
 
   return function isAllowed() {
     const now = Date.now();
-    timestamps = timestamps.filter(t => now - t < windowMs); // drop timestamps outside the current window
-
+    // Shift expired timestamps from the front (timestamps are monotonically increasing)
+    while (timestamps.length && now - timestamps[0] >= windowMs) {
+      timestamps.shift();
+    }
     if (timestamps.length < maxCalls) {
       timestamps.push(now);
-      return true; // under the limit — action allowed
+      return true;
     }
-    return false; // at capacity within the current window — reject
+    return false;
   };
 }
 
-const limiter = createRateLimiter(3, 1000); // max 3 calls per 1000ms rolling window
-limiter(); // true
-limiter(); // true
-limiter(); // true
-limiter(); // false — 4th call within the same second is rejected
-// after ~1000ms passes, calls become allowed again as old timestamps age out
+// 2. Token Bucket — O(1) time & O(1) space, smooth refill + controlled bursts
+function createTokenBucket(capacity, refillPerSecond) {
+  let tokens = capacity;
+  let lastRefill = Date.now();
+
+  return function isAllowed(cost = 1) {
+    const now = Date.now();
+    const elapsedSec = (now - lastRefill) / 1000;
+    tokens = Math.min(capacity, tokens + elapsedSec * refillPerSecond);
+    lastRefill = now;
+
+    if (tokens >= cost) {
+      tokens -= cost;
+      return true;
+    }
+    return false;
+  };
+}
 ```
 
-**Why this is called a "sliding window" and how it differs from a simpler "fixed window" approach:** a fixed-window limiter (e.g., "reset the counter to 0 every clock-aligned second") has a well-known edge-case flaw — a burst of `maxCalls` right at the *end* of one window plus another full burst right at the *start* of the next window means `2 × maxCalls` requests can slip through in a very short real-world time span, even though each individual window's count looks compliant. The sliding-window version above avoids this by continuously filtering `timestamps` against "now minus windowMs," rather than resetting on a fixed clock boundary — the constraint is always genuinely "no more than N calls in *any* trailing windowMs-long span," not "N calls per calendar-aligned bucket."
-
-**Complexity trade-off worth naming:** this implementation is O(n) per call in the worst case (filtering the timestamp array), where n is bounded by `maxCalls` — fine for small limits, but a **token bucket** algorithm (maintaining a numeric token count that refills at a fixed rate, rather than an array of individual timestamps) is the more common production choice for very high-throughput scenarios, since it's O(1) per check instead of needing to filter an array.
-
-**Practical use case:** debouncing/throttling (covered elsewhere) limit a *single* user's UI-triggered calls; a rate limiter like this is the same underlying idea applied to backend concerns — capping requests per API key, preventing a retry loop (see the previous question) from accidentally DDOSing your own backend, or client-side guarding against double-submit on a form.
+**Trade-off to articulate:** a *fixed window* suffers from the 2× boundary-burst flaw. A *sliding-window log* is exact but stores `O(maxCalls)` timestamps; a *token bucket* is `O(1)` time and space and naturally allows short bursts up to `capacity` while enforcing an average rate.
 
 ---
 
-## 20. 🔴 Implement `Promise.race` from scratch
+### 🔴 P33. Render a Virtual DOM JSON tree & implement `getElementsByClassName`
 
-**Problem:** Implement `Promise.race`, which settles (fulfills or rejects) as soon as the *first* promise in the input array settles, with that same value/reason.
+**Problem:** (a) Convert a Virtual DOM descriptor object `{ type, props, children }` into real DOM nodes. (b) Implement `getElementsByClassName(root, classNames)` from scratch without using `querySelectorAll`.
 
 **Answer:**
 ```javascript
-function promiseRace(promises) {
-  return new Promise((resolve, reject) => {
-    if (promises.length === 0) return; // spec behavior: an empty array never settles at all — no timeout, nothing
+// (a) Render Virtual DOM object → real DOM Node
+function renderVNode(vnode) {
+  if (typeof vnode === "string" || typeof vnode === "number") {
+    return document.createTextNode(String(vnode));
+  }
 
-    promises.forEach((p) => {
-      Promise.resolve(p).then(resolve, reject); // whichever promise settles FIRST wins — resolve/reject only fire once
-    });
-  });
+  const el = document.createElement(vnode.type);
+
+  for (const [key, value] of Object.entries(vnode.props ?? {})) {
+    if (key.startsWith("on") && typeof value === "function") {
+      el.addEventListener(key.slice(2).toLowerCase(), value);
+    } else if (key === "className") {
+      el.setAttribute("class", value);
+    } else if (key === "style" && typeof value === "object") {
+      Object.assign(el.style, value);
+    } else {
+      el.setAttribute(key, value);
+    }
+  }
+
+  for (const child of vnode.children ?? []) {
+    el.appendChild(renderVNode(child));
+  }
+  return el;
 }
 
-const fast = new Promise(resolve => setTimeout(() => resolve("fast"), 100));
-const slow = new Promise(resolve => setTimeout(() => resolve("slow"), 500));
+// (b) Custom getElementsByClassName (supports multiple space-separated classes, DFS pre-order)
+function getElementsByClassName(root, classNames) {
+  const required = classNames.trim().split(/\s+/).filter(Boolean);
+  if (required.length === 0) return [];
 
-promiseRace([fast, slow]).then(console.log); // 'fast' — after ~100ms, 'slow' is still pending and ignored
+  const matches = [];
+
+  function traverse(el) {
+    // Note: native element.getElementsByClassName searches descendants only, not `root` itself
+    for (const child of el.children) {
+      if (required.every((cls) => child.classList.contains(cls))) {
+        matches.push(child);
+      }
+      traverse(child);
+    }
+  }
+
+  traverse(root);
+  return matches;
+}
 ```
 
-**Why this implementation is genuinely short, and why that's not a red flag:** a native `Promise`'s `resolve`/`reject` functions can only meaningfully fire *once* — every subsequent call after the first is a silent no-op (see the "settle-once guarantee" in the from-scratch-`Promise` question, if you've covered that one). `Promise.race` exploits this directly: attach `.then(resolve, reject)` to *every* input promise, and whichever settles first naturally "wins" — every later settlement from the other promises is automatically ignored by the outer promise's own once-only semantics. No manual "have we already resolved?" flag is needed, because the underlying `Promise` machinery already provides that guarantee for free.
+**Interview details:** handling multiple space-separated class names (all must match, in any order), using `el.children` (element nodes only, skipping text/comment nodes), and noting that native `element.getElementsByClassName` excludes `root` itself.
 
-**The classic practical use case — implementing a timeout for any promise-based operation:**
+---
+
+### 🔴 P34. Implement `JSON.stringify` from scratch
+
+**Problem:** Implement a simplified `jsonStringify(value)` matching key spec rules: primitives, escaping strings, arrays vs objects, skipping `undefined`/functions/symbols in objects (turning them into `null` in arrays), `toJSON()`, and throwing on circular references or `BigInt`.
+
+**Answer:**
 ```javascript
-function withTimeout(promise, ms) {
-  const timeout = new Promise((_, reject) =>
-    setTimeout(() => reject(new Error(`Timed out after ${ms}ms`)), ms)
-  );
-  return promiseRace([promise, timeout]); // whichever settles first: the real operation, or the timeout
+function jsonStringify(value, ancestors = new Set()) {
+  if (value === null) return "null";
+
+  const type = typeof value;
+  if (type === "bigint") throw new TypeError("Do not know how to serialize a BigInt");
+  if (type === "boolean") return String(value);
+  if (type === "number") return Number.isFinite(value) ? String(value) : "null"; // NaN / Infinity -> null
+  if (type === "string") return `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\n")}"`;
+  if (type === "undefined" || type === "function" || type === "symbol") return undefined;
+
+  // Respect custom .toJSON() (e.g., Date.prototype.toJSON)
+  if (typeof value.toJSON === "function") {
+    return jsonStringify(value.toJSON(), ancestors);
+  }
+
+  if (ancestors.has(value)) throw new TypeError("Converting circular structure to JSON");
+  ancestors.add(value);
+
+  try {
+    if (Array.isArray(value)) {
+      const items = value.map((item) => {
+        const serialized = jsonStringify(item, ancestors);
+        return serialized === undefined ? "null" : serialized; // undefined/fn in array -> null
+      });
+      return `[${items.join(",")}]`;
+    }
+
+    const entries = [];
+    for (const [k, v] of Object.entries(value)) {
+      const serialized = jsonStringify(v, ancestors);
+      if (serialized !== undefined) { // skip undefined/function/symbol properties
+        entries.push(`${jsonStringify(k)}:${serialized}`);
+      }
+    }
+    return `{${entries.join(",")}}`;
+  } finally {
+    // Remove from current path (NOT a global visited set — shared non-circular refs ARE valid!)
+    ancestors.delete(value);
+  }
 }
 
-await withTimeout(fetch("/api/slow-endpoint"), 5000); // rejects if the fetch takes longer than 5s
+const shared = { x: 1 };
+jsonStringify({ a: shared, b: shared, n: NaN, u: undefined, arr: [1, undefined] });
+// '{"a":{"x":1},"b":{"x":1},"n":null,"arr":[1,null]}'
 ```
 
-**Edge case worth naming (and matching real spec behavior):** an empty array (`Promise.race([])`) returns a promise that **never settles** — not an immediate rejection, not `undefined`. This is a genuinely easy detail to get wrong (a natural instinct is to reject immediately with "no promises given"), and the implementation above handles it correctly simply by doing nothing when `promises.length === 0`, leaving the returned promise permanently pending, exactly matching native behavior.
+**The senior-level detail in `finally { ancestors.delete(value); }`:** a DAG (the same object referenced twice at `{ a: shared, b: shared }`) is **not** circular and *must* serialize cleanly. Tracking only the active ancestor stack (not every visited object) gets this right!
