@@ -1,7 +1,7 @@
 # 🚀 JavaScript Interview Preparation Guide
 > 🟢 Easy | 🟡 Medium | 🔴 Advanced
 
-Concept questions — from core language fundamentals to ES2026 features, runtime internals, and performance. Hands-on "implement it from scratch" problems (debounce, `Promise.all`, curry, LRU cache, deep clone, promise pool, …) live in [JavaScript-Coding-Problems.md](JavaScript-Coding-Problems.md).
+Concept questions — from core language fundamentals to ES2026 features, runtime internals, and performance. Real-world advanced production coding problems (401 auth refresh queue, search autocomplete race conditions, SWR/LRU cache, bulk uploader, offline sync, virtual list, reactive store, WebSockets, …) live in [JavaScript-Coding-Problems.md](JavaScript-Coding-Problems.md).
 
 ---
 
@@ -917,7 +917,6 @@ boundGreet("!");                      // 'Hello, Alice!'
 - **Quick memory trick:** `call` = **c**omma-separated, `apply` = **a**rray, `bind` = returns a **b**ound function without calling it yet.
 - **Hard binding:** once a function is created with `.bind()`, another `.bind()` or `.call()` cannot override its `this` — only calling it with `new` can.
 - **`apply` today:** with spread syntax (`fn.call(ctx, ...args)`), you rarely need `apply` except when forwarding an array-like or writing generic wrappers (`fn.apply(this, args)`).
-- See [P11 in JavaScript-Coding-Problems.md](JavaScript-Coding-Problems.md) for implementing `Function.prototype.bind` from scratch.
 
 ---
 
@@ -1116,7 +1115,7 @@ deep.address.city = "Boston"; // original.address.city is unaffected
 | **`structuredClone(obj)`** (native) | ✅ Yes | ✅ Yes | ❌ Throws `DataCloneError` on functions & DOM nodes; drops prototype |
 | Custom recursive `deepClone` | ✅ With `WeakMap` | Only what you implement | Up to your implementation |
 
-- **Best practice:** use shallow copies for top-level updates, reach for **`structuredClone()`** by default when you need a deep copy of plain data/state snapshots, and write a custom `WeakMap`-backed clone only when you must preserve prototypes or handle special types (see [P26 in JavaScript-Coding-Problems.md](JavaScript-Coding-Problems.md)).
+- **Best practice:** use shallow copies for top-level updates, reach for **`structuredClone()`** by default when you need a deep copy of plain data/state snapshots, and write a custom `WeakMap`-backed clone only when you must preserve prototypes or handle special types (see [P7 in JavaScript-Coding-Problems.md](JavaScript-Coding-Problems.md)).
 
 ---
 
@@ -1464,7 +1463,7 @@ Both tame rapid-fire events, but **debounce** waits until the events stop for a 
 3. **`.cancel()` and `.flush()`:** must-haves in SPAs. `.cancel()` clears pending timers when a component unmounts (preventing state updates on unmounted components and memory leaks), and `.flush()` forces an immediate run (for example, saving a draft on `pagehide`).
 4. **In RxJS / Angular:** `debounceTime(300)` + `distinctUntilChanged()` + `switchMap(...)` pairs debouncing with automatic cancellation of stale HTTP requests.
 
-> See [P14 in JavaScript-Coding-Problems.md](JavaScript-Coding-Problems.md) for the full from-scratch implementations of `debounce` (with `leading`/`trailing`/`cancel`/`flush`) and `throttle`.
+> See [P2 in JavaScript-Coding-Problems.md](JavaScript-Coding-Problems.md) for a debounced, race-safe autocomplete search client and [P9](JavaScript-Coding-Problems.md) for a rate-limited batched analytics dispatcher.
 
 ---
 
@@ -1484,7 +1483,7 @@ Memoization caches the output of an expensive **pure** function by its inputs so
 3. **Unbounded memory leaks:** a plain `Map` cache grows forever when inputs have high cardinality (like user IDs or timestamps). Bound it with an **LRU (Least Recently Used) cache** or TTL expiry, or use a `WeakMap` when the key is an object.
 4. **Over-memoization can slow you down:** building keys and checking a cache for cheap work can cost *more* than just recomputing the value.
 
-> See [P15 & P19 in JavaScript-Coding-Problems.md](JavaScript-Coding-Problems.md) for implementing `memoize` and an O(1) `LRUCache` from scratch.
+> See [P3 & P11 in JavaScript-Coding-Problems.md](JavaScript-Coding-Problems.md) for an O(1) LRU SWR request cache and `WeakMap`-memoized derived store selectors.
 
 ---
 
@@ -1509,8 +1508,6 @@ authError("Token expired"); // [ERROR:Auth] Token expired
 ```
 
 - **Gotcha with generic `curry(fn)`:** checking `fn.length` (declared arity) breaks on functions with **default** or **rest** parameters (`((a, b = 1, ...rest) => {}).length === 1`). Production curriers accept an explicit `arity` parameter.
-
-> See [P16 in JavaScript-Coding-Problems.md](JavaScript-Coding-Problems.md) for implementing `curry`, infinite currying `sum(1)(2)(3)()`, and `pipe`/`compose`.
 
 ---
 

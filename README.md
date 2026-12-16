@@ -33,7 +33,9 @@ Each topic contains:
 | [HTML](HTML.md) | 🚧 In progress | 43 |
 | [CSS](CSS.md) | 🚧 In progress | 54 |
 | [JavaScript](JavaScript.md) | 🚧 In progress | 47 |
-| [JavaScript Coding Problems](JavaScript-Coding-Problems.md) | 🚧 In progress | 33 |
+| [JavaScript Coding Problems](JavaScript-Coding-Problems.md) | 🚧 In progress | 15 (Real-World) |
+| [TypeScript](TypeScript.md) | 🚧 In progress | 42 |
+| [TypeScript Coding Problems](TypeScript-Coding-Problems.md) | 🚧 In progress | 15 (Real-World) |
 
 ## How to Use
 
