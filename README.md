@@ -30,10 +30,10 @@ Each topic contains:
 
 | Topic | Status | Questions |
 |---|---|---|
-| [HTML](HTML.md) | 🚧 In progress | 46 |
-| [CSS](CSS.md) | 🚧 In progress | 60 |
+| [HTML](HTML.md) | 🚧 In progress | 43 |
+| [CSS](CSS.md) | 🚧 In progress | 54 |
 | [JavaScript](JavaScript.md) | 🚧 In progress | 47 |
-| [JavaScript Coding Problems](JavaScript-Coding-Problems.md) | 🚧 In progress | 34 |
+| [JavaScript Coding Problems](JavaScript-Coding-Problems.md) | 🚧 In progress | 33 |
 
 ## How to Use
 

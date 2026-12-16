@@ -130,7 +130,7 @@ let y;
 
 The same idea shows up in classes: `this` is uninitialised in a derived constructor until `super()` runs, and class declarations can't be used before their line.
 
-**Scope chain (lexical scope):** every function remembers the scope it was **defined** in, not the one it's called from. To resolve a variable, the engine looks in the current scope, then the enclosing one, and so on up to the global scope. If nothing matches, it throws `ReferenceError` (or creates an accidental global in sloppy mode; see Q12). This lexical lookup is what makes closures possible (Q7).
+**Scope chain (lexical scope):** every function remembers the scope it was **defined** in, not the one it's called from. To resolve a variable, the engine looks in the current scope, then the enclosing one, and so on up to the global scope. Reading an undeclared variable throws `ReferenceError` in both strict and sloppy modes; an accidental global in sloppy mode is created **only on assignment** (`x = 1`), not on variable lookup (see Q12). This lexical lookup is what makes closures possible (Q7).
 
 ---
 
@@ -255,7 +255,7 @@ Number.isInteger(5.0); // true
 - Check `null` with `x === null`. Check "null or undefined" with `x == null`.
 - Use `Array.isArray()` for arrays and `Error.isError()` for errors. Both work across realms, where `instanceof` breaks.
 - `Object.prototype.toString.call(x)` is the robust fallback for built-ins (Date, RegExp, Map, Set). It's what utility libraries use internally. Classes can customise it via `Symbol.toStringTag`.
-- **Plain object check:** `x !== null && typeof x === "object" && [Object.prototype, null].includes(Object.getPrototypeOf(x))`.
+- **Plain object check (cross-realm safe):** `const isPlainObject = (x) => { if (x === null || typeof x !== "object") return false; const proto = Object.getPrototypeOf(x); return proto === null || Object.getPrototypeOf(proto) === null; };`
 
 ---
 
@@ -581,17 +581,31 @@ console.log("G");
 6. Microtasks drain in FIFO order → `D`, then `F`.
 7. Next macrotask runs → `B`.
 
-#### Puzzle 2: `var` vs `let` in a loop with async callbacks
+#### Puzzle 2: Promise `.then` / `.catch` / `.finally` chaining (`return` vs `throw`)
 ```javascript
-for (var i = 0; i < 3; i++) {
-  setTimeout(() => console.log("var:", i), 0);
-}
-for (let j = 0; j < 3; j++) {
-  setTimeout(() => console.log("let:", j), 0);
-}
-// Output: var: 3, var: 3, var: 3, let: 0, let: 1, let: 2
+Promise.resolve(1)
+  .then((x) => {
+    console.log(x);
+    throw new Error("boom");
+  })
+  .then((x) => console.log("skipped:", x))
+  .catch((err) => {
+    console.log("caught:", err.message);
+    return 2;
+  })
+  .finally(() => {
+    console.log("finally");
+    return 99;
+  })
+  .then((x) => console.log("after:", x));
 ```
-**Why:** `var i` creates **one** function/global binding shared by all three callbacks; by the time the timers fire, the loop has finished and `i === 3`. `let j` creates a **fresh lexical binding per iteration**, so each callback closes over its own `j`.
+**Output:** `1`, `caught: boom`, `finally`, `after: 2`
+
+**Why:**
+1. The first `.then` logs `1` and throws, rejecting the chain — the next `.then` is skipped until a rejection handler is found.
+2. `.catch` logs `caught: boom` and **returns `2`**, which **recovers** the chain to a fulfilled state with value `2` (to keep it rejected, you must re-`throw`).
+3. `.finally` logs `finally` and its normal return value (`99`) is **ignored**, passing `2` through unchanged (only throwing or returning a rejected promise in `.finally` overrides the outcome).
+4. The final `.then` receives `2` and logs `after: 2`.
 
 ---
 
@@ -740,6 +754,7 @@ async function search(query) {
     const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`, {
       signal: controller.signal,
     });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     renderResults(await res.json());
   } catch (err) {
     if (err.name === "AbortError") return; // expected cancellation — ignore
@@ -749,7 +764,7 @@ async function search(query) {
 ```
 
 #### 2. Modern `AbortSignal` combinators (supported across modern browsers & Node 20+)
-- **`AbortSignal.timeout(ms)`** — automatically aborts after `ms` without manual `setTimeout` cleanup.
+- **`AbortSignal.timeout(ms)`** — automatically aborts after `ms` without manual `setTimeout` cleanup (rejects with `err.name === "TimeoutError"`, not `"AbortError"`).
 - **`AbortSignal.any([signal1, signal2])`** — aborts as soon as *any* input signal aborts (e.g. combine user cancel + 5s timeout):
 ```javascript
 const res = await fetch(url, {
@@ -797,7 +812,7 @@ Object.getPrototypeOf(Object.prototype); // null (end of chain)
 
 **Key properties of JS prototypes:**
 - **Live delegation, not copying:** adding or changing a method on `animal` is immediately visible on `dog`.
-- **Writes shadow, they don't mutate the prototype:** setting `dog.breathe = ...` creates an own property on `dog` and leaves `animal.breathe` untouched (unless `animal.breathe` is a setter).
+- **Writes shadow, they don't mutate the prototype:** setting `dog.breathe = ...` creates an own property on `dog` and leaves `animal.breathe` untouched — unless the inherited property on the prototype is a **setter** (which runs) or a **non-writable data property** (`writable: false`, which silently fails in sloppy mode and throws `TypeError` in strict mode).
 - **Null-prototype dictionaries:** `Object.create(null)` creates an object with *no* prototype chain — immune to prototype pollution and key collisions like `"toString"` or `"constructor"`.
 - **`hasOwn` vs `in`:** `"breathe" in dog` checks the whole chain (`true`); `Object.hasOwn(dog, "breathe")` (ES2022, safer than `dog.hasOwnProperty(...)`) checks own properties only (`false`).
 
@@ -863,7 +878,7 @@ boundGreet("!");                      // 'Hello, Alice!'
 **Nuances interviewers check:**
 - **Hard binding:** a function returned by `.bind()` cannot be re-bound with another `.bind()` or `.call()` — only calling it with `new` overrides the bound `this`.
 - **With spread syntax (`fn.call(ctx, ...args)`),** `apply` is rarely needed today except when forwarding an array-like or writing generic wrappers (`fn.apply(this, args)`).
-- See [P12 in JavaScript-Coding-Problems.md](JavaScript-Coding-Problems.md) for implementing `Function.prototype.bind` from scratch.
+- See [P11 in JavaScript-Coding-Problems.md](JavaScript-Coding-Problems.md) for implementing `Function.prototype.bind` from scratch.
 
 ---
 
@@ -1050,7 +1065,7 @@ deep.address.city = "Boston"; // original.address.city is unaffected
 | **`structuredClone(obj)`** (native) | ✅ Yes | ✅ Yes | ❌ Throws `DataCloneError` on functions & DOM nodes; drops prototype |
 | Custom recursive `deepClone` | ✅ With `WeakMap` | Only what you implement | Up to your implementation |
 
-**Best practice:** use shallow copy when updating top-level fields; use **`structuredClone()`** as the default for deep cloning plain data/state snapshots; use a custom `WeakMap`-backed clone only when you need to preserve prototypes or handle special cases (see [P27 in JavaScript-Coding-Problems.md](JavaScript-Coding-Problems.md)).
+**Best practice:** use shallow copy when updating top-level fields; use **`structuredClone()`** as the default for deep cloning plain data/state snapshots; use a custom `WeakMap`-backed clone only when you need to preserve prototypes or handle special cases (see [P26 in JavaScript-Coding-Problems.md](JavaScript-Coding-Problems.md)).
 
 ---
 
@@ -1077,7 +1092,7 @@ list.addEventListener(
 ```
 
 **Key details interviewers ask about:**
-- **`event.target` vs `event.currentTarget`:** `target` is the deepest element actually clicked (e.g., an `<span>` inside a `<button>`); `currentTarget` is the element the listener is attached to (`.list`). That's why `e.target.closest(...)` is safer than `e.target.matches(...)`.
+- **`event.target` vs `event.currentTarget`:** `target` is the deepest element actually clicked (e.g., a `<span>` inside a `<button>`); `currentTarget` is the element the listener is attached to (`.list`). That's why `e.target.closest(...)` is safer than `e.target.matches(...)`.
 - **Events that do NOT bubble:** `focus`, `blur`, `mouseenter`, `mouseleave`, `load`, `scroll`. For delegation, use `focusin`/`focusout` (which bubble) or listen in the **capture phase** (`{ capture: true }`).
 - **`stopPropagation()` vs `stopImmediatePropagation()` vs `preventDefault()`:**
   - `stopPropagation()` stops the event from continuing up/down the tree; other listeners on the *same* element still run.
@@ -1249,9 +1264,9 @@ class BankAccount {
     if (amount <= 0) throw new RangeError("Invalid amount");
   }
 
-  // Ergonomic brand check (ES2022) — returns false instead of throwing on non-instances
+  // Ergonomic brand check (ES2022) — guard against null/primitives (`in` throws TypeError on non-objects)
   static isAccount(obj) {
-    return #balance in obj;
+    return obj !== null && typeof obj === "object" && #balance in obj;
   }
 }
 
@@ -1387,7 +1402,7 @@ Both limit how often a high-frequency event handler executes, but they shape the
 3. **`.cancel()` and `.flush()`:** essential in SPAs — `.cancel()` clears pending timers on component unmount (preventing state updates on unmounted components / memory leaks), and `.flush()` forces an immediate run (e.g. saving a draft on `pagehide`).
 4. **In RxJS / Angular:** `debounceTime(300)` + `distinctUntilChanged()` + `switchMap(...)` combines debouncing with automatic cancellation of stale HTTP calls.
 
-> See [P15 in JavaScript-Coding-Problems.md](JavaScript-Coding-Problems.md) for the full from-scratch implementations of `debounce` (with `leading`/`trailing`/`cancel`/`flush`) and `throttle`.
+> See [P14 in JavaScript-Coding-Problems.md](JavaScript-Coding-Problems.md) for the full from-scratch implementations of `debounce` (with `leading`/`trailing`/`cancel`/`flush`) and `throttle`.
 
 ---
 
@@ -1407,7 +1422,7 @@ Both limit how often a high-frequency event handler executes, but they shape the
 3. **Unbounded memory leak:** a plain `Map` cache grows forever if inputs have high cardinality (e.g., user IDs or timestamps). Production memoizers bound size with an **LRU (Least Recently Used) cache** or expire entries via TTL, or use `WeakMap` when the key is an object.
 4. **Over-memoization hurts performance:** checking/allocating cache keys for cheap computations can cost *more* than just recomputing.
 
-> See [P16 & P20 in JavaScript-Coding-Problems.md](JavaScript-Coding-Problems.md) for implementing `memoize` and an O(1) `LRUCache` from scratch.
+> See [P15 & P19 in JavaScript-Coding-Problems.md](JavaScript-Coding-Problems.md) for implementing `memoize` and an O(1) `LRUCache` from scratch.
 
 ---
 
@@ -1416,7 +1431,7 @@ Both limit how often a high-frequency event handler executes, but they shape the
 **Answer:**
 Both create specialised functions from general ones using closures, but they are not the same thing:
 
-- **Currying** transforms an $n$-argument function `f(a, b, c)` into a chain of **unary (1-argument)** functions `f(a)(b)(c)`. *(In JS libraries like Lodash/Ramda, "auto-currying" also accepts grouped calls like `f(a, b)(c)`.)*
+- **Currying** transforms an n-argument function `f(a, b, c)` into a chain of **unary (1-argument)** functions `f(a)(b)(c)`. *(In JS libraries like Lodash/Ramda, "auto-currying" also accepts grouped calls like `f(a, b)(c)`.)*
 - **Partial application** fixes **some** arguments upfront and returns a function expecting the remaining arguments in one call (`const add10 = add.bind(null, 10)`).
 
 ```javascript
@@ -1433,7 +1448,7 @@ authError("Token expired"); // [ERROR:Auth] Token expired
 
 **Gotcha with generic `curry(fn)`:** using `fn.length` (declared arity) breaks on functions with **default** or **rest** parameters (`((a, b = 1, ...rest) => {}).length === 1`). Production curriers accept an explicit `arity` parameter.
 
-> See [P17 in JavaScript-Coding-Problems.md](JavaScript-Coding-Problems.md) for implementing `curry`, infinite currying `sum(1)(2)(3)()`, and `pipe`/`compose`.
+> See [P16 in JavaScript-Coding-Problems.md](JavaScript-Coding-Problems.md) for implementing `curry`, infinite currying `sum(1)(2)(3)()`, and `pipe`/`compose`.
 
 ---
 
@@ -1548,14 +1563,14 @@ JS, DOM updates, style/layout, and user input all share the **same main thread**
    Break large loops into small chunks and yield back to the browser so pending clicks/paints can run, then resume with *prioritised* continuation (unlike `setTimeout(fn, 0)`, which goes to the back of the macrotask queue):
    ```javascript
    const yieldToMain = () =>
-     "scheduler" in globalThis && "yield" in scheduler
-       ? scheduler.yield()
+     typeof globalThis.scheduler?.yield === "function"
+       ? globalThis.scheduler.yield()
        : new Promise((r) => setTimeout(r, 0));
 
    async function processLargeList(items) {
      for (let i = 0; i < items.length; i++) {
        processItem(items[i]);
-       if (i % 100 === 0) await yieldToMain();
+       if (i > 0 && i % 100 === 0) await yieldToMain();
      }
    }
    ```
