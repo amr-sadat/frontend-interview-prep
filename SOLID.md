@@ -1,6 +1,5 @@
 # 🚀 SOLID Principles Interview Preparation Guide
 > 🟢 Easy | 🟡 Medium | 🔴 Advanced
-> ⬜ Not Reviewed | ✅ Reviewed
 
 Practical SOLID design questions for frontend engineers — from core definitions and Angular/TypeScript examples to DI tokens, type variance, plugin architectures, monorepo boundary enforcement, and knowing when *not* to over-abstract.
 

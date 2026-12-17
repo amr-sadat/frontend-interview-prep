@@ -1,6 +1,5 @@
 # 🚀 TypeScript Interview Preparation Guide
 > 🟢 Easy | 🟡 Medium | 🔴 Advanced
-> ⬜ Not Reviewed | ✅ Reviewed
 
 Concept and practical questions — from core types and `tsconfig` strictness to generics, type-level programming, runtime validation, and TypeScript 5.5–7.0. Real-world advanced & tricky production coding problems (typed REST API client, typed router, typed i18n engine, form controller, polymorphic UI, TanStack-style table columns, fluent plugin composer, mini Zod, …) live in [TypeScript-Coding-Problems.md](TypeScript-Coding-Problems.md).
 

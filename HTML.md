@@ -1,7 +1,6 @@
 # 🚀 HTML Interview Preparation Guide
 
 > 🟢 Easy | 🟡 Medium | 🔴 Advanced
-> ⬜ Not Reviewed | ✅ Reviewed
 
 ---
 

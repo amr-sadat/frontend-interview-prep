@@ -1,6 +1,5 @@
 # 🚀 JavaScript Interview Preparation Guide
 > 🟢 Easy | 🟡 Medium | 🔴 Advanced
-> ⬜ Not Reviewed | ✅ Reviewed
 
 Concept questions — from core language fundamentals to ES2026 features, runtime internals, and performance. Real-world advanced production coding problems (401 auth refresh queue, search autocomplete race conditions, SWR/LRU cache, bulk uploader, offline sync, virtual list, reactive store, WebSockets, …) live in [JavaScript-Coding-Problems.md](JavaScript-Coding-Problems.md).
 

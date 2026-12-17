@@ -1,6 +1,5 @@
 # 🚀 State Management Interview Preparation Guide
 > 🟢 Easy | 🟡 Medium | 🔴 Advanced
-> ⬜ Not Reviewed | ✅ Reviewed
 
 A practical frontend & Angular state management interview guide — covering core principles, native Angular Signals, **NgRx SignalStore** (`@ngrx/signals`, `rxMethod`, `withLinkedState`, `withEntities`, `signalStoreFeature`, Events plugin), classic **NgRx Store** & `@ngrx/entity`, server vs. client state, optimistic updates, SSR hydration, and enterprise monorepo architecture.
 
