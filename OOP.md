@@ -239,6 +239,14 @@ const session = new AuthSession("u_1", "tok_live_123", 60_000);
 | TypeScript tools | `interface`, `abstract class`, public method signatures | `private`, `protected`, `#field`, closures, getters/setters |
 | Analogy | A car's steering wheel & pedals | Locking the engine under the hood so drivers can't poke pistons |
 
+```text
+┌── Abstraction (outer public contract: charge()) ──────────┐
+│  ┌── Encapsulation (inner hidden state & helpers) ─────┐  │
+│  │  #apiKey, #post(), retry logic                      │  │
+│  └─────────────────────────────────────────────────────┘  │
+└───────────────────────────────────────────────────────────┘
+```
+
 ```typescript
 // ABSTRACTION: callers only depend on this simple contract
 interface PaymentGateway {
@@ -411,7 +419,7 @@ function format(value: Date | number, decimals = 2): string {
 
 ```typescript
 class User {
-  static readonly MAX_NAME_LENGTH: number;
+  static #maxNameLength: number;
   private static createdCount = 0;
 
   // ES2022 static initialization block (runs once when the class is evaluated)
@@ -420,7 +428,11 @@ class User {
     if (configuredMax < 1) {
       throw new RangeError("MAX_NAME_LENGTH must be positive");
     }
-    User.MAX_NAME_LENGTH = configuredMax;
+    User.#maxNameLength = configuredMax;
+  }
+
+  static get MAX_NAME_LENGTH(): number {
+    return User.#maxNameLength;
   }
 
   private constructor(
@@ -500,6 +512,15 @@ class OrderService {
 **Answer:**
 Inheritance locks classes into a rigid **"is-a"** hierarchy that ties subclasses to their parent's internals. **Composition** builds behavior by plugging together small, swappable **"has-a"** parts that you can even change at runtime.
 
+```text
+Inheritance (2^n explosion):          Composition (plug-in parts):
+     [HttpClient]                           [UserService]
+     /    |     \                            ├──▶ [Logger]
+  Auth  Cached  Retry                        └──▶ [CacheStore]
+     \    |     /
+ AuthCachedRetryClient ... (2^n)
+```
+
 ```typescript
 // ❌ Inheritance leads to a class explosion:
 // AuthHttpClient, CachedHttpClient, RetryHttpClient, AuthCachedRetryHttpClient...
@@ -535,16 +556,10 @@ class UserService {
 }
 ```
 
-- **Why composition wins in frontend apps:**
-  - **No class explosion:** 3 independent features (logging, caching, retries) take 3 small classes instead of `2^3 = 8` subclasses.
-  - **Runtime flexibility:** swap a `MemoryCache` for a `LocalStorageCache` or a mock in tests without changing `UserService`.
-  - **Matches modern frameworks:** Angular components compose injected services and host directives (`hostDirectives`); React composes hooks and child components — neither encourages deep component inheritance.
-- **Deep-inheritance pitfalls to watch for:**
-  - **Fragile Base Class Problem:** an internal tweak to a parent method (e.g., `addAll()` calling `this.add()`) can silently double-count or break subclasses that overrode `add()`.
-  - **Gorilla-Banana & LSP traps:** inheriting one helper pulls in the entire ancestor chain and often forces `"Not supported"` overrides when a subclass doesn't truly fit (see Q15).
-  - **The Diamond Problem:** in languages with multiple inheritance, two parents overriding the same ancestor method create a conflict. JS/TS avoids this by allowing only one `extends` plus multiple `implements` (interfaces have no runtime code), leaving shared behavior to composition.
-- **When inheritance makes sense:** small, shallow (1–2 levels), stable **"is-a"** hierarchies where the base class owns a fixed skeleton — like custom `Error` subclasses (`HttpError extends Error`) or a tiny Template Method base class.
-- **See also:** `JavaScript.md` for how JavaScript's prototype delegation (`[[Prototype]]`) works under the hood and why detached class methods lose `this` in callbacks.
+- **Why composition wins:** 3 independent features take 3 small classes instead of `2^3 = 8` subclasses, can be swapped at runtime or mocked in tests, and match modern frameworks (Angular DI / `hostDirectives`, React hooks).
+- **Deep-inheritance pitfalls:** *Fragile Base Class* (parent changes break overriding subclasses), *Gorilla-Banana / LSP traps* (inheriting unwanted methods or throwing `"Unsupported"`), and the *Diamond Problem* (which JS/TS avoids by allowing only one `extends` + multiple `implements`).
+- **When inheritance makes sense:** shallow (1–2 level), stable "is-a" hierarchies like custom `Error` subclasses (`HttpError extends Error`) or a small Template Method base class.
+- **See also:** `JavaScript.md` for `[[Prototype]]` delegation and detached-method `this` binding.
 
 ---
 
@@ -582,6 +597,12 @@ new ProfileComponent();
 ```
 
 #### Exact execution order during `new ProfileComponent()`
+```text
+1. Parent fields ─▶ 2. Parent ctor ─▶ 3. Subclass fields ─▶ 4. Sub ctor
+                         │
+                 ⚠ overridden method runs HERE
+                   before subclass fields exist!
+```
 1. Parent class fields initialize (`this.name = "Base"`).
 2. Parent constructor body runs (`this.render()` invokes `ProfileComponent.prototype.render`, while `this.items` is still `undefined`!).
 3. Subclass class fields initialize (`this.name = "Profile"`, `this.items = [...]`).
@@ -696,19 +717,19 @@ class UserRegistrationService {
 **Answer:**
 **LSP** says that if code works with a base type `T`, you should be able to drop in **any subtype `S`** without breaking behavior or throwing unexpected errors. Matching the type signature isn't enough — **behavior** has to match too.
 
-#### Real-world violation: `ReadOnlyDocument extends Document`
+#### Real-world violation: `ReadOnlyDocument extends TextDocument`
 ```typescript
-// ❌ Violates LSP: callers expecting a Document assume save() works
-class Document {
+// ❌ Violates LSP: callers expecting a TextDocument assume save() works
+class TextDocument {
   constructor(public content: string) {}
   save(): void {
     console.log("Saved:", this.content);
   }
 }
 
-class ReadOnlyDocument extends Document {
+class ReadOnlyDocument extends TextDocument {
   override save(): void {
-    // 💥 Breaks any caller looping over Document[] and calling doc.save()!
+    // 💥 Breaks any caller looping over TextDocument[] and calling doc.save()!
     throw new Error("Cannot save a read-only document");
   }
 }
@@ -797,7 +818,7 @@ All three are **Creational patterns** that separate *how* objects are built from
 
 | Pattern | Problem it solves | Frontend example |
 | --- | --- | --- |
-| **Factory Method** | Caller shouldn't know which concrete subclass to instantiate | Creating `ToastNotification` vs `BannerNotification` from a type config |
+| **Factory (Simple / Method)** | Caller shouldn't know which concrete class to instantiate | Creating `ToastNotification` vs `BannerNotification` from a type config |
 | **Abstract Factory** | Creating **families** of related objects that must match each other | Theme / design-system kit producing matching `Button` + `Modal` + `Input` |
 | **Builder** | Constructing a complex object with many optional settings step-by-step | `HttpRequestBuilder` or `QueryBuilder` (avoids 8-argument constructors) |
 
@@ -847,12 +868,8 @@ class DarkThemeFactory implements ThemeFactory {
 }
 
 class LightThemeFactory implements ThemeFactory {
-  createButton(): ButtonWidget {
-    return { render: (label) => `<button class="btn-light">${label}</button>` };
-  }
-  createModal(): ModalWidget {
-    return { render: (title) => `<dialog class="modal-light">${title}</dialog>` };
-  }
+  createButton(): ButtonWidget { return { render: (l) => `<button class="btn-light">${l}</button>` }; }
+  createModal(): ModalWidget { return { render: (t) => `<dialog class="modal-light">${t}</dialog>` }; }
 }
 
 // The caller can never mix a dark button with a light modal
@@ -912,6 +929,13 @@ All four are **Structural patterns** that wrap another object, so telling them a
 | **Decorator** | ✅ Same interface | Layer extra **behavior** dynamically around an object | Adding logging, caching, or retry behavior around an `HttpClient` |
 | **Facade** | ❌ Simpler interface | Hide a **complex subsystem** behind one clean entry point | Angular `UserFacade` hiding NgRx store + HTTP + router coordination |
 | **Proxy** | ✅ Same interface | Control **access** (lazy-loading, auth, caching, reactivity) | `LazyImageProxy`, Vue 3 reactive `Proxy`, rate-limited API proxy |
+
+```text
+Adapter:    Client ─(A)─▶ [Adapter]   ─(B)─▶ LegacySdk   (translates)
+Decorator:  Client ─(A)─▶ [Decorator] ─(A)─▶ Service     (enhances)
+Proxy:      Client ─(A)─▶ [Proxy]     ─(A)─▶ Service     (gatekeeps)
+Facade:     Client ─(S)─▶ [Facade]    ────▶ A + B + C    (simplifies)
+```
 
 ```typescript
 interface User {
@@ -974,7 +998,6 @@ class ProfilePageFacade {
     private readonly toasts: { error(msg: string): void },
   ) {}
 
-  // The page calls one method instead of coordinating three services
   async open(userId: string): Promise<User | null> {
     try {
       const user = await this.users.fetchUser(userId);
@@ -990,8 +1013,6 @@ class ProfilePageFacade {
 // Layers compose freely because Decorator and Proxy keep the same interface:
 // new CachedFetcher(new AuthGuardFetcher(new LegacySdkAdapter(sdk), () => auth.ok))
 ```
-
-- **Decorator vs Proxy:** the code looks the same. The difference is intent: a Decorator *adds* behavior (caching, logging), a Proxy *controls access* (auth, lazy loading, rate limits).
 
 - **Quick memory hook:** **Adapter** translates, **Decorator** enhances, **Facade** simplifies, **Proxy** gatekeeps.
 
@@ -1101,35 +1122,27 @@ unsubscribe(); // Crucial on component destroy (e.g., ngOnDestroy / DestroyRef)
 In real Angular apps you rarely hand-roll the observer list. A `Subject` *is* the subject, and each `subscribe()` call registers an observer.
 
 ```typescript
-import { Injectable, Component, inject } from "@angular/core";
+import { Injectable, Component, inject, signal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { Subject } from "rxjs";
 
-export type UserEvent =
-  | { type: "login"; userId: string }
-  | { type: "logout" };
+export type UserEvent = { type: "login"; userId: string } | { type: "logout" };
 
 @Injectable({ providedIn: "root" })
 export class UserEventBus {
-  // Keep the Subject private so only the bus can emit (encapsulation)
   readonly #events = new Subject<UserEvent>();
-  readonly events$ = this.#events.asObservable();
-
-  emit(event: UserEvent): void {
-    this.#events.next(event);
-  }
+  readonly events$ = this.#events.asObservable(); // read-only stream for consumers
+  emit(event: UserEvent): void { this.#events.next(event); }
 }
 
-@Component({ selector: "app-header", template: `{{ status }}` })
+@Component({ selector: "app-header", template: `{{ status() }}` })
 export class HeaderComponent {
-  status = "Signed out";
+  readonly status = signal("Signed out");
 
   constructor() {
     inject(UserEventBus)
-      .events$.pipe(takeUntilDestroyed()) // auto-unsubscribes when the component is destroyed
-      .subscribe((event) => {
-        this.status = event.type === "login" ? `Hi ${event.userId}` : "Signed out";
-      });
+      .events$.pipe(takeUntilDestroyed())
+      .subscribe((e) => this.status.set(e.type === "login" ? `Hi ${e.userId}` : "Signed out"));
   }
 }
 ```
@@ -1138,6 +1151,10 @@ export class HeaderComponent {
 - **`takeUntilDestroyed()`** must be called in an injection context (constructor or field initializer). Outside one, pass a `DestroyRef`: `takeUntilDestroyed(this.destroyRef)`.
 
 #### Observer vs Pub/Sub vs RxJS
+```text
+Observer:  [Subject] ───────────────▶ [Observer A], [Observer B]
+Pub/Sub:   [Publisher] ─▶ [Broker] ──▶ [Subscriber A], [Subscriber B]
+```
 | Pattern | Coupling | Communication |
 | --- | --- | --- |
 | **Observer** | Subject directly holds references to its observers | Direct, usually synchronous (`subject.notify()`) |
@@ -1226,34 +1243,23 @@ class HistoryStack {
     this.undoStack.push(cmd);
     this.redoStack = []; // new action clears redo branch
   }
-
   undo(): void {
     const cmd = this.undoStack.pop();
-    if (!cmd) return;
-    cmd.undo();
-    this.redoStack.push(cmd);
+    if (cmd) { cmd.undo(); this.redoStack.push(cmd); }
   }
-
   redo(): void {
     const cmd = this.redoStack.pop();
-    if (!cmd) return;
-    cmd.execute();
-    this.undoStack.push(cmd);
+    if (cmd) { cmd.execute(); this.undoStack.push(cmd); }
   }
 }
 ```
 
 #### Memento: snapshot private state without exposing it
 ```typescript
-// TypeScript has no `friend` classes, so a module-private WeakMap keeps
-// snapshot data hidden from outside callers while TextEditor can still read it.
-const mementoState = new WeakMap<
-  EditorMemento,
-  { readonly text: string; readonly cursor: number }
->();
+// Module-private WeakMap keeps snapshot state opaque to outside callers
+const mementoState = new WeakMap<EditorMemento, { readonly text: string; readonly cursor: number }>();
 
 export class EditorMemento {
-  // Opaque token with no readable fields or callbacks for external callers
   readonly #brand = Symbol("EditorMemento");
 }
 
@@ -1267,21 +1273,19 @@ export class TextEditor {
   }
 
   save(): EditorMemento {
-    const memento = new EditorMemento();
-    mementoState.set(memento, { text: this.#text, cursor: this.#cursor });
-    return memento;
+    const m = new EditorMemento();
+    mementoState.set(m, { text: this.#text, cursor: this.#cursor });
+    return m;
   }
 
-  restore(memento: EditorMemento): void {
-    const state = mementoState.get(memento);
-    if (!state) throw new Error("Unknown or foreign memento");
+  restore(m: EditorMemento): void {
+    const state = mementoState.get(m);
+    if (!state) throw new Error("Unknown memento");
     this.#text = state.text;
     this.#cursor = state.cursor;
   }
 
-  get text(): string {
-    return this.#text;
-  }
+  get text(): string { return this.#text; }
 }
 
 const editor = new TextEditor();
@@ -1325,6 +1329,11 @@ Spot these classic OOP **code smells** early in code reviews before they turn in
 Classic OOP mutates internal state in place (`cart.addItem(sku)`), while reactive UIs (React, Redux, Angular `OnPush` / Signals) rely on **new immutable references** to spot changes. Mutating a class instance directly inside UI state leads to stale renders, broken memoization, and DevTools state that won't serialize.
 
 #### The hybrid architecture that works in production
+```text
+[ Stateful OOP Store ] ──(immutable snapshot)──▶ [ Reactive UI ]
+   (mutates #items,        Object.freeze /          (OnPush / React /
+    guards invariants)     Signals / Selector        memoization safe)
+```
 1. **Keep the UI store / Signals immutable and serializable:** store plain data snapshots (DTOs or value records) in React state, Redux, or NgRx so change detection, time-travel debugging, and SSR hydration just work.
 2. **Use OOP at the Domain & Service boundaries:**
    - **Immutable Value Objects / Rich Domain Models** whose methods return new instances (`cart.withItem(item)`), OR

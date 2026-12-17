@@ -39,6 +39,14 @@ Hands-on, senior-level JavaScript coding problems drawn from real production fro
 **Problem:** When an access token expires while 5 dashboard requests run in parallel, trigger **only one** `/auth/refresh` call, pause the other 4 requests, replay all 5 with the new token, avoid infinite retry loops, and force logout if refresh fails.
 
 **Answer:**
+```text
+Req 1..5 ──▶ 401 ──┐
+                   ├──▶ 1× POST /auth/refresh (shared refreshPromise)
+(paused)           │           │ new accessToken
+                   ▼           ▼
+Req 1..5 ◀── replay all 5 with new Bearer token (_retried: true)
+```
+
 ```javascript
 function createAuthFetch({ getToken, refreshToken, onLogout }) {
   let refreshPromise = null; // shared single-flight refresh promise
@@ -106,11 +114,23 @@ const apiFetch = createAuthFetch({
 
 **Answer:**
 ```javascript
-function createSearchClient(fetchResults, { delayMs = 250, cacheTtlMs = 30_000 } = {}) {
+function createSearchClient(fetchResults, { delayMs = 250, cacheTtlMs = 30_000, maxCache = 100 } = {}) {
   let timer = null;
   let controller = null;
   let latestSeq = 0; // protects against races even if fetchResults ignores `signal`
   const cache = new Map(); // query -> { data, expiresAt }
+
+  function setCache(query, data) {
+    const now = Date.now();
+    cache.delete(query);
+    if (cache.size >= maxCache) {
+      for (const [k, v] of cache) {
+        if (v.expiresAt <= now) cache.delete(k);
+      }
+      if (cache.size >= maxCache) cache.delete(cache.keys().next().value); // evict oldest
+    }
+    cache.set(query, { data, expiresAt: now + cacheTtlMs });
+  }
 
   function cancelPending() {
     if (timer !== null) {
@@ -141,6 +161,7 @@ function createSearchClient(fetchResults, { delayMs = 250, cacheTtlMs = 30_000 }
       onSuccess?.(cached.data);
       return;
     }
+    if (cached) cache.delete(query);
 
     onLoading?.(true);
     timer = setTimeout(async () => {
@@ -148,17 +169,20 @@ function createSearchClient(fetchResults, { delayMs = 250, cacheTtlMs = 30_000 }
       controller = new AbortController();
       const { signal } = controller;
 
+      let data;
       try {
-        const data = await fetchResults(query, { signal });
-        if (seq !== latestSeq || signal.aborted) return; // drop stale response
-        cache.set(query, { data, expiresAt: Date.now() + cacheTtlMs });
-        onSuccess?.(data);
+        data = await fetchResults(query, { signal });
       } catch (err) {
         if (err?.name === "AbortError" || seq !== latestSeq) return;
+        onLoading?.(false);
         onError?.(err);
-      } finally {
-        if (seq === latestSeq) onLoading?.(false);
+        return;
       }
+
+      if (seq !== latestSeq || signal.aborted) return; // drop stale response
+      setCache(query, data);
+      onLoading?.(false);
+      onSuccess?.(data); // outside fetch try/catch so UI errors don't trigger onError
     }, delayMs);
   }
 
@@ -185,6 +209,13 @@ function createSearchClient(fetchResults, { delayMs = 250, cacheTtlMs = 30_000 }
 **Problem:** Build a data-fetching cache (like TanStack Query / SWR) where 3 widgets requesting `"/api/user/42"` at the same time share **one** HTTP call, stale cached entries return right away while refreshing in the background, and memory stays capped with O(1) LRU eviction.
 
 **Answer:**
+```text
+0              staleAt                  expiresAt
+├─── Fresh ────┼─── Stale (SWR) ────────┼─── Expired ───▶
+return cached   return cached now        block & await
+(no network)    + refresh in bg          fresh fetch
+```
+
 ```javascript
 class SwrCache {
   #maxEntries;
@@ -193,12 +224,16 @@ class SwrCache {
   #versions = new Map(); // key -> number (guards against stale writes after invalidate)
 
   constructor({ maxEntries = 100 } = {}) {
-    this.#maxEntries = maxEntries;
+    this.#maxEntries = Math.max(1, maxEntries);
   }
 
-  #getEntry(key) {
+  #getEntry(key, now) {
     if (!this.#cache.has(key)) return undefined;
     const entry = this.#cache.get(key);
+    if (now >= entry.expiresAt) {
+      this.#cache.delete(key);
+      return undefined; // evict expired entry instead of promoting it in LRU
+    }
     // Refresh recency in O(1)
     this.#cache.delete(key);
     this.#cache.set(key, entry);
@@ -212,6 +247,7 @@ class SwrCache {
     } else if (this.#cache.size >= this.#maxEntries) {
       const oldestKey = this.#cache.keys().next().value;
       this.#cache.delete(oldestKey);
+      if (!this.#inflight.has(oldestKey)) this.#versions.delete(oldestKey); // prevent version map leak
     }
     this.#cache.set(key, {
       value,
@@ -245,9 +281,9 @@ class SwrCache {
 
   async query(key, fetcher, { staleTimeMs = 5_000, ttlMs = 60_000, onUpdate } = {}) {
     const now = Date.now();
-    const entry = this.#getEntry(key);
+    const entry = this.#getEntry(key, now);
 
-    if (entry && now < entry.expiresAt) {
+    if (entry) {
       if (now >= entry.staleAt) {
         // Stale-while-revalidate: return cached value now, refresh in background
         this.#revalidate(key, fetcher, { staleTimeMs, ttlMs })
@@ -287,18 +323,9 @@ const loadUser = (id) => store.query(`user:${id}`, () => fetch(`/api/users/${id}
 ```javascript
 function sleep(ms, signal) {
   return new Promise((resolve, reject) => {
-    if (signal?.aborted) {
-      reject(new DOMException("Upload cancelled", "AbortError"));
-      return;
-    }
-    const onAbort = () => {
-      clearTimeout(timer);
-      reject(new DOMException("Upload cancelled", "AbortError"));
-    };
-    const timer = setTimeout(() => {
-      signal?.removeEventListener("abort", onAbort);
-      resolve();
-    }, ms);
+    if (signal?.aborted) return reject(signal.reason ?? new DOMException("Upload cancelled", "AbortError"));
+    const onAbort = () => { clearTimeout(timer); reject(signal.reason ?? new DOMException("Upload cancelled", "AbortError")); };
+    const timer = setTimeout(() => { signal?.removeEventListener("abort", onAbort); resolve(); }, ms);
     signal?.addEventListener("abort", onAbort, { once: true });
   });
 }
@@ -335,6 +362,7 @@ async function uploadFiles(
         if (attempt === maxRetries || !retryable) throw err;
 
         bytesLoaded[idx] = 0; // reset failed attempt's progress before retrying
+        reportProgress();
         const delay = Math.min(8_000, 300 * 2 ** attempt) * (0.5 + Math.random() * 0.5);
         await sleep(delay, signal);
       }
@@ -350,12 +378,14 @@ async function uploadFiles(
         reportProgress();
         results[idx] = { status: "fulfilled", file: files[idx].name, value };
       } catch (reason) {
+        bytesLoaded[idx] = 0;
+        reportProgress();
         results[idx] = { status: "rejected", file: files[idx].name, reason };
       }
     }
   }
 
-  const workerCount = Math.min(concurrency, files.length);
+  const workerCount = Math.min(Math.max(1, concurrency), files.length);
   await Promise.all(Array.from({ length: workerCount }, worker));
 
   // Fill any unclaimed slots after cancellation so `results` has no sparse holes
@@ -384,6 +414,18 @@ async function uploadFiles(
 **Problem:** Build an HTTP client wrapper that enforces a per-request timeout, retries transient failures with jittered backoff, and opens a 3-state **circuit breaker** (`CLOSED` → `OPEN` → `HALF_OPEN`) when a backend service is repeatedly failing.
 
 **Answer:**
+```text
+             failures >= threshold
+┌────────┐ ─────────────────────────▶ ┌────────┐
+│ CLOSED │                            │  OPEN  │ (fail fast)
+└───▲────┘                            └───┬────┘
+    │ probe OK                            │ resetTimeoutMs
+    │                                     ▼
+    │      ┌───────────┐  probe fails
+    └──────┤ HALF_OPEN ├──────────────▶ back to OPEN
+           └───────────┘  (1 probe, 0 retries)
+```
+
 ```javascript
 class ResilientClient {
   #state = "CLOSED"; // CLOSED | OPEN | HALF_OPEN
@@ -430,20 +472,11 @@ class ResilientClient {
     }
   }
 
-  #sleep(ms, signal) {
+  #sleep(ms, signal) { // abortable delay (same pattern as P4)
     return new Promise((resolve, reject) => {
-      if (signal?.aborted) {
-        reject(signal.reason ?? new DOMException("Aborted", "AbortError"));
-        return;
-      }
-      const onAbort = () => {
-        clearTimeout(timer);
-        reject(signal.reason ?? new DOMException("Aborted", "AbortError"));
-      };
-      const timer = setTimeout(() => {
-        signal?.removeEventListener("abort", onAbort);
-        resolve();
-      }, ms);
+      if (signal?.aborted) return reject(signal.reason ?? new DOMException("Aborted", "AbortError"));
+      const onAbort = () => { clearTimeout(t); reject(signal.reason ?? new DOMException("Aborted", "AbortError")); };
+      const t = setTimeout(() => { signal?.removeEventListener("abort", onAbort); resolve(); }, ms);
       signal?.addEventListener("abort", onAbort, { once: true });
     });
   }
@@ -453,10 +486,11 @@ class ResilientClient {
       throw new Error("Circuit breaker is OPEN — failing fast");
     }
     const isHalfOpenProbe = this.#state === "HALF_OPEN";
+    const maxAttempts = isHalfOpenProbe ? 0 : this.retries; // 1 probe only in HALF_OPEN
 
     let lastErr;
     try {
-      for (let attempt = 0; attempt <= this.retries; attempt++) {
+      for (let attempt = 0; attempt <= maxAttempts; attempt++) {
         const timeoutSignal = AbortSignal.timeout(this.timeoutMs);
         const signal = options.signal
           ? AbortSignal.any([options.signal, timeoutSignal])
@@ -472,7 +506,7 @@ class ResilientClient {
         } catch (err) {
           lastErr = err;
           if (options.signal?.aborted) throw err; // caller cancelled — don't trip breaker
-          if (attempt < this.retries) {
+          if (attempt < maxAttempts) {
             const wait = 200 * 2 ** attempt * (0.5 + Math.random() * 0.5);
             await this.#sleep(wait, options.signal);
           }
@@ -509,6 +543,8 @@ class OfflineMutationQueue {
   #syncFn;
   #flushing = false;
   #inFlightId = null;
+  #retryTimer = null;
+  #retryAttempt = 0;
 
   constructor(storageKey, syncFn) {
     this.#storageKey = storageKey;
@@ -524,18 +560,30 @@ class OfflineMutationQueue {
   }
 
   #save(queue) {
-    localStorage.setItem(this.#storageKey, JSON.stringify(queue));
+    try {
+      localStorage.setItem(this.#storageKey, JSON.stringify(queue));
+    } catch (err) {
+      // QuotaExceededError or private-mode restriction — log/surface or fall back to IndexedDB
+      console.error("Failed to persist offline queue:", err);
+    }
   }
 
   enqueue({ entityId, type, payload }) {
     const queue = this.#load();
     const idempotencyKey = crypto.randomUUID();
 
-    // Coalesce unsent UPDATE mutations for the same entity (never mutate the in-flight item!)
+    // Coalesce into the latest unsent UPDATE for this entity (stop at any DELETE boundary)
     if (type === "UPDATE") {
-      const existingIdx = queue.findIndex(
-        (m) => m.entityId === entityId && m.type === "UPDATE" && m.idempotencyKey !== this.#inFlightId
-      );
+      let existingIdx = -1;
+      for (let i = queue.length - 1; i >= 0; i--) {
+        const m = queue[i];
+        if (m.entityId !== entityId) continue;
+        if (m.type === "DELETE") break; // never merge into a pre-delete UPDATE
+        if (m.type === "UPDATE" && m.idempotencyKey !== this.#inFlightId) {
+          existingIdx = i;
+          break;
+        }
+      }
       if (existingIdx !== -1) {
         queue[existingIdx] = {
           ...queue[existingIdx],
@@ -565,6 +613,8 @@ class OfflineMutationQueue {
 
   async flush() {
     if (this.#flushing || !navigator.onLine) return;
+    clearTimeout(this.#retryTimer);
+    this.#retryTimer = null;
     this.#flushing = true;
 
     try {
@@ -576,6 +626,7 @@ class OfflineMutationQueue {
         this.#inFlightId = next.idempotencyKey;
         try {
           await this.#syncFn(next); // server uses `next.idempotencyKey` to prevent duplicate writes
+          this.#retryAttempt = 0;
           // Remove ONLY the confirmed item by idempotencyKey
           this.#save(this.#load().filter((m) => m.idempotencyKey !== next.idempotencyKey));
         } catch (err) {
@@ -585,6 +636,10 @@ class OfflineMutationQueue {
             // Permanent validation/bad-request error: quarantine/drop so it doesn't poison the queue
             this.#save(this.#load().filter((m) => m.idempotencyKey !== next.idempotencyKey));
           } else {
+            if (navigator.onLine) {
+              const delay = Math.min(30_000, 1_000 * 2 ** this.#retryAttempt++);
+              this.#retryTimer = setTimeout(() => this.flush(), delay);
+            }
             break; // network/5xx/auth/rate-limit/conflict: stop to preserve strict FIFO order
           }
         } finally {
@@ -610,69 +665,48 @@ class OfflineMutationQueue {
 **Problem:** Implement an undo/redo history manager with a bounded stack size, transaction batching (grouping rapid typing or drag events into one undo step), and circular-safe snapshots so later mutations never corrupt past states.
 
 **Answer:**
-```javascript
-function cloneSnapshot(value, seen = new WeakMap()) {
-  if (value === null || typeof value !== "object") return value;
-  if (seen.has(value)) return seen.get(value);
-  if (value instanceof Date) return new Date(value.getTime());
-  if (value instanceof RegExp) {
-    const re = new RegExp(value.source, value.flags);
-    re.lastIndex = value.lastIndex;
-    return re;
-  }
-  if (value instanceof Map) {
-    const out = new Map();
-    seen.set(value, out);
-    value.forEach((v, k) => out.set(cloneSnapshot(k, seen), cloneSnapshot(v, seen)));
-    return out;
-  }
-  if (value instanceof Set) {
-    const out = new Set();
-    seen.set(value, out);
-    value.forEach((v) => out.add(cloneSnapshot(v, seen)));
-    return out;
-  }
-  const out = Array.isArray(value) ? [] : Object.create(Object.getPrototypeOf(value));
-  seen.set(value, out);
-  for (const key of Reflect.ownKeys(value)) {
-    const desc = Object.getOwnPropertyDescriptor(value, key);
-    if (desc.get || desc.set) {
-      Object.defineProperty(out, key, desc); // preserve accessors without invoking getters
-    } else {
-      Object.defineProperty(out, key, { ...desc, value: cloneSnapshot(desc.value, seen) });
-    }
-  }
-  return out;
-}
+```text
+[ s0, s1, s2 ]  ◀── undo ──  [ s3 ]  ── redo ──▶  [ s4, s5 ]
+    #past                   #present                #future
+                    (new push clears #future)
+```
 
+```javascript
 class HistoryManager {
   #past = [];
   #present;
   #future = [];
   #maxSize;
   #lastPushAt = 0;
+  #lastCoalesceable = false;
 
   constructor(initialState, { maxSize = 100 } = {}) {
-    this.#present = cloneSnapshot(initialState);
+    this.#present = structuredClone(initialState);
     this.#maxSize = maxSize;
   }
 
   get state() {
-    return cloneSnapshot(this.#present); // return copy so callers can't mutate internal history
+    return structuredClone(this.#present); // return copy so callers can't mutate internal history
   }
 
   push(nextState, { coalesceMs = 0 } = {}) {
     const now = Date.now();
-    const shouldMergeWithLast = coalesceMs > 0 && now - this.#lastPushAt < coalesceMs && this.#past.length > 0;
+    // Only merge if BOTH the previous and current push opted into coalescing
+    const shouldMergeWithLast =
+      coalesceMs > 0 &&
+      this.#lastCoalesceable &&
+      now - this.#lastPushAt < coalesceMs &&
+      this.#past.length > 0;
 
     if (!shouldMergeWithLast) {
       this.#past.push(this.#present);
       if (this.#past.length > this.#maxSize) this.#past.shift(); // evict oldest
     }
 
-    this.#present = cloneSnapshot(nextState);
+    this.#present = structuredClone(nextState);
     this.#future = []; // any new edit invalidates redo branch
     this.#lastPushAt = now;
+    this.#lastCoalesceable = coalesceMs > 0;
   }
 
   undo() {
@@ -680,6 +714,7 @@ class HistoryManager {
     this.#future.push(this.#present);
     this.#present = this.#past.pop();
     this.#lastPushAt = 0;
+    this.#lastCoalesceable = false;
     return this.state;
   }
 
@@ -688,6 +723,7 @@ class HistoryManager {
     this.#past.push(this.#present);
     this.#present = this.#future.pop();
     this.#lastPushAt = 0;
+    this.#lastCoalesceable = false;
     return this.state;
   }
 }
@@ -698,8 +734,8 @@ history.push({ title: "Draft 1", blocks: [] }, { coalesceMs: 500 });
 ```
 
 **Why it's tricky & edge cases:**
-- **Defending against shared references:** cloning on both `push` AND `state` read stops callers from mutating an object in-place and silently corrupting old history entries (in real apps, use `structuredClone()` or Immer patches for large state).
-- **Coalescing bursts:** passing `coalesceMs: 500` lets dragging a shape 60 times/second or typing a word collapse into a single clean Undo step instead of 60 tiny steps.
+- **Defending against shared references:** cloning on both `push` AND `state` read stops callers from mutating an object in-place and corrupting old history entries. Native `structuredClone()` handles circular refs, `Date`, `Map`, `Set`, `RegExp`, and `TypedArray`/`ArrayBuffer` — only swap in a custom `WeakMap`-backed cloner if state holds functions or class prototypes (or Immer patches for huge state).
+- **Coalescing bursts safely:** passing `coalesceMs: 500` collapses rapid typing or dragging into one Undo step, while tracking `#lastCoalesceable` ensures typing never merges into a prior discrete action (`coalesceMs: 0`).
 - **Invalidating redo:** any new `push()` clears `#future` so timeline branches never get tangled.
 
 ---
@@ -713,34 +749,45 @@ history.push({ title: "Draft 1", blocks: [] }, { coalesceMs: 500 });
 function deepEqual(a, b, seen = new Map()) {
   if (Object.is(a, b)) return true; // handles NaN === NaN and identical refs
   if (a === null || b === null || typeof a !== "object" || typeof b !== "object") return false;
-  if (Array.isArray(a) !== Array.isArray(b)) return false;
-  if ((a instanceof Date) !== (b instanceof Date)) return false;
-  if (a instanceof Date && b instanceof Date) return Object.is(a.getTime(), b.getTime());
+  if (Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)) return false;
+  if (a instanceof Date) return Object.is(a.getTime(), b.getTime());
+  if (a instanceof RegExp) return a.source === b.source && a.flags === b.flags;
 
   if (seen.get(a)?.has(b)) return true;
   if (!seen.has(a)) seen.set(a, new Set());
   seen.get(a).add(b);
 
+  if (a instanceof Set) {
+    if (a.size !== b.size) return false;
+    for (const v of a) if (!b.has(v)) return false;
+    return true;
+  }
+  if (a instanceof Map) {
+    if (a.size !== b.size) return false;
+    for (const [k, v] of a) if (!b.has(k) || !deepEqual(v, b.get(k), seen)) return false;
+    return true;
+  }
+
   const keysA = Object.keys(a);
   const keysB = Object.keys(b);
   if (keysA.length !== keysB.length) return false;
-
   return keysA.every((k) => Object.hasOwn(b, k) && deepEqual(a[k], b[k], seen));
 }
 
 const UNCHANGED = Symbol("UNCHANGED");
 
-function computePatch(initial, current) {
-  if (deepEqual(initial, current)) return UNCHANGED;
+function isPlainObject(v) {
+  if (v === null || typeof v !== "object") return false;
+  const proto = Object.getPrototypeOf(v);
+  return proto === Object.prototype || proto === null;
+}
 
-  // Arrays and built-ins are replaced wholesale in JSON Merge Patch
-  if (
-    initial === null || current === null ||
-    typeof initial !== "object" || typeof current !== "object" ||
-    Array.isArray(initial) || Array.isArray(current) ||
-    initial instanceof Date || current instanceof Date
-  ) {
-    return current;
+function computePatch(initial, current) {
+  if (Object.is(initial, current)) return UNCHANGED; // O(1) fast path without full subtree scan
+
+  // Non-plain values (primitives, arrays, Date, RegExp, Map, Set) are replaced wholesale
+  if (!isPlainObject(initial) || !isPlainObject(current)) {
+    return deepEqual(initial, current) ? UNCHANGED : current;
   }
 
   const patch = {};
@@ -824,14 +871,20 @@ class AnalyticsDispatcher {
     return true;
   }
 
+  #scheduleFlush() {
+    if (!this.#timer) {
+      this.#timer = setTimeout(() => this.flush(), this.#flushIntervalMs);
+    }
+  }
+
   track(name, properties = {}) {
     if (!this.#consumeToken()) return false; // drop noisy burst (e.g., scroll/mousemove spam)
 
     this.#queue.push({ name, properties, ts: Date.now() });
     if (this.#queue.length >= this.#batchSize) {
       this.flush();
-    } else if (!this.#timer) {
-      this.#timer = setTimeout(() => this.flush(), this.#flushIntervalMs);
+    } else {
+      this.#scheduleFlush();
     }
     return true;
   }
@@ -846,10 +899,11 @@ class AnalyticsDispatcher {
     const batch = this.#queue.splice(0, this.#queue.length);
     const body = JSON.stringify({ events: batch });
 
+    // Note: both sendBeacon and fetch({ keepalive: true }) share a ~64KB quota;
+    // split oversized unload batches in production, and only enable keepalive when unloading.
     if (useBeacon && typeof navigator !== "undefined" && navigator.sendBeacon) {
       const blob = new Blob([body], { type: "application/json" });
       if (navigator.sendBeacon(this.#endpoint, blob)) return;
-      // sendBeacon returned false (e.g., payload > 64KB quota) — fall through to keepalive fetch
     }
 
     try {
@@ -857,13 +911,14 @@ class AnalyticsDispatcher {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body,
-        keepalive: true, // survives page navigation even without sendBeacon
+        keepalive: useBeacon, // only apply 64KB-limited keepalive on unload/background
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
     } catch {
-      // Re-queue failed batch at the front (capped so offline errors don't leak memory)
+      // Re-queue failed batch at the front; drop OLDEST events if over cap and schedule retry
       this.#queue.unshift(...batch);
-      if (this.#queue.length > 500) this.#queue.length = 500;
+      if (this.#queue.length > 500) this.#queue = this.#queue.slice(-500);
+      this.#scheduleFlush();
     }
   }
 
@@ -890,6 +945,20 @@ class AnalyticsDispatcher {
 **Problem:** Given 100,000 rows with **variable heights**, the current `scrollTop`, and `viewportHeight`, calculate the exact visible `[startIndex, endIndex]` slice (with overscan buffer) and top/bottom spacer heights in **O(log n)** time using prefix sums and binary search.
 
 **Answer:**
+```text
+┌──────────────────────────────┐ 0 px
+│ Top Spacer (offsetTop)       │
+├──────────────────────────────┤ startIndex (overscan top)
+│ ░░░░ Overscan rows ░░░░      │
+╞══════════════════════════════╡ scrollTop
+│ ██ Visible Viewport ██       │ viewportHeight
+╞══════════════════════════════╡ scrollTop + viewportHeight
+│ ░░░░ Overscan rows ░░░░      │
+├──────────────────────────────┤ endIndex (overscan bottom)
+│ Bottom Spacer                │
+└──────────────────────────────┘ totalHeight
+```
+
 ```javascript
 class VirtualListEngine {
   #heights;
@@ -1016,28 +1085,33 @@ function createStore(initialState) {
   };
 }
 
-// Reference-equality memoized selector (like Redux reselect — uses WeakMap so old state is GC'd)
+// Memoized selector: WeakMap for object inputs (GC-safe), 1-slot cache for primitives
 function createSelector(inputSelector, projector) {
-  const cache = new WeakMap();
+  const objCache = new WeakMap();
+  let hasPrim = false, lastPrim, lastResult;
   return (state) => {
     const input = inputSelector(state);
     if (typeof input === "object" && input !== null) {
-      if (cache.has(input)) return cache.get(input);
-      const computed = projector(input);
-      cache.set(input, computed);
-      return computed;
+      if (objCache.has(input)) return objCache.get(input);
+      const res = projector(input);
+      objCache.set(input, res);
+      return res;
     }
-    return projector(input);
+    if (hasPrim && Object.is(input, lastPrim)) return lastResult;
+    hasPrim = true;
+    lastPrim = input;
+    return (lastResult = projector(input));
   };
 }
 
-// Usage: updating price AND tax synchronously fires the total subscriber only ONCE!
+// Usage: updating items AND taxRate synchronously fires the total subscriber only ONCE!
 const cartStore = createStore({ items: [{ price: 20, qty: 2 }], taxRate: 0.1 });
 const selectSubtotal = createSelector(
   (s) => s.items,
   (items) => items.reduce((sum, i) => sum + i.price * i.qty, 0)
 );
-const unsubscribe = cartStore.subscribe(selectSubtotal, (sub) => console.log("Subtotal:", sub));
+const selectTotal = (s) => +(selectSubtotal(s) * (1 + s.taxRate)).toFixed(2);
+const unsubscribe = cartStore.subscribe(selectTotal, (total) => console.log("Total:", total));
 ```
 
 **Why it's tricky & edge cases:**
@@ -1064,25 +1138,19 @@ class ResilientSocket {
 
   constructor(url, { onMessage, onStatusChange, onError, maxOutbox = 100 } = {}) {
     this.#url = url;
-    this.onMessage = onMessage;
-    this.onStatusChange = onStatusChange;
-    this.onError = onError;
-    this.maxOutbox = maxOutbox;
+    Object.assign(this, { onMessage, onStatusChange, onError, maxOutbox });
     this.#connect();
   }
 
   #connect() {
     this.onStatusChange?.("connecting");
-    const ws = new WebSocket(this.#url);
-    this.#socket = ws;
+    const ws = (this.#socket = new WebSocket(this.#url));
 
     ws.onopen = () => {
       if (ws !== this.#socket) return; // ignore stale socket
       this.#attempt = 0;
       this.onStatusChange?.("open");
       this.#startHeartbeat(ws);
-
-      // Flush buffered outbound messages in order
       while (this.#outbox.length > 0 && ws.readyState === WebSocket.OPEN) {
         ws.send(this.#outbox.shift());
       }
@@ -1090,14 +1158,11 @@ class ResilientSocket {
 
     ws.onmessage = (event) => {
       if (ws !== this.#socket) return;
-      if (event.data === "pong") {
-        clearTimeout(this.#pongTimeout);
-        return;
-      }
+      if (event.data === "pong") return clearTimeout(this.#pongTimeout);
       try {
         this.onMessage?.(JSON.parse(event.data));
       } catch (err) {
-        this.onError?.(err); // ignore or report malformed frames without crashing socket handler
+        this.onError?.(err); // report malformed frames without crashing socket handler
       }
     };
 
@@ -1108,7 +1173,11 @@ class ResilientSocket {
       if (!this.#closedByUser) this.#scheduleReconnect();
     };
 
-    ws.onerror = () => ws.close(); // triggers onclose uniformly
+    ws.onerror = (err) => {
+      if (ws !== this.#socket) return;
+      this.onError?.(err);
+      ws.close(); // triggers onclose uniformly
+    };
   }
 
   #startHeartbeat(ws) {
@@ -1136,9 +1205,14 @@ class ResilientSocket {
     const serialized = JSON.stringify(payload);
     if (this.#socket?.readyState === WebSocket.OPEN) {
       this.#socket.send(serialized);
-    } else if (this.#outbox.length < this.maxOutbox) {
-      this.#outbox.push(serialized);
+      return true;
     }
+    if (this.#outbox.length >= this.maxOutbox) {
+      this.onError?.(new Error("Outbox full — message dropped"));
+      return false;
+    }
+    this.#outbox.push(serialized);
+    return true;
   }
 
   close() {
@@ -1166,12 +1240,8 @@ const BLOCKED_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
 function parsePath(path) {
   if (Array.isArray(path)) return path.map(String);
-  const keys = [];
-  const re = /\[(['"])(.*?)\1\]|\[([^\]]+)\]|([^.[\]]+)/g;
-  for (const match of String(path).matchAll(re)) {
-    keys.push(match[2] ?? match[3] ?? match[4]);
-  }
-  return keys;
+  return [...String(path).matchAll(/\[(['"])(.*?)\1\]|\[([^\]]+)\]|([^.[\]]+)/g)]
+    .map((m) => m[2] ?? m[3] ?? m[4]);
 }
 
 function safeGet(obj, path, fallback) {
@@ -1194,7 +1264,8 @@ function safeSet(obj, path, value) {
     if (i === keys.length - 1) {
       cur[key] = value;
     } else {
-      if (cur[key] == null || typeof cur[key] !== "object") {
+      // Check Object.hasOwn so we never descend into or mutate inherited prototype objects
+      if (!Object.hasOwn(cur, key) || cur[key] == null || typeof cur[key] !== "object") {
         cur[key] = /^\d+$/.test(keys[i + 1]) ? [] : {};
       }
       cur = cur[key];
@@ -1206,21 +1277,16 @@ function safeSet(obj, path, value) {
 function flattenMessages(obj, prefix = "", out = {}) {
   for (const [key, value] of Object.entries(obj)) {
     const nextKey = prefix ? `${prefix}.${key}` : key;
-    if (value !== null && typeof value === "object" && !Array.isArray(value) && !(value instanceof Date)) {
-      if (Object.keys(value).length === 0) out[nextKey] = value;
-      else flattenMessages(value, nextKey, out);
-    } else {
-      out[nextKey] = value;
-    }
+    const isNested = value !== null && typeof value === "object" && !Array.isArray(value) && !(value instanceof Date);
+    if (isNested && Object.keys(value).length > 0) flattenMessages(value, nextKey, out);
+    else out[nextKey] = value;
   }
   return out;
 }
 
 function unflattenMessages(flat) {
   const out = {};
-  for (const [path, value] of Object.entries(flat)) {
-    safeSet(out, path, value);
-  }
+  for (const [path, value] of Object.entries(flat)) safeSet(out, path, value);
   return out;
 }
 

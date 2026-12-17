@@ -75,7 +75,7 @@ Angular is a TypeScript-first web framework maintained by Google. Unlike UI libr
 - **TypeScript & AOT compilation:** Angular type-checks and compiles templates ahead of time (AOT) into fast DOM instructions, catching typos and binding mismatches at build time.
 - **Consistency at scale:** Opinionated conventions keep large multi-team codebases consistent, making them easier to onboard onto and maintain.
 
-| Area | AngularJS (1.x, EOL Dec 2021) | Modern Angular (2+ / v17–v21+) |
+| Area | AngularJS (1.x, EOL Dec 2021) | Modern Angular (2+ / v17–v22+) |
 | --- | --- | --- |
 | Language | JavaScript | TypeScript |
 | Architecture | MVC (`$scope`, controllers) | Component-based (standalone by default) |
@@ -269,6 +269,18 @@ export class QuantityPicker {
 Lifecycle hooks let you run code at specific moments from component creation to destruction.
 
 **Execution order:**
+
+```text
+Create:  constructor ──▶ ngOnChanges* ──▶ ngOnInit (once)
+                             │
+Every CD:  ngDoCheck ──▶ ngAfterContentChecked ──▶ ngAfterViewChecked
+             (init once: ngAfterContentInit / ngAfterViewInit)
+                             │
+Browser:   afterNextRender (once) / afterEveryRender (every render)
+                             │
+Destroy:   ngOnDestroy / DestroyRef.onDestroy (once)
+```
+
 1. **`constructor`** — Class instantiation and `inject()` calls. Inputs aren't bound yet.
 2. **`ngOnChanges`** — Runs whenever a decorator `@Input()` changes (including once before `ngOnInit`). *With signal `input()`, prefer `computed()` instead.*
 3. **`ngOnInit`** — Runs once after initial inputs are set. Good for one-time initialization.
@@ -457,12 +469,10 @@ A **service** is a class (marked with `@Injectable`) that holds business logic, 
   - Removes `super(...)` parameter forwarding when extending a base class.
 
 ```typescript
-import { inject, Injectable, signal } from "@angular/core";
-import { HttpClient } from "@angular/common/http";
+import { Injectable, signal } from "@angular/core";
 
 @Injectable({ providedIn: "root" })
 export class AuthService {
-  private readonly http = inject(HttpClient);
   private readonly _currentUser = signal<User | null>(null);
 
   readonly currentUser = this._currentUser.asReadonly();
@@ -471,6 +481,9 @@ export class AuthService {
     this._currentUser.set(null);
   }
 }
+
+// Inject anywhere in an injection context:
+// private readonly auth = inject(AuthService);
 ```
 
 ---
@@ -482,17 +495,12 @@ Angular supports three form approaches depending on complexity and Angular versi
 
 | Aspect | Template-Driven (`FormsModule`) | Reactive Forms (`ReactiveFormsModule`) | Signal Forms (`@angular/forms/signals`) |
 | --- | --- | --- | --- |
-| Source of truth | Template (`ngModel`, directives) | TypeScript (`FormGroup`, `FormControl`, `FormArray`) | Signal model (`form(modelSignal, schema)`) |
-| Reactivity | Two-way binding, async control creation | RxJS (`valueChanges`, `statusChanges`) | Fine-grained Signals (synchronous reads, `computed()`) |
-| Validation | HTML attributes & validator directives | Pure functions (`Validators.required`, custom fns) | Declarative schema rules (`required`, `email`, cross-field) |
-| Dynamic fields / testing | Harder for complex dynamic rows | Strong, battle-tested, strongly typed | Minimal boilerplate, native zoneless & signal integration |
+| Model & Reactivity | Template (`ngModel`), async control creation | TypeScript (`FormGroup`/`FormControl`), RxJS streams | Signal model (`form(model, schema)`), synchronous Signals |
+| Validation | HTML attributes & directives | Pure functions (`Validators.required`, custom fns) | Declarative schema rules (`required`, `email`, `validateAsync`) |
 | Best for | Very simple forms (login, newsletter) | Complex enterprise forms in existing apps | Modern greenfield Angular apps (v21+ / stable in v22+) |
 
 ```typescript
-// Typed Reactive Form example
-import { Component, inject } from "@angular/core";
-import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
-
+// Typed Reactive Form
 @Component({
   selector: "app-login-form",
   imports: [ReactiveFormsModule],
@@ -506,7 +514,6 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from "@angula
 })
 export class LoginForm {
   private readonly fb = inject(NonNullableFormBuilder);
-
   protected readonly form = this.fb.group({
     email: ["", [Validators.required, Validators.email]],
     password: ["", [Validators.required, Validators.minLength(8)]],
@@ -515,7 +522,6 @@ export class LoginForm {
   protected submit(): void {
     if (this.form.invalid) return;
     const { email, password } = this.form.getRawValue(); // typed as { email: string; password: string }
-    console.log(email, password.length);
   }
 }
 ```
@@ -531,6 +537,18 @@ Angular uses **two parallel injector hierarchies**:
 2. **`EnvironmentInjector` hierarchy:** Root injector (`providedIn: 'root'`, `appConfig.providers`) plus route-level `providers` on lazy-loaded routes (`{ path: 'admin', providers: [AdminService] }`).
 
 **Resolution order when a component calls `inject(Token)`:**
+
+```text
+ElementInjector Tree (DOM)          EnvironmentInjector Tree
+┌─────────────────────────┐         ┌──────────────────────────────┐
+│ Child  (self / skipSelf)│         │ Route Injector (lazy route)  │
+│   ▲                     │         │   ▲                          │
+│ Parent (host boundary)  │         │ Root Injector (providedIn)   │
+│   ▲                     │         │   ▲                          │
+│ Root Component ─────────┼────────▶│ Platform ──▶ NullInjector    │
+└─────────────────────────┘ fallback└──────────────────────────────┘
+```
+
 1. Walk **up** the `ElementInjector` tree from the requesting element to the root component.
 2. If not found, walk **up** the `EnvironmentInjector` tree (closest route injector → root injector → platform injector → `NullInjector`).
 3. If still not found, throw `NullInjectorError` (unless `{ optional: true }`).
@@ -562,7 +580,7 @@ Because TypeScript interfaces are erased at runtime, you can't use an `interface
 - **`useValue`:** Provides a static value or config object.
 - **`useFactory`:** Builds a dependency dynamically at runtime (use `inject()` inside the factory — no `deps: [...]` array needed).
 - **`useExisting`:** Aliases one token to an already-provided token (shares the exact same instance, unlike `useClass` which creates a second instance).
-- **`multi: true`:** Registers multiple providers under one token; injecting it returns an array `T[]` (used by `APP_INITIALIZER`, `NG_VALIDATORS`, plugin registries).
+- **`multi: true`:** Registers multiple providers under one token; injecting it returns an array `T[]` (used by `NG_VALIDATORS`, `NG_VALUE_ACCESSOR`, plugin registries; note `provideAppInitializer()` replaced deprecated `APP_INITIALIZER` in v19).
 
 ```typescript
 import { inject, InjectionToken, Provider } from "@angular/core";
@@ -648,7 +666,7 @@ Signals and RxJS solve different problems and complement each other:
 - **`toSignal(obs$, { initialValue })`:** Subscribes to an `Observable` and exposes its latest value as a read-only `Signal`. Automatically unsubscribes when the injection context (component/service) is destroyed.
   - Without `initialValue` (or `requireSync: true` for synchronous `BehaviorSubject`s), its type is `Signal<T | undefined>`.
   - Subscribes **eagerly** (unlike `async` pipe, which subscribes when rendered).
-- **`toObservable(sig)`:** Converts a `Signal` into an `Observable` (uses an internal `effect`, so rapid synchronous signal updates are **glitched/coalesced** and only the stabilized value is emitted).
+- **`toObservable(sig)`:** Converts a `Signal` into an `Observable` (uses an internal `effect`, so rapid synchronous signal updates are **coalesced/batched** and only the stabilized value is emitted).
 
 ```typescript
 import { Component, inject, signal } from "@angular/core";
@@ -683,6 +701,17 @@ export class UserSearch {
 
 **Answer:**
 Change detection keeps the DOM in sync with your component state.
+
+```text
+Default (checks all)    OnPush (checks path)     Signal Local CD (v17+)
+       [App]*                 [App]*                   [App] (path)
+      /      \               /      \                 /      \
+   [A]*      [B]*         [A]       [B]*           [A]       [B] (path)
+   /  \      /  \         / \       /  \           / \       /  \
+ [C]*[D]*  [E]*[F]*     [C] [D]  [E]* [F]*       [C] [D]   [E]  [F]*
+                                  (dirty!)                    (signal!)
+ * = template bindings re-checked
+```
 
 - **`ChangeDetectionStrategy.Default`:** On every CD cycle, Angular walks the entire component tree top-down and re-checks bindings in every component (unless an `OnPush` ancestor skips it).
 - **`ChangeDetectionStrategy.OnPush`:** Angular skips checking the component subtree unless one of these happens:
@@ -853,24 +882,15 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 - **`httpResource()`:** Specialized wrapper over `HttpClient` (so it participates in interceptors and transfer cache). Fetches automatically whenever its reactive inputs change and cancels stale in-flight requests.
 
 ```typescript
-import { Component, computed, input } from "@angular/core";
-import { httpResource } from "@angular/common/http";
-
-@Component({ selector: "app-user-profile", template: `...` })
-export class UserProfile {
-  readonly userId = input.required<string>();
-
-  // Automatically re-fetches and cancels in-flight requests when userId() changes
-  // Return undefined from the function to skip fetching (status becomes 'idle')
-  protected readonly user = httpResource<User>(() =>
-    this.userId() ? `/api/users/${this.userId()}` : undefined,
-  );
-
-  // IMPORTANT: guard value() with hasValue(), because value() throws when status() === 'error'
-  protected readonly displayName = computed(() =>
-    this.user.hasValue() ? this.user.value().name : "Loading...",
-  );
-}
+// Auto-fetches & cancels stale requests when userId() changes; return undefined to stay 'idle'
+readonly userId = input.required<string>();
+protected readonly user = httpResource<User>(() =>
+  this.userId() ? `/api/users/${this.userId()}` : undefined,
+);
+// Guard value() with hasValue() — value() throws when status() === 'error'
+protected readonly displayName = computed(() =>
+  this.user.hasValue() ? this.user.value().name : "Loading...",
+);
 ```
 
 - **Rule of thumb:** Use `httpResource` for reactive **reads** (`GET`), and use `HttpClient` directly for **mutations** (`POST`, `PUT`, `PATCH`, `DELETE`).
@@ -1052,20 +1072,25 @@ In legacy `NgModule`-based Angular apps, `CoreModule` and `SharedModule` were co
 ### 🔴 Q27. How does Zone.js work under the hood, and how does Zoneless Angular replace it?
 
 **Answer:**
+```text
+Zone.js:  Async API (patched) ─▶ NgZone ─▶ Top-down CD on whole tree
+Zoneless: Signal / Event / markForCheck ─▶ Scheduler ─▶ Only dirty views
+```
+
 **How Zone.js works:**
 Zone.js monkey-patches asynchronous browser APIs (`setTimeout`, `Promise`, `addEventListener`, `fetch`, `XMLHttpRequest`, `requestAnimationFrame`). Whenever any patched async task finishes, Zone.js notifies Angular (`NgZone.onMicrotaskEmpty`), which triggers a **top-down change detection pass** across the app — even if the async event didn't change any state or only affected one leaf component.
 
 - **Legacy optimization:** Wrap high-frequency or non-UI async work (scroll listeners, canvas loops, WebSocket heartbeats) in `ngZone.runOutsideAngular(() => ...)` and re-enter with `ngZone.run(() => ...)` only when UI state actually changes.
 
 **How Zoneless Angular works:**
-Zoneless removes `zone.js` completely (enabled via `provideZonelessChangeDetection()` in Angular 18–20, and the **default for new apps in Angular 21+**). Instead of guessing when state *might* have changed, Angular schedules change detection **only** on explicit notifications:
+Zoneless removes `zone.js` completely (`provideExperimentalZonelessChangeDetection()` in Angular 18–19, stabilized and renamed to `provideZonelessChangeDetection()` in v20, and the **default for new apps in Angular 21+**). Instead of guessing when state *might* have changed, Angular schedules change detection **only** on explicit notifications:
 1. A **Signal** read in a template changes.
 2. A **template event listener** fires.
 3. An **`AsyncPipe`** emits or **`ChangeDetectorRef.markForCheck()`** is called.
 4. A component is attached/detached or an input changes via `ComponentRef.setInput()`.
 
 ```typescript
-// app.config.ts (Angular 18–20; built-in default in v21+)
+// app.config.ts (v20+; built-in default in v21+)
 import { ApplicationConfig, provideZonelessChangeDetection } from "@angular/core";
 
 export const appConfig: ApplicationConfig = {
@@ -1137,6 +1162,13 @@ export const serverRoutes: ServerRoute[] = [
 ```
 
 **Evolution of Hydration:**
+
+```text
+Destructive:     SSR HTML ──▶ Destroy DOM ──▶ Rebuild on Client (flicker)
+Non-Destructive: SSR HTML ──▶ Reuse DOM + Event Replay ──▶ Interactive
+Incremental:     SSR HTML ──▶ Reuse DOM ──▶ @defer (hydrate on trigger)
+```
+
 1. **Destructive (legacy Angular Universal):** Browser threw away the server-rendered DOM and re-rendered the app from scratch — causing visible flicker and poor CLS.
 2. **Non-Destructive Hydration (`provideClientHydration()`):** Angular maps the existing server-rendered DOM nodes directly, attaches event listeners, and replays early user clicks (**Event Replay**) that happened before JS finished booting.
 3. **Incremental Hydration (`@defer (hydrate on ...)`):** The server renders the full HTML for SEO and instant paint, but the browser **delays downloading and hydrating** heavy subtrees until a trigger fires (`hydrate on viewport`, `hydrate on interaction`, `hydrate on hover`, `hydrate on idle`, `hydrate never`).
@@ -1158,15 +1190,15 @@ export const serverRoutes: ServerRoute[] = [
 **Answer:**
 During SSR, Angular runs your components on the server (Node.js or Edge), where `window`, `document`, `localStorage`, and layout APIs don't exist.
 
-**Key SSR production rules:**
-1. **Browser-only work:** Put DOM/storage/third-party widget code inside **`afterNextRender()`** or **`afterRenderEffect()`** (guaranteed to run only in the browser). Avoid conditionally rendering *different* template markup with `isPlatformBrowser()`, because DOM mismatches break hydration!
-2. **Use `DOCUMENT` token:** Inject `DOCUMENT` from `@angular/common` instead of touching global `document`.
-3. **Request & Response tokens (`@angular/core`):** Inject `REQUEST`, `RESPONSE_INIT`, and `REQUEST_CONTEXT` (all nullable — they are `null` during CSR/SSG). Never store per-request data in module-level variables or top-level `useValue` providers, or you'll **leak one user's data into another user's SSR response**.
-4. **HTTP Transfer Cache:** Angular caches `GET`/`HEAD` responses made on the server and serializes them into the HTML so the browser doesn't duplicate API calls on hydration. Exclude sensitive/user-specific endpoints with `transferCache: false` or `withHttpTransferCacheOptions({ filter })`.
-5. **Custom async stability (`PendingTasks`):** Angular waits for `HttpClient` and `resource()` before serializing SSR HTML. For custom async work (e.g., a WebSocket or third-party SDK), register it with `inject(PendingTasks).run(() => ...)` so SSR doesn't serialize an incomplete page.
+**Key SSR production rules (`Rule → Why`):**
+1. **Browser-only DOM/storage inside `afterNextRender()` / `afterRenderEffect()`** → Runs client-only without causing `isPlatformBrowser()` template mismatches that break hydration.
+2. **Inject `DOCUMENT` from `@angular/core` (v20+)** → Avoids touching global `document`, which doesn't exist on the server.
+3. **Inject nullable `REQUEST` / `RESPONSE_INIT` / `REQUEST_CONTEXT` (never module globals)** → Prevents leaking one user's per-request data into another user's SSR response.
+4. **Rely on HTTP Transfer Cache (exclude sensitive routes via `transferCache: false`)** → Serializes server `GET`/`HEAD` responses into HTML to prevent duplicate client fetches on hydration.
+5. **Wrap custom async work in `inject(PendingTasks).run(...)`** → Ensures SSR waits for non-`HttpClient` async tasks (WebSockets, SDKs) before serializing HTML.
 
 ```typescript
-import { Component, inject, PendingTasks, REQUEST, signal } from "@angular/core";
+import { Component, inject, REQUEST, signal } from "@angular/core";
 
 @Component({ selector: "app-locale-banner", template: `<p>Locale: {{ locale() }}</p>` })
 export class LocaleBanner {
@@ -1244,6 +1276,12 @@ export function useOnlineStatus(): Signal<boolean> {
 Mixing DOM reads (`getBoundingClientRect()`, `offsetWidth`) and DOM writes (`style.width = ...`) back and forth across components forces the browser to recalculate layout over and over (**forced synchronous layout / layout thrashing**).
 
 Standard `effect()` runs **before** Angular finishes updating the DOM. **`afterRenderEffect()`** runs **after** Angular renders the DOM (client-only, SSR-safe) and splits work into ordered phases across all components in a single frame:
+
+```text
+All Components Batched Per Frame:
+[earlyRead] ──▶ [write] ──▶ [mixedReadWrite] ──▶ [read] ──▶ 1 Layout Pass
+ (measure)      (mutate)     (3rd-party escape)  (final)    (no thrashing)
+```
 
 1. **`earlyRead`** — Read DOM geometry before any writes happen.
 2. **`write`** — Mutate the DOM (never read layout here). Receives the previous phase's result as a `Signal`.
@@ -1341,47 +1379,40 @@ export const routes: Routes = [
 The **Command pattern** wraps each user action in an object with `execute()` and `undo()` methods. Keeping the undo/redo stacks in **Signals** (instead of plain mutable arrays) makes sure `canUndo` and `canRedo` update automatically in zoneless and `OnPush` templates.
 
 ```typescript
-import { computed, Injectable, signal } from "@angular/core";
-
 export interface Command {
   readonly label: string;
   execute(): void;
   undo(): void;
 }
 
-@Injectable() // Provide at feature/editor component level so each editor has its own history
+@Injectable() // Scoped per editor component
 export class CommandHistory {
   private readonly undoStack = signal<readonly Command[]>([]);
   private readonly redoStack = signal<readonly Command[]>([]);
 
   readonly canUndo = computed(() => this.undoStack().length > 0);
   readonly canRedo = computed(() => this.redoStack().length > 0);
-  readonly lastAction = computed(() => this.undoStack().at(-1)?.label ?? null);
 
-  execute(command: Command): void {
-    command.execute();
-    this.undoStack.update((stack) => [...stack, command]);
+  execute(cmd: Command): void {
+    cmd.execute();
+    this.undoStack.update((s) => [...s, cmd]);
     this.redoStack.set([]); // New branch invalidates redo history
   }
 
   undo(): void {
-    const stack = this.undoStack();
-    const command = stack.at(-1);
-    if (!command) return;
-
-    command.undo();
-    this.undoStack.set(stack.slice(0, -1));
-    this.redoStack.update((redo) => [...redo, command]);
+    const cmd = this.undoStack().at(-1);
+    if (!cmd) return;
+    cmd.undo();
+    this.undoStack.update((s) => s.slice(0, -1));
+    this.redoStack.update((r) => [...r, cmd]);
   }
 
   redo(): void {
-    const redo = this.redoStack();
-    const command = redo.at(-1);
-    if (!command) return;
-
-    command.execute();
-    this.redoStack.set(redo.slice(0, -1));
-    this.undoStack.update((stack) => [...stack, command]);
+    const cmd = this.redoStack().at(-1);
+    if (!cmd) return;
+    cmd.execute();
+    this.redoStack.update((r) => r.slice(0, -1));
+    this.undoStack.update((s) => [...s, cmd]);
   }
 }
 ```
@@ -1395,6 +1426,16 @@ export class CommandHistory {
 
 **Answer:**
 Angular Signals use a **push-pull hybrid reactive graph** made of **Producer** nodes (`signal`, `computed`) and **Consumer** nodes (`computed`, `effect`, template views):
+
+```text
+         [A] (signal changes: push "dirty" + bump version)
+        /   \
+       ▼     ▼
+     [B]     [C]  (computed: lazy — not recalculated yet)
+        \   /
+         ▼ ▼
+         [D]      (pull on read: checks B & C first → computes once)
+```
 
 1. **Push phase (dirty marking):** When a writable `signal` changes, it increments its internal **version counter** and pushes a "possibly dirty" notification to its live consumers — **without** immediately recalculating any `computed` values.
 2. **Pull phase (lazy memoized evaluation):** A `computed` signal only recomputes when someone actually reads it (`total()`). Before recomputing, it checks its producers' version counters. If none changed, it returns the cached value in $O(1)$ time.
@@ -1454,7 +1495,7 @@ export class DashboardShell {
 **2. Lightweight Injection Tokens (tree-shaking optimization for libraries):**
 If a parent library component queries an optional child component class directly (`contentChild(HeavyCardHeader)`), the bundler **can't tree-shake** `HeavyCardHeader` even if the app never uses it — because the parent still references that class at runtime.
 
-- **Fix:** Create a tiny `abstract class CardHeaderToken {}`, have `HeavyCardHeader` extend it and provide `{ provide: CardHeaderToken, useExisting: HeavyCardHeader }`, and have the parent query `contentChild(CardHeaderToken)`. Now `HeavyCardHeader` is **100% tree-shaken** whenever the consumer omits it.
+- **Fix:** Create a tiny `abstract class CardHeaderToken {}`, have `HeavyCardHeader` extend it and provide `{ provide: CardHeaderToken, useExisting: forwardRef(() => HeavyCardHeader) }`, and have the parent query `contentChild(CardHeaderToken)`. Now `HeavyCardHeader` is **100% tree-shaken** whenever the consumer omits it.
 
 ---
 
@@ -1595,25 +1636,11 @@ Always **measure first, then optimize**:
 **Signal Forms** (experimental in v21, **stable in Angular v22+**) are Angular's signal-native, model-driven form system that replaces `FormGroup`/`FormControl`/`FormArray` and `ControlValueAccessor` boilerplate.
 
 **Core mental model:**
-1. **Model-driven:** Start with a writable `signal({...})` holding your form data (avoid `null`/`undefined` — use `""`, `0`, `[]`). Pass it to `form(modelSignal, schemaFn)`.
-2. **`FormField` (structure) vs `FieldState` (signals):** Navigating the tree (`userForm.address.city`) gives a `FormField`. **Calling it as a function** (`userForm.address.city()`) returns its `FieldState` signals (`value()`, `valid()`, `invalid()`, `touched()`, `dirty()`, `pending()`, `errors()`, `disabled()`, `hidden()`).
-   - Exception: array length is structural (`userForm.items.length`, no `()`).
-3. **Declarative schema rules:** Inside `form(model, (s) => { ... })`, `s` is a **path object** (not a signal). Use `valueOf(s.otherField)` and `stateOf(s.otherField)` inside rules like `required`, `email`, `min`, `disabled`, `hidden`, `readonly`, `debounce`, `applyWhen`, `applyEach`, and `validate`.
-4. **Async validation (`validateAsync`):** Integrates directly with `resource()` — requires `params: ({ value }) => value()`, `factory`, `onSuccess`, and a required `onError`.
-5. **Submission (`submit()`):** Marks all fields as touched and only runs the **async** callback if the form is valid.
+1. **Model-driven (`FormField` vs `FieldState`):** Pass a writable `signal({...})` to `form(model, schema)`. Navigating the tree (`signupForm.email`) returns a `FormField`; calling it (`signupForm.email()`) returns its `FieldState` signals (`value()`, `invalid()`, `touched()`, `pending()`, `errors()`). *(Array length is structural: `orderForm.items.length`.)*
+2. **Declarative schema rules:** Inside `form(model, (s) => ...)`, `s` is a path object supporting `required`, `email`, `debounce`, `disabled`, `hidden`, `applyWhen`, `applyEach`, cross-field `valueOf(s.other)`, and `resource()`-backed `validateAsync`.
+3. **Submission (`submit()`):** Marks all fields touched and runs the async callback only when the form is valid.
 
 ```typescript
-import { Component, resource, signal } from "@angular/core";
-import {
-  debounce,
-  email,
-  form,
-  FormField,
-  required,
-  submit,
-  validateAsync,
-} from "@angular/forms/signals";
-
 @Component({
   selector: "app-signup-form",
   imports: [FormField],
@@ -1635,28 +1662,16 @@ export class SignupForm {
     debounce(s.username, 300);
     validateAsync(s.username, {
       params: ({ value }) => value(),
-      factory: (username) =>
-        resource({
-          params: username,
-          loader: async ({ params, abortSignal }) => {
-            const res = await fetch(`/api/check-username?u=${encodeURIComponent(params)}`, {
-              signal: abortSignal,
-            });
-            return (await res.json()) as { taken: boolean };
-          },
-        }),
-      onSuccess: (res) => (res.taken ? { kind: "taken", message: "Username already taken" } : undefined),
+      factory: (u) => resource({ params: u, loader: ({ params, abortSignal }) => checkUsername(params, abortSignal) }),
+      onSuccess: (res) => (res.taken ? { kind: "taken", message: "Username taken" } : undefined),
       onError: () => ({ kind: "network", message: "Could not verify username" }),
     });
-
     required(s.email);
     email(s.email, { message: "Invalid email" });
   });
 
   protected onSubmit(): void {
-    submit(this.signupForm, async () => {
-      await fetch("/api/signup", { method: "POST", body: JSON.stringify(this.model()) });
-    });
+    submit(this.signupForm, async () => saveSignup(this.model()));
   }
 }
 ```
@@ -1698,7 +1713,7 @@ export class SignupForm {
 **Answer:**
 Starting in **Angular v21+**, **Vitest** replaced Karma as the default unit test runner, and tests run **zoneless** by default — which changes how you write component tests:
 
-1. **Act → `await fixture.whenStable()` → Assert:** In zoneless tests, signal updates and input changes schedule rendering asynchronously. **Avoid calling `fixture.detectChanges()`** (or `markForCheck()`, which won't refresh `OnPush` templates) — instead, update signals/inputs (`fixture.componentRef.setInput(...)`) or dispatch DOM events, then `await fixture.whenStable()`.
+1. **Act → `await fixture.whenStable()` → Assert:** In zoneless tests, signal updates and input changes schedule rendering asynchronously. **Avoid calling `fixture.detectChanges()`** (it bypasses zoneless scheduling and won't refresh `OnPush` views if nothing marked them dirty) — instead, update signals/inputs (`fixture.componentRef.setInput(...)`) or dispatch DOM events, then `await fixture.whenStable()` (or `TestBed.tick()`) so signal/scheduled CD runs properly.
 2. **Component Harnesses (`@angular/cdk/testing`):** Keep tests decoupled from brittle CSS selectors and internal DOM markup. Both Angular Material and `@angular/aria` ship official harnesses (e.g., `AccordionHarness`, `ListboxHarness`) via `TestbedHarnessEnvironment.loader(fixture)`.
 3. **`RouterTestingHarness`:** Tests routed components, guards, resolvers, and `withComponentInputBinding()` cleanly in a real navigation cycle (`await RouterTestingHarness.create('/users/42')`).
 
@@ -1727,14 +1742,11 @@ describe("Counter", () => {
 **Answer:**
 Angular went through a major modernization from v17 to v22. Knowing what changed — and how to migrate a real app without a risky rewrite — comes up often in senior interviews:
 
-| Version | Landmark Shifts |
+| Era | Landmark Shifts |
 | --- | --- |
-| **v17** | Built-in control flow (`@if`/`@for`/`@switch`), `@defer` deferrable views, esbuild/Vite application builder, `afterNextRender`. |
-| **v18** | Zoneless experimental, `<ng-content>` fallback content, `withEventReplay()`, template `@let` variables (v18.1). |
-| **v19** | **Standalone by default** (`standalone: true` no longer needed), `linkedSignal`, `resource`/`rxResource`, incremental hydration preview, `afterRenderEffect`. |
-| **v20** | Zoneless Developer Preview, `httpResource`, `createComponent` signal bindings (`inputBinding`/`outputBinding`), Vitest experimental, "Intent over Role" naming style. |
-| **v21** | **Zoneless default** for new apps, **Vitest default** test runner, `HttpClient` available by default, Signal Forms & Angular Aria preview, `@Service()` decorator. |
-| **v22** | **Signal Forms** & **Angular Aria** stable, incremental hydration + event replay enabled by default in `provideClientHydration()`, **`@boundary` / `@error`** template error boundaries (v22.2). |
+| **v17–v18** | Built-in control flow (`@if`/`@for`/`@switch`), `@defer`, esbuild/Vite builder, `afterNextRender`, `<ng-content>` fallback, `withEventReplay()`, `@let` (v18.1), experimental Zoneless. |
+| **v19–v20** | **Standalone by default** (v19), `linkedSignal`, `resource`/`rxResource`, `httpResource` (experimental in v19.2, expanded in v20), `afterRenderEffect`, incremental hydration preview, Zoneless Developer Preview (`provideZonelessChangeDetection()`), `createComponent` signal bindings, Vitest preview. |
+| **v21–v22** | **Zoneless & Vitest defaults** (v21), `HttpClient` provided by default, **Signal Forms** & **Angular Aria** (preview v21 → stable v22), `@Service()` (v22), incremental hydration + event replay enabled by default in `provideClientHydration()`, **`@boundary` / `@error`** template error boundaries (v22.2). |
 
 **Incremental migration playbook for a legacy `NgModule` + `Zone.js` enterprise app:**
 1. **Upgrade Angular major versions one at a time** (`ng update @angular/core @angular/cli`) and switch to the esbuild application builder.

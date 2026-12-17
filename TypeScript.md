@@ -66,12 +66,28 @@ TypeScript is a statically typed superset of JavaScript that checks your code be
 - **Important mental model:** because types are erased at runtime, TypeScript **can't** validate external data (API responses, `JSON.parse`, `localStorage`, URL params) on its own — you still need runtime checks at system boundaries (see Q25).
 - **Exceptions that DO emit runtime JS:** `enum`, `namespace` with values, and class parameter properties (`constructor(public x: number)`) generate actual JS code. Modern TypeScript encourages **erasable syntax** (see Q7 and Q35) so tools like Node.js can run `.ts` files by simply stripping types.
 
+```text
+[.ts Source Code] ──▶ [tsc Type Checker] ──▶ [Type Erasure] ──▶ [.js]
+                           │                      │
+                    Catches type bugs       Strips types/interfaces
+                    at compile time         (⚠ enum / param props
+                                             emit runtime JS)
+```
+
 ---
 
 ### 🟢 Q2. How do basic types and `any`, `unknown`, `never`, and `void` differ?
 
 **Answer:**
 TypeScript builds on JavaScript's primitives (`string`, `number`, `boolean`, `bigint`, `symbol`, `undefined`, `null`) plus arrays, tuples, and objects, and adds four special types — `any`, `unknown`, `never`, and `void` — that control how strictly values are checked.
+
+```text
+            [ unknown ]    (top: accepts anything; narrow to use)
+             /   |   \
+       string  number  object ...     ◀═════ [ any ] (escape hatch:
+             \   |   /                ═════▶  from anything, to all
+             [ never ]     (bottom)           except `never`)
+```
 
 | Type | What it means | Assignable **from** | Assignable **to** | Typical use |
 | --- | --- | --- | --- | --- |
@@ -262,8 +278,8 @@ TypeScript `enum`s emit extra runtime JavaScript code and have tricky quirks, so
 | --- | --- | --- | --- |
 | Emits extra runtime JS? | Yes (IIFE object) | Inlined away | Plain JS object (tree-shakeable) |
 | Works with `isolatedModules` / Vite / esbuild / Node strip-types? | Partial (fails `--erasableSyntaxOnly`) | ❌ Breaks single-file transpilers | ✅ Yes |
-| Numeric enum type safety | Weak (wide `number` variables are still assignable in TS 5.x; reverse mappings) | Same numeric quirks | ✅ Exact literal values only |
-| Pass plain literal directly? | Numeric: matching number literals ✅; String: ❌ (must import enum) | Same as `enum` | ✅ Yes (`"admin"`) |
+| Numeric enum type safety | Weak (any `number` — e.g. `const d: Direction = 999` — is assignable in TS 5.x; reverse mappings) | Same numeric quirks | ✅ Exact literal values only |
+| Pass plain literal directly? | Numeric: *any* `number` ✅ (even `999`); String: ❌ (must import enum) | Same as `enum` | ✅ Yes (`"admin"`) |
 
 ```typescript
 // ❌ Older pattern: numeric enums create reverse mappings and emit extra IIFE JS
@@ -367,6 +383,13 @@ const raw = "123" as unknown as number; // Still a string at runtime!
 | `const x = ... as Type` | ⚠️ Partial only | ❌ Overrides with `Type` | ❌ Can hide missing fields |
 | `const x = ... satisfies Type` | ✅ Yes | ✅ Keeps exact inferred types | ✅ Yes |
 
+```text
+: Type       ──▶ checks shape ✅ | widens to Type       | mutable
+as Type      ──▶ partial check ⚠ | overrides with Type  | can lie
+satisfies T  ──▶ checks shape ✅ | keeps exact inferred | safe ✅
+as const     ──▶ no schema check | deepest readonly lit | immutable
+```
+
 ```typescript
 type ColorValue = string | [number, number, number];
 type Palette = Record<string, ColorValue>;
@@ -406,15 +429,11 @@ const ROUTES = {
 `"strict": true` in `tsconfig.json` turns on TypeScript's core family of safety checks (and became the default in TypeScript 6.0), catching most `null`, `any`, and `this` bugs — while a few even stricter opt-in flags live outside it.
 
 #### Enabled automatically by `"strict": true`
-- **`strictNullChecks`** — `null` and `undefined` are distinct types, not silently assignable to every type (the single most impactful flag).
-- **`noImplicitAny`** — errors whenever TypeScript can't infer a type and would otherwise silently fall back to `any`.
-- **`strictFunctionTypes`** — checks function parameters contravariantly instead of bivariantly (catches unsafe callback bugs; see Q29).
-- **`strictBindCallApply`** — type-checks the arguments passed to `.bind()`, `.call()`, and `.apply()`.
-- **`strictPropertyInitialization`** — makes sure class properties are initialized in the constructor or when declared (requires `strictNullChecks`).
-- **`noImplicitThis`** — errors when `this` has an implicit `any` type.
-- **`useUnknownInCatchVariables`** — types `catch (err)` as `unknown` instead of `any` (TS 4.4+).
-- **`alwaysStrict`** — parses files in JS strict mode and emits `"use strict"`.
-- **`strictBuiltinIteratorReturn`** — types built-in iterator `.next()` return values as `undefined` instead of `any` (TS 5.6+).
+- **The big 3:**
+  - **`strictNullChecks`** — `null` and `undefined` are distinct types, not silently assignable everywhere (the single most impactful flag).
+  - **`noImplicitAny`** — errors when TypeScript can't infer a type instead of silently falling back to `any`.
+  - **`strictFunctionTypes`** — checks function parameters contravariantly to catch unsafe callbacks (see Q29).
+- **Plus 6 supporting checks:** `strictBindCallApply` (typed `.bind`/`.call`/`.apply`), `strictPropertyInitialization` (class fields initialized), `noImplicitThis`, `useUnknownInCatchVariables` (`catch (err)` is `unknown`), `alwaysStrict` (`"use strict"`), and `strictBuiltinIteratorReturn` (TS 5.6+).
 
 #### High-value strict flags NOT included in `"strict": true`
 - **`noUncheckedIndexedAccess`** — adds `| undefined` when reading array elements (`arr[0]`) or dynamic object keys (`dict[key]`). Huge real-world bug catcher!
@@ -689,6 +708,11 @@ type UserRouteParam = RouteParams<"/users/:userId/posts/:postId">;
 **Answer:**
 A **conditional type** is an `if/else` ternary for types (`T extends U ? X : Y`), and when `T` is an unwrapped (naked) generic parameter holding a union, TypeScript **distributes** the check across each union member one by one.
 
+```text
+Distributive (naked T):      A | B   ──▶  f(A) | f(B)
+Non-distributive ([T]):    [ A | B ] ──▶  f(A | B)
+```
+
 ```typescript
 // Basic conditional type
 type IsString<T> = T extends string ? true : false;
@@ -814,7 +838,7 @@ fetchUser(userId); // ✅
 ```
 
 - **Why `unique symbol` beats `{ _brand: "UserId" }`:** a `unique symbol` brand doesn't pollute autocomplete with fake string properties and has zero runtime footprint.
-- **`Object.keys()` structural-typing trap:** TypeScript intentionally types `Object.keys(obj)` as `string[]` (not `(keyof T)[]`) because structural subtypes can carry extra runtime keys — e.g., assigning a DB row `{ id, email, passwordHash }` to `PublicUser` (`{ id, email }`) is valid structurally, so `Object.keys(publicUser)` still includes `"passwordHash"` at runtime. Blindly casting `Object.keys(obj) as (keyof T)[]` hides extra keys and can leak sensitive fields; use an explicit allow-list (`pick`) when serializing.
+- **`Object.keys()` structural-typing trap:** `Object.keys(obj)` returns `string[]` (not `(keyof T)[]`) because a structural subtype can carry extra runtime keys beyond `T` (e.g., `passwordHash` on a `PublicUser`). Avoid casting it to `(keyof T)[]` — use an explicit allow-list (`pick`) when serializing.
 
 ---
 
@@ -859,7 +883,7 @@ if (bobScore !== undefined) {
 ### 🟡 Q22. How do `object`, `Object`, `{}`, and `Record<string, unknown>` differ?
 
 **Answer:**
-`{}` and `Object` accept **almost anything except `null` and `undefined`** (including numbers and strings!), `object` means any non-primitive, and **`Record<string, unknown>`** is what you usually want when you mean a plain key-value object.
+`{}` and `Object` accept **almost anything except `null` and `undefined`** (including numbers and strings!), `object` means any non-primitive, and **`Record<string, unknown>`** is what you usually want when you mean a plain key-value object (note: it also rejects `interface` instances because interfaces lack an implicit index signature — see Q4).
 
 | Type | Primitives (`"a"`, `42`, `true`)? | Plain objects (`{ a: 1 }`)? | Arrays & functions? | `null` / `undefined`? |
 | --- | --- | --- | --- | --- |
@@ -899,15 +923,7 @@ function logEntries(obj: Record<string, unknown>): void {
 - **Module augmentation:** uses interface declaration merging (`declare module "..."`) to add custom properties (like `req.currentUser` in Express, custom MUI theme tokens, or custom router meta fields) to existing exported interfaces or namespaces. (You can't augment `type` aliases or change existing property types to incompatible ones.)
 
 ```typescript
-// env.d.ts — typing globals, bundler asset imports, and augmenting third-party modules
-import "express-serve-static-core";
-
-declare global {
-  interface Window {
-    __APP_VERSION__: string;
-  }
-}
-
+// ambient.d.ts — script file (NO top-level import/export) for ambient modules & assets
 declare module "*.svg" {
   const src: string;
   export default src;
@@ -917,17 +933,24 @@ declare module "untyped-legacy-lib" {
   export function formatCurrency(amount: number, currency: string): string;
 }
 
+// express.d.ts — module file (top-level import makes it a module; no `export {}` needed)
+import "express-serve-static-core";
+
+declare global {
+  interface Window {
+    __APP_VERSION__: string;
+  }
+}
+
 // Module augmentation: safely extend an existing library interface
 declare module "express-serve-static-core" {
   interface Request {
     currentUser?: { id: string; role: "admin" | "user" };
   }
 }
-
-export {}; // Marks this file as a module so `declare global` and augmentation work
 ```
 
-- **Important rule:** a `.d.ts` file with no top-level `import` or `export` is treated as a **global script** (ambient). Adding `export {}` turns it into a module so declarations don't accidentally leak into the global scope.
+- **Important rule:** ambient module declarations (`declare module "*.svg"`) must live in a **script** `.d.ts` file (no top-level `import`/`export`), whereas `declare global` and module augmentations require a **module** `.d.ts` file (any top-level `import`, or `export {}` if there are no imports).
 
 ---
 
@@ -1054,7 +1077,7 @@ type First = FirstParam<(id: string, active: boolean) => void>; // string
 type UnpackPromise<T> = T extends PromiseLike<infer R> ? R : T;
 type Resolved = UnpackPromise<Promise<boolean>>; // boolean
 
-// 5. TS 4.7+: `infer` with `extends` constraints inside template literals
+// 5. TS 4.8+: `infer` with `extends` constraints inside template literals
 // Use a space delimiter so "404 Not Found" parses as 404 (without it, `${infer N extends number}${string}` matches just 4!)
 type ParseStatusCode<S extends string> =
   S extends `${infer N extends number} ${string}` ? N : never;
@@ -1072,16 +1095,13 @@ type Code = ParseStatusCode<"404 Not Found">; // 404 (number literal!)
 A **recursive type** references itself inside its own definition to walk nested structures of any depth — and the key to making them production-safe is handling **base cases** (primitives, functions, `Date`, arrays) and avoiding TypeScript's recursion-depth limit.
 
 ```typescript
-// 1. Production-safe DeepReadonly<T>: preserves functions, Dates, RegExps, Maps/Sets, AND tuple shapes
+// 1. Production-safe DeepReadonly<T>: preserves functions, Dates, RegExps, & tuple shapes
+//    (add ReadonlyMap/ReadonlySet branches if your state holds Maps or Sets)
 type Primitive = string | number | boolean | bigint | symbol | undefined | null;
 
 type DeepReadonly<T> = T extends Primitive | Function | Date | RegExp
   ? T
-  : T extends ReadonlyMap<infer K, infer V>
-    ? ReadonlyMap<DeepReadonly<K>, DeepReadonly<V>>
-    : T extends ReadonlySet<infer V>
-      ? ReadonlySet<DeepReadonly<V>>
-      : { readonly [K in keyof T]: DeepReadonly<T[K]> }; // Homomorphic: preserves arrays & tuples!
+  : { readonly [K in keyof T]: DeepReadonly<T[K]> }; // Homomorphic: preserves arrays & tuples!
 
 interface Config {
   db: { host: string; ports: [number, number] };
@@ -1114,9 +1134,9 @@ type UserPaths = Path<UserProfile>;
 // "id" | "address" | "address.city" | "address.zip" | "tags"
 ```
 
-- **Why `object` (excluding `NonPlainObject`) beats `Record<string, unknown>` in `Path<T>`:** TypeScript `interface`s don't have an implicit index signature, so `MyInterface extends Record<string, unknown>` is `false` and would stop recursion! Checking `object` while explicitly excluding arrays, `Function`, `Date`, and `RegExp` works for both `interface` and `type` without exploding into `"tags.map"` or `"createdAt.toISOString"`.
-- **Why homomorphic mapping matters in `DeepReadonly<T>`:** `{ readonly [K in keyof T]: ... }` preserves exact tuple lengths (`[number, number]` → `readonly [number, number]`), while a separate `readonly (infer U)[]` branch would widen tuples to `readonly number[]`.
-- **Tail-recursion optimization (TS 4.5+):** conditional types that return a direct recursive call (like `DeepFlatten<T> = T extends readonly (infer E)[] ? DeepFlatten<E> : T`) get a much higher recursion limit (~1,000 levels vs ~50 for non-tail recursion).
+- **Why `object` (excluding `NonPlainObject`) beats `Record<string, unknown>` in `Path<T>`:** `interface`s lack an implicit index signature, so `Record<string, unknown>` stops recursion early; checking `object` while excluding arrays, `Function`, `Date`, and `RegExp` handles both `interface` and `type` cleanly.
+- **Why homomorphic mapping matters in `DeepReadonly<T>`:** `{ readonly [K in keyof T]: ... }` preserves exact tuple lengths (`readonly [number, number]`) instead of widening them to arrays.
+- **Tail-recursion optimization (TS 4.5+):** conditional types returning a direct recursive call get a much higher depth limit (~1,000 vs ~50).
 
 ---
 
@@ -1131,6 +1151,14 @@ type UserPaths = Path<UserProfile>;
 | **Contravariant** | `Fn<Animal>` → `Fn<Dog>` (reversed direction) | Function parameters under `strictFunctionTypes` |
 | **Invariant** | Neither direction is allowed | Mutable read + write containers (`{ get(): T; set(v: T): void }`) |
 | **Bivariant** | Both directions allowed (unsound!) | Method shorthand syntax (`handle(x: T): void`) |
+
+```text
+Given Dog ──▶ Animal (Dog is a subtype of Animal):
+
+Covariant (out):      Producer<Dog>  ──▶ Producer<Animal>   (same dir)
+Contravariant (in):   Consumer<Dog>  ◀── Consumer<Animal>   (flipped)
+Invariant (in out):   Box<Dog>       ✕   Box<Animal>        (neither)
+```
 
 ```typescript
 interface Animal {
@@ -1305,15 +1333,11 @@ Never freeze feature work for a "big-bang rewrite" — add TypeScript beside Jav
 **Answer:**
 Recent TypeScript releases (5.5 through 7.0) focus on **smarter inference**, **working cleanly with native JavaScript/Node.js type-stripping**, **stricter modern defaults**, and a **native Go rewrite of the compiler (`tsgo` / TypeScript 7.0)** for roughly 10x faster builds and snappier editors.
 
-| Version | Standout changes to know |
-| --- | --- |
-| **TS 5.5** | **Inferred type predicates** (`.filter((x) => x !== null)` narrows automatically!), **`isolatedDeclarations`** for parallel `.d.ts` emit, JSDoc `@import`, ES Set method types |
-| **TS 5.6** | Disallowed always-truthy / always-nullish condition bugs, Iterator Helper types, `--noCheck` fast emit, `strictBuiltinIteratorReturn` |
-| **TS 5.7** | **`rewriteRelativeImportExtensions`** (write `.ts` imports and emit `.js`), checks for never-initialized variables, ES2024 library types (`Promise.withResolvers`, `Object.groupBy`) |
-| **TS 5.8** | **`--erasableSyntaxOnly`** — bans non-erasable constructs (`enum`, `namespace` with values, parameter properties) to match Node.js native type-stripping |
-| **TS 5.9** | Support for ECMAScript **`import defer`** deferred module evaluation and refined Node/Buffer types |
-| **TS 6.0** | Modernization bridge & final JS-based compiler release — **`strict: true` by default**, `"types": []` by default (faster startup), ES2025 library types (`RegExp.escape`) |
-| **TS 7.0+** | **Native Go compiler & language service (Project Corsa)** — up to ~10x faster type-checking, build times, and editor startup with dramatically lower memory usage |
+| Theme | Releases | Standout changes to know |
+| --- | --- | --- |
+| **Inference & DX** | TS 5.5–5.7 | **Inferred type predicates** (`.filter((x) => x !== null)` narrows!), **`isolatedDeclarations`** (parallel `.d.ts` emit), always-truthy/nullish bug checks, `strictBuiltinIteratorReturn`, ES2024/Iterator Helper types |
+| **Erasable Syntax & Node TS** | TS 5.7–5.9 | **`rewriteRelativeImportExtensions`** (`.ts` → `.js`), **`--erasableSyntaxOnly`** (bans `enum`/param props for Node native type-stripping), **`import defer`** |
+| **TS 6.0 → 7.0 (Go Compiler)** | TS 6.0–7.0+ | **TS 6.0** (final JS compiler): `strict: true` and `"types": []` by default, ES2025 types. **TS 7.0+** (Project Corsa / `tsgo`): native Go compiler & language service for ~10x faster builds & lower memory |
 
 ```typescript
 // Erasable-syntax-friendly TypeScript (works in Node.js type-stripping & --erasableSyntaxOnly):

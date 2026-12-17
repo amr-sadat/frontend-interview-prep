@@ -125,24 +125,17 @@ export class UserComponent {
 @Injectable({ providedIn: 'root' })
 export class UserApiService {
   private http = inject(HttpClient);
-  getUsers(): Observable<User[]> {
-    return this.http.get<User[]>('/api/users');
-  }
+  getUsers = (): Observable<User[]> => this.http.get<User[]>('/api/users');
 }
 
 @Injectable({ providedIn: 'root' })
 export class CsvExportService {
-  toCsv<T extends Record<string, unknown>>(rows: readonly T[]): string {
-    /* CSV serialization */
-    return '';
-  }
+  toCsv<T extends object>(rows: readonly T[]): string { /* CSV logic */ return ''; }
 }
 
 @Pipe({ name: 'appDate' })
 export class AppDatePipe implements PipeTransform {
-  transform(date: Date): string {
-    return new Intl.DateTimeFormat('en-US').format(date);
-  }
+  transform(date: Date): string { return new Intl.DateTimeFormat('en-US').format(date); }
 }
 
 @Component({
@@ -275,6 +268,16 @@ class ImmutableSquare implements Shape {
 **Answer:**
 ISP means **clients shouldn't be forced to depend on methods or properties they don't use**. Prefer several small, focused interfaces over one giant "kitchen-sink" interface.
 
+```text
+❌ Fat interface:      [ Repository: findById, findAll, save, delete ]
+                               ▲
+                        AuditLogRepo (forced to stub save/delete!)
+
+✅ Segregated (ISP):   [ ReadableRepository ]   [ WritableRepository ]
+                          ▲            ▲                  ▲
+                    AuditLogRepo     CrudRepository ──────┘
+```
+
 ```typescript
 // ❌ Violation: Fat interface forces read-only services to implement write methods
 interface Repository<T> {
@@ -345,6 +348,13 @@ class OrderServiceDip {
 
 **Answer:**
 Angular's DI container lets components and services ask for an **abstraction** (`InjectionToken` or `abstract class`), while your app config decides *which* concrete implementation to plug in — per environment, per route, or in a unit test.
+
+```text
+❌ Without DIP:  OrderService ──▶ IndexedDbStorage
+
+✅ With DIP:     OrderService ──▶ [ ORDER_STORAGE ] ◀── HttpOrderStorage
+                                   (abstraction)     ◀── InMemoryStub
+```
 
 ```typescript
 // ❌ Without DIP: tightly coupled to a concrete implementation
@@ -628,7 +638,7 @@ export class UserService {
 
 #### Step-by-step Refactoring:
 1. **SRP:** Split it into `UserApiService` (data access), `validateUser` (validation rules), `UserNotifier` (messaging), and `UserExportService` (running exports).
-2. **OCP + DIP:** Define an `ExportStrategy` abstraction and register strategies via a `multi: true` `InjectionToken` so adding JSON or Excel export requires **zero** edits to `UserExporter`.
+2. **OCP + DIP:** Define an `ExportStrategy` abstraction and register strategies via a `multi: true` `InjectionToken` so adding JSON or Excel export requires **zero** edits to `UserExportService`.
 3. **ISP:** Each consumer injects only the narrow capability it needs.
 
 ```typescript
@@ -678,20 +688,13 @@ export class CsvExportStrategy implements UserExportStrategy {
     return users.map((u) => `${u.id},${u.email}`).join('\n');
   }
 }
-
-@Injectable()
-export class JsonExportStrategy implements UserExportStrategy {
-  readonly format = 'json';
-  export(users: readonly User[]): string {
-    return JSON.stringify(users, null, 2);
-  }
-}
+// Add JsonExportStrategy, ExcelExportStrategy, etc. the exact same way (multi: true)
 
 // Closed for modification: supports any registered strategy automatically
 @Injectable({ providedIn: 'root' })
 export class UserExportService {
   private readonly strategies = new Map(
-    inject(USER_EXPORT_STRATEGIES).map((s) => [s.format, s]),
+    (inject(USER_EXPORT_STRATEGIES, { optional: true }) ?? []).map((s) => [s.format, s]),
   );
 
   export(users: readonly User[], format: string): string {
@@ -710,6 +713,12 @@ export class UserExportService {
 
 **Answer:**
 Combine Angular's `multi: true` providers with an `InjectionToken` and a `provide*()` helper function to build clean plugin systems (analytics sinks, HTTP interceptors, dashboard widgets, command-palette actions, or custom validators).
+
+```text
+[Ga4Sink]     ─┐
+               ├(multi: true)─▶ [ANALYTICS_SINKS] ◀─ [AnalyticsService]
+[PostHogSink] ─┘                 (InjectionToken)      (closed / OCP)
+```
 
 ```typescript
 // 1. Plugin contract (DIP)
@@ -845,6 +854,14 @@ Assuming `Admin` is a subtype of `User` (`Admin extends User`):
 - **Covariant (outputs / return types):** `() => Admin` is assignable to `() => User`. Returning a *more specific* type is always safe for callers expecting `User`.
 - **Contravariant (inputs / function parameters):** `(u: User) => void` is assignable to `(a: Admin) => void`. A handler that accepts *any* `User` can safely handle an `Admin`, but a handler requiring `Admin.permissions` **can't** safely handle a plain `User`.
 - **Invariant (mutable read + write):** `MutableBox<Admin>` is *neither* a subtype nor supertype of `MutableBox<User>` because reading requires covariance while writing requires contravariance.
+
+```text
+Given Admin ──▶ User (Admin is a subtype of User):
+
+Covariant (out):      () => Admin       ──▶ () => User         (same)
+Contravariant (in):   (u: User) => void ──▶ (a: Admin) => void (flipped)
+Invariant (in out):   Store<Admin>      ✕   Store<User>        (neither)
+```
 
 ```typescript
 interface User { id: string; }
