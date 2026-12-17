@@ -16,10 +16,10 @@ Each question is tagged with a difficulty level to help you pace your preparatio
 
 > ⬜ Not Reviewed | ✅ Reviewed
 
-Each question includes a status tag right below its heading so you can track your progress as you study:
+Each question includes a status tag right below its heading indicating whether the question and answer have been reviewed for accuracy and quality:
 
-- ⬜ **Not Reviewed** — Not yet reviewed.
-- ✅ **Reviewed** — Reviewed and understood.
+- ⬜ **Not Reviewed** — Question and answer have not been reviewed yet.
+- ✅ **Reviewed** — Question and answer have been reviewed and verified as accurate and solid.
 
 ## Goal
 
@@ -56,15 +56,14 @@ Each topic contains:
 
 1. Pick a topic from the [Topics](#topics) table.
 2. Answer each question out loud before reading the answer.
-3. Once you feel confident with a question, update its status from `⬜ Not Reviewed` to `✅ Reviewed`.
-4. Write down the questions you struggled with and revisit them later.
-5. Follow up on any answer with "why?" — interviewers will.
+3. Write down the questions you struggled with and revisit them later.
+4. Follow up on any answer with "why?" — interviewers will.
 
 ## Contributing
 
 Contributions are welcome! To add a question:
 
-1. Add the question to the relevant topic file with a difficulty emoji.
+1. Add the question to the relevant topic file with a difficulty emoji and `> **Status:** ⬜ Not Reviewed` below the heading.
 2. Keep answers concise, accurate, and example-driven.
 3. Update the topic's table of contents and the question count in this README.
 
