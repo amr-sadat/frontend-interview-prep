@@ -1,6 +1,7 @@
 # 🚀 JavaScript Coding Interview Problems
 
 > 🔴 Advanced & Tricky Only — Real-World Production Problems
+> ⬜ Not Reviewed | ✅ Reviewed
 
 Hands-on, senior-level JavaScript coding problems drawn from real production frontend systems — auth refresh queues, search race conditions, SWR caching, bulk uploaders, offline sync, virtual lists, reactive stores, and WebSockets. For conceptual and modern ECMAScript questions, see [JavaScript.md](JavaScript.md).
 
@@ -35,6 +36,8 @@ Hands-on, senior-level JavaScript coding problems drawn from real production fro
 ## Coding Problems
 
 ### 🔴 P1. Auth token refresh interceptor (single-flight 401 queue)
+
+> **Status:** ⬜ Not Reviewed
 
 **Problem:** When an access token expires while 5 dashboard requests run in parallel, trigger **only one** `/auth/refresh` call, pause the other 4 requests, replay all 5 with the new token, avoid infinite retry loops, and force logout if refresh fails.
 
@@ -109,6 +112,8 @@ const apiFetch = createAuthFetch({
 ---
 
 ### 🔴 P2. Search-as-you-type autocomplete client (debounce + race guard + cache)
+
+> **Status:** ⬜ Not Reviewed
 
 **Problem:** Build a search client for an autocomplete input that debounces typing, cancels in-flight requests with `AbortController` so slower older responses never overwrite newer results, caches recent queries, and cleans up on unmount.
 
@@ -205,6 +210,8 @@ function createSearchClient(fetchResults, { delayMs = 250, cacheTtlMs = 30_000, 
 ---
 
 ### 🔴 P3. In-flight request deduplicator and SWR cache (with O(1) LRU)
+
+> **Status:** ⬜ Not Reviewed
 
 **Problem:** Build a data-fetching cache (like TanStack Query / SWR) where 3 widgets requesting `"/api/user/42"` at the same time share **one** HTTP call, stale cached entries return right away while refreshing in the background, and memory stays capped with O(1) LRU eviction.
 
@@ -317,6 +324,8 @@ const loadUser = (id) => store.query(`user:${id}`, () => fetch(`/api/users/${id}
 
 ### 🔴 P4. Bulk file upload manager (concurrency pool + retry + progress)
 
+> **Status:** ⬜ Not Reviewed
+
 **Problem:** Upload an array of files with at most `concurrency` uploads active at once, per-file exponential backoff + jitter on transient failures (`429`/`5xx`), live overall progress reporting, and cancel-all support via `AbortSignal`.
 
 **Answer:**
@@ -410,6 +419,8 @@ async function uploadFiles(
 ---
 
 ### 🔴 P5. Resilient `fetch` client (timeout + backoff + circuit breaker)
+
+> **Status:** ⬜ Not Reviewed
 
 **Problem:** Build an HTTP client wrapper that enforces a per-request timeout, retries transient failures with jittered backoff, and opens a 3-state **circuit breaker** (`CLOSED` → `OPEN` → `HALF_OPEN`) when a backend service is repeatedly failing.
 
@@ -531,6 +542,8 @@ class ResilientClient {
 ---
 
 ### 🔴 P6. Offline action queue with ordered sync and coalescing
+
+> **Status:** ⬜ Not Reviewed
 
 **Problem:** In an offline-capable app (like notes, tasks, or field checklists), queue user edits in `localStorage` while offline, coalesce (merge) repeated updates to the same item, and replay them **strictly in order** with idempotency keys when the user is back online.
 
@@ -662,6 +675,8 @@ class OfflineMutationQueue {
 
 ### 🔴 P7. Undo / redo history manager for a rich editor or canvas
 
+> **Status:** ⬜ Not Reviewed
+
 **Problem:** Implement an undo/redo history manager with a bounded stack size, transaction batching (grouping rapid typing or drag events into one undo step), and circular-safe snapshots so later mutations never corrupt past states.
 
 **Answer:**
@@ -741,6 +756,8 @@ history.push({ title: "Draft 1", blocks: [] }, { coalesceMs: 500 });
 ---
 
 ### 🔴 P8. Dirty-form tracker and minimal `PATCH` diff generator
+
+> **Status:** ⬜ Not Reviewed
 
 **Problem:** Given an initial form object loaded from an API and the user's edited form object (containing nested objects, arrays, `Date`s, `NaN`, and deleted keys), check whether the form is dirty and produce the minimal `PATCH` payload containing **only changed fields**.
 
@@ -825,6 +842,8 @@ getPatchDiff(saved, edited); // { address: { city: "Cairo" } } — only what cha
 ---
 
 ### 🔴 P9. Batched analytics dispatcher with token-bucket rate limiting
+
+> **Status:** ⬜ Not Reviewed
 
 **Problem:** Build a telemetry/analytics client that limits bursty UI events with an **O(1) Token Bucket**, batches events by max count or timer interval, and makes sure unsent events get flushed when the user closes or backgrounds the tab via `visibilitychange` + `navigator.sendBeacon`.
 
@@ -942,6 +961,8 @@ class AnalyticsDispatcher {
 
 ### 🔴 P10. Virtual list window calculator (100k variable-height rows)
 
+> **Status:** ⬜ Not Reviewed
+
 **Problem:** Given 100,000 rows with **variable heights**, the current `scrollTop`, and `viewportHeight`, calculate the exact visible `[startIndex, endIndex]` slice (with overscan buffer) and top/bottom spacer heights in **O(log n)** time using prefix sums and binary search.
 
 **Answer:**
@@ -1041,6 +1062,8 @@ engine.getVisibleRange(12_000, 600, 2); // O(log n) lookup — renders ~15 DOM n
 
 ### 🔴 P11. Reactive store with derived selectors and microtask batching
 
+> **Status:** ⬜ Not Reviewed
+
 **Problem:** Build a minimal reactive state store (like Zustand / Angular Signals) that supports fine-grained slice subscriptions, `WeakMap`-safe memoized derived selectors, and microtask batching so updating 3 fields in one action notifies subscribers **only once** (glitch-free).
 
 **Answer:**
@@ -1121,6 +1144,8 @@ const unsubscribe = cartStore.subscribe(selectTotal, (total) => console.log("Tot
 ---
 
 ### 🔴 P12. Auto-reconnecting WebSocket client with heartbeat and buffering
+
+> **Status:** ⬜ Not Reviewed
 
 **Problem:** Build a resilient WebSocket client for a chat or live trading UI that detects silent half-open disconnects via ping/pong heartbeats, reconnects with jittered exponential backoff, buffers outbound messages while offline, and ignores events from stale sockets.
 
@@ -1231,6 +1256,8 @@ class ResilientSocket {
 ---
 
 ### 🔴 P13. Safe nested form/i18n helper (prototype-pollution guard)
+
+> **Status:** ⬜ Not Reviewed
 
 **Problem:** Build two production helpers that come up often for security and edge cases: (1) dynamic `get`/`set` for nested form paths like `"passengers[0].passport.number"` that blocks **prototype pollution**, and (2) `flatten`/`unflatten` for nested i18n JSON bundles.
 

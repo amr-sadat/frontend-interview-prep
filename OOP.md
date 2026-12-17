@@ -1,5 +1,6 @@
 # 🚀 Object-Oriented Programming (OOP) Interview Preparation Guide
 > 🟢 Easy | 🟡 Medium | 🔴 Advanced
+> ⬜ Not Reviewed | ✅ Reviewed
 
 Concept, design, and practical OOP questions for frontend engineers — from the four pillars, access modifiers, and prototypes to SOLID, classic design patterns, TypeScript class pitfalls, and combining OOP with modern reactive frontend architecture.
 
@@ -49,6 +50,8 @@ Concept, design, and practical OOP questions for frontend engineers — from the
 ## Interview Questions
 
 ### 🟢 Q1. What is Object-Oriented Programming (OOP), and what are its four pillars?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Object-Oriented Programming organizes code around **objects** that bundle data (state) with the methods (behavior) that work on it. It rests on four pillars: **Encapsulation**, **Abstraction**, **Inheritance**, and **Polymorphism**.
@@ -101,6 +104,8 @@ channels.forEach((channel) => channel.send("Your order has shipped!"));
 
 ### 🟢 Q2. What is the difference between a class, an object, and a constructor?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 A **class** is a blueprint that defines properties and methods. An **object (instance)** is a concrete copy built from that blueprint with its own state, and a **constructor** is the special method that runs automatically with `new` to put that instance into a valid starting state.
 
@@ -144,6 +149,8 @@ alice.getBalance(); // 1250 — bob is still 500
 ---
 
 ### 🟢 Q3. What is encapsulation, and how do getters and setters protect state?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 **Encapsulation** hides an object's internal fields and exposes controlled methods or `get`/`set` accessors instead. That stops outside code from putting the object into an invalid state and enforces **invariants** (rules that must always hold true).
@@ -189,6 +196,8 @@ temp.celsius = -300; // RangeError!
 
 ### 🟢 Q4. How do `public`, `private`, `protected`, `readonly`, and `#private` differ?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Access modifiers control **who can read or change class members**. The big TypeScript catch is that `public`, `private`, `protected`, and `readonly` only exist **at compile time**, while JavaScript's `#private` fields are enforced **at runtime** by the JS engine.
 
@@ -228,6 +237,8 @@ const session = new AuthSession("u_1", "tok_live_123", 60_000);
 ---
 
 ### 🟢 Q5. What is abstraction, and how does it differ from encapsulation?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 **Abstraction** is about **exposing a simple, high-level contract** (*what* an object does, hiding the complex details). **Encapsulation** is about **hiding and protecting internal state** (*how* the data is stored and guarded from direct tampering).
@@ -283,6 +294,8 @@ class StripeGateway implements PaymentGateway {
 
 ### 🟢 Q6. What is the difference between an `interface` and an `abstract class`?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 An **`interface`** is a pure compile-time contract with zero runtime output, and a class can implement as many as it needs. An **`abstract class`** compiles to a real JavaScript class that can hold shared state, constructors, and helper methods, but a class can only extend one.
 
@@ -329,6 +342,8 @@ class MetricCard extends BaseWidget implements Serializable {
 
 ### 🟢 Q7. What is inheritance (`extends`, `super`), and how does method overriding work?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **Inheritance** lets a subclass reuse properties and methods from a parent class via `extends`, call the parent's constructor or methods with `super`, and replace parent behavior through **method overriding**.
 
@@ -365,6 +380,8 @@ logger.log("Started"); // "2026-12-17T13:00:00.000Z [API] Started"
 ---
 
 ### 🟢 Q8. What is polymorphism, and what types exist in TypeScript?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 **Polymorphism** ("many forms") lets the same code work with different types without knowing their exact details. In TypeScript OOP, three kinds come up in interviews:
@@ -413,6 +430,8 @@ function format(value: Date | number, decimals = 2): string {
 ---
 
 ### 🟢 Q9. What is the difference between `static` and instance members?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 **Instance members** live on each object created with `new` (or on `Class.prototype`), where `this` points to that specific object. **`static` members** belong to the **class itself** — shared across all instances and accessed as `ClassName.member`.
@@ -469,6 +488,8 @@ User.getTotalCreated(); // 1
 
 ### 🟢 Q10. What is the difference between coupling and cohesion?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **Cohesion** is how closely related the things *inside* a single class or module are — you want **high cohesion**. **Coupling** is how tightly separate classes depend on each other's internals — you want **loose coupling**.
 
@@ -508,6 +529,8 @@ class OrderService {
 ---
 
 ### 🟡 Q11. Why do engineers say "favor composition over inheritance"?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Inheritance locks classes into a rigid **"is-a"** hierarchy that ties subclasses to their parent's internals. **Composition** builds behavior by plugging together small, swappable **"has-a"** parts that you can even change at runtime.
@@ -565,6 +588,8 @@ class UserService {
 
 ### 🟡 Q12. What is the subclass initialization order trap in JavaScript/TypeScript?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 When a subclass extends a parent class, **the parent constructor finishes *before* the subclass's field initializers run**. If the parent constructor calls an overridden method that reads a subclass field, that field is still `undefined`.
 
@@ -616,6 +641,8 @@ new ProfileComponent();
 
 ### 🟡 Q13. How do structural typing and `instanceof` affect OOP in TypeScript?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 TypeScript is **structurally typed** (if two classes have the same public shape, they're compatible), while `instanceof` checks the **runtime prototype chain**. That mismatch causes a few classic interview traps.
 
@@ -656,6 +683,8 @@ class OrderId {
 ---
 
 ### 🟡 Q14. How do SOLID principles connect to and reinforce OOP?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 The four OOP pillars give you the building blocks, and **SOLID** tells you how to assemble them without creating rigid, tangled class hierarchies. Each principle directly guards one or more OOP pillars:
@@ -714,6 +743,8 @@ class UserRegistrationService {
 
 ### 🟡 Q15. Explain the Liskov Substitution Principle (LSP) with real-world violations.
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **LSP** says that if code works with a base type `T`, you should be able to drop in **any subtype `S`** without breaking behavior or throwing unexpected errors. Matching the type signature isn't enough — **behavior** has to match too.
 
@@ -771,6 +802,8 @@ function saveAll(docs: WritableDocument[]): void {
 
 ### 🟡 Q16. What are Dependency Injection (DI) and Inversion of Control (IoC)?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **Inversion of Control (IoC)** is the broader idea of letting a framework or caller control object creation and flow instead of the class doing it itself. **Dependency Injection (DI)** is the main way to do that in OOP: you **pass dependencies in** (usually through the constructor) instead of creating them inside the class with `new`.
 
@@ -812,6 +845,8 @@ testCheckout.completeOrder("ord_1");
 ---
 
 ### 🟡 Q17. When should you use Factory, Abstract Factory, and Builder patterns?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 All three are **Creational patterns** that separate *how* objects are built from *where* they're used. Each solves a different setup problem:
@@ -920,6 +955,8 @@ const req = new RequestBuilder("/api/orders")
 
 ### 🟡 Q18. How do Adapter, Decorator, Facade, and Proxy patterns differ?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 All four are **Structural patterns** that wrap another object, so telling them apart comes down to **intent and interface**:
 
@@ -1020,6 +1057,8 @@ class ProfilePageFacade {
 
 ### 🟡 Q19. How do Strategy and State patterns differ?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 In code, **Strategy** and **State** look almost identical — both delegate work to a swapped-in object behind an interface. The difference is **intent and who controls transitions**:
 
@@ -1082,6 +1121,8 @@ class ShippedState implements OrderState {
 ---
 
 ### 🟡 Q20. How do you implement the Observer pattern, and how does it compare to Pub/Sub and RxJS?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 In the **Observer pattern**, a subject keeps a list of subscribers and notifies all of them whenever something changes. It's the core idea behind DOM events, RxJS `Subject`, and reactive signals.
@@ -1167,6 +1208,8 @@ Pub/Sub:   [Publisher] ─▶ [Broker] ──▶ [Subscriber A], [Subscriber B]
 
 ### 🔴 Q21. Why is Singleton often considered an anti-pattern, and what replaces it?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 The classic GoF **Singleton** (`MyService.getInstance()`) solves a simple problem ("only one instance") by adding **global mutable state** and **hidden dependencies**. That hurts testing, modularity, and even **SSR security**.
 
@@ -1206,6 +1249,8 @@ Keep the class normal (no `getInstance()`), inject it through constructors, and 
 ---
 
 ### 🔴 Q22. How do Command and Memento patterns power undo/redo in frontend apps?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Apps like design tools, text editors, and Kanban boards usually build undo/redo with **Command** (wrapping each user action in an object with `execute()` and `undo()`), **Memento** (saving opaque state snapshots so an object can restore itself without exposing private fields), or both.
@@ -1307,6 +1352,8 @@ editor.restore(history.pop()!); // back to "Hello"
 
 ### 🔴 Q23. How do you spot and fix classic OOP anti-patterns in code reviews?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Spot these classic OOP **code smells** early in code reviews before they turn into painful rewrites:
 
@@ -1324,6 +1371,8 @@ Spot these classic OOP **code smells** early in code reviews before they turn in
 ---
 
 ### 🔴 Q24. How do you reconcile stateful OOP domain models with immutable UI state?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Classic OOP mutates internal state in place (`cart.addItem(sku)`), while reactive UIs (React, Redux, Angular `OnPush` / Signals) rely on **new immutable references** to spot changes. Mutating a class instance directly inside UI state leads to stale renders, broken memoization, and DevTools state that won't serialize.
@@ -1380,6 +1429,8 @@ class CartStore {
 ---
 
 ### 🔴 Q25. How do OOP and Functional Programming (FP) compare, and how do you combine them?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 **OOP** organizes code around **nouns** (objects that bundle state and behavior) and makes it easy to add new **types**. **FP** organizes code around **verbs** (pure functions transforming immutable data) and makes it easy to add new **operations**.
@@ -1442,6 +1493,8 @@ export class SearchService {
 
 ### 🔴 Q26. When are classes a bad choice in modern frontend applications?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Classes work well for stateful services, custom errors, and domain entities, but forcing them everywhere in frontend JS/TS causes real bundle-size and ergonomics headaches:
 
@@ -1458,6 +1511,8 @@ Classes work well for stateful services, custom errors, and domain entities, but
 ---
 
 ### 🔴 Q27. Why does `res.json() as User` break class methods, and how do you hydrate DTOs safely?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 A TypeScript type assertion (`as User`) is **completely erased at runtime** — `await res.json()` always returns a plain JavaScript object (`Object.prototype`), **never** a `User` instance. Calling any class method on it crashes at runtime with `TypeError: user.getFullName is not a function`!
@@ -1518,6 +1573,8 @@ user.getFullName(); // Works!
 ---
 
 ### 🔴 Q28. How do you approach an Object-Oriented Design (OOD / LLD) interview question?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Interviews often include open-ended Low-Level Design prompts like *"Design a notification system"*, *"Design a plugin-based form validator"*, or *"Design a rate-limited cache"*. Jumping straight into writing classes is the #1 mistake — use a 5-step approach instead:

@@ -1,5 +1,6 @@
 # 🚀 SOLID Principles Interview Preparation Guide
 > 🟢 Easy | 🟡 Medium | 🔴 Advanced
+> ⬜ Not Reviewed | ✅ Reviewed
 
 Practical SOLID design questions for frontend engineers — from core definitions and Angular/TypeScript examples to DI tokens, type variance, plugin architectures, monorepo boundary enforcement, and knowing when *not* to over-abstract.
 
@@ -44,6 +45,8 @@ Practical SOLID design questions for frontend engineers — from core definition
 
 ### 🟢 Q1. What does SOLID stand for, and what problem does each principle solve?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **SOLID** is a set of five design principles popularized by Robert C. Martin to keep code maintainable, testable, and easy to change:
 
@@ -60,6 +63,8 @@ Practical SOLID design questions for frontend engineers — from core definition
 ---
 
 ### 🟢 Q2. What is the Single Responsibility Principle (SRP), and what does "one reason to change" mean?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 SRP does **not** mean "a class or function should only do one tiny thing." That misconception leads to fragmented, unreadable code.
@@ -96,6 +101,8 @@ class InvoiceApiClient {
 ---
 
 ### 🟢 Q3. Show an SRP violation and fix in an Angular component.
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 In Angular, the most common SRP violation is a "God Component" that mixes UI rendering with HTTP requests, CSV export, date formatting, and validation logic.
@@ -166,6 +173,8 @@ export class UserComponent {
 
 ### 🟢 Q4. What is the Open/Closed Principle (OCP), and how do you apply it in TypeScript?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 OCP means code should be **open for extension, but closed for modification**. You should be able to add new behavior (like a new payment method, discount rule, or export format) without editing and re-testing working code.
 
@@ -214,6 +223,8 @@ class CheckoutPricing {
 ---
 
 ### 🟢 Q5. What is the Liskov Substitution Principle (LSP) in simple terms?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 LSP states that if `SubType` is a subtype of `BaseType`, you should be able to **replace `BaseType` with `SubType` anywhere in your program without breaking callers or surprising them**.
@@ -265,6 +276,8 @@ class ImmutableSquare implements Shape {
 
 ### 🟢 Q6. What is the Interface Segregation Principle (ISP), and how do you apply it in TypeScript?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 ISP means **clients shouldn't be forced to depend on methods or properties they don't use**. Prefer several small, focused interfaces over one giant "kitchen-sink" interface.
 
@@ -313,6 +326,8 @@ class AuditLogRepository implements ReadableRepository<AuditLog> {
 
 ### 🟢 Q7. What is the Dependency Inversion Principle (DIP), and how does it differ from Dependency Injection (DI)?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 DIP is a design principle (depend on abstractions, not concrete classes), while DI is the technique you use to pass those dependencies in. Interviewers often check whether you mix up **DIP**, **IoC**, and **DI**:
 
@@ -345,6 +360,8 @@ class OrderServiceDip {
 ---
 
 ### 🟡 Q8. How does Angular's Dependency Injection system apply Dependency Inversion (DIP)?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Angular's DI container lets components and services ask for an **abstraction** (`InjectionToken` or `abstract class`), while your app config decides *which* concrete implementation to plug in — per environment, per route, or in a unit test.
@@ -402,6 +419,8 @@ Use an `abstract class` when you want a single symbol that works as both the Typ
 
 ### 🟡 Q9. How do you apply the Open/Closed Principle (OCP) to UI components and dynamic forms?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 In frontend UI code, OCP violations show up as **boolean prop explosion** (`isPrimary`, `isDanger`, `hasIcon`, `showFooter`) or massive `@switch` blocks that grow every time you add a new widget or form field.
 
@@ -452,6 +471,8 @@ Adding a `DateRangeFieldComponent` now only requires creating the component and 
 
 ### 🟡 Q10. What are the most common LSP violations in TypeScript and frontend codebases?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Beyond the textbook Rectangle/Square example, you'll run into LSP bugs in four real-world frontend situations:
 
@@ -485,6 +506,8 @@ interface WriteStorage {
 ---
 
 ### 🟡 Q11. How do you apply Interface Segregation (ISP) to Angular components, services, and state facades?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 On the frontend, ISP cuts out **hidden coupling** and **brittle test fixtures** by keeping component inputs and service contracts small.
@@ -526,6 +549,8 @@ If a large `AuthService` exposes `currentUser`, `login()`, `logout()`, `refreshT
 
 ### 🟡 Q12. How does TypeScript's structural typing affect SOLID?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 TypeScript uses **structural typing** — compatibility is based on an object's shape, not explicit `implements` clauses — which makes SOLID feel very different from Java or C#:
 
@@ -541,6 +566,8 @@ TypeScript uses **structural typing** — compatibility is based on an object's 
 ---
 
 ### 🟡 Q13. How do SOLID principles apply to functional code, hooks, and Angular Signals without classes?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 SOLID is often mislabeled as "OOP-only," but every principle translates cleanly to **modules, functions, custom hooks, and Signals**:
@@ -573,6 +600,8 @@ const getUser = createUserFetcher(fetch);
 
 ### 🟡 Q14. How do SOLID principles reinforce — or conflict with — each other?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 SOLID principles are a **system**, not five isolated checkboxes:
 
@@ -591,6 +620,8 @@ SOLID principles are a **system**, not five isolated checkboxes:
 
 ### 🟡 Q15. How does following SOLID directly improve unit testing and mocking?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Every SOLID principle maps directly to a pain point in frontend unit tests:
 
@@ -603,6 +634,8 @@ Every SOLID principle maps directly to a pain point in frontend unit tests:
 ---
 
 ### 🔴 Q16. Walk through refactoring a service that violates multiple SOLID principles.
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Consider a classic enterprise "God Service" that violates **SRP**, **OCP**, **ISP**, and **DIP**:
@@ -711,6 +744,8 @@ export class UserExportService {
 
 ### 🔴 Q17. How do you design a plugin architecture in Angular using OCP, DIP, and `multi: true` providers?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Combine Angular's `multi: true` providers with an `InjectionToken` and a `provide*()` helper function to build clean plugin systems (analytics sinks, HTTP interceptors, dashboard widgets, command-palette actions, or custom validators).
 
@@ -769,6 +804,8 @@ export const appConfig: ApplicationConfig = {
 
 ### 🔴 Q18. How do SOLID principles map to Clean / Hexagonal Architecture on the frontend — and where should you stop?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **Hexagonal Architecture (Ports & Adapters)** and **Clean Architecture** scale **DIP** and **SRP** up to the whole app:
 
@@ -797,6 +834,8 @@ export const appConfig: ApplicationConfig = {
 
 ### 🔴 Q19. When should you intentionally violate SOLID, and how do you avoid over-engineering?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **SOLID principles are guidelines, not laws.** In Senior and Staff interviews, you're expected to know when to break them — following them blindly leads to **premature abstraction**, **extra indirection**, and **file sprawl**.
 
@@ -812,6 +851,8 @@ export const appConfig: ApplicationConfig = {
 ---
 
 ### 🔴 Q20. How do you enforce Dependency Inversion and architectural boundaries in a large monorepo?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Code reviews alone don't scale across 50+ engineers. In large TypeScript/Angular monorepos (Nx, Turborepo), you enforce SOLID boundaries **automatically in CI**:
@@ -846,6 +887,8 @@ Code reviews alone don't scale across 50+ engineers. In large TypeScript/Angular
 ---
 
 ### 🔴 Q21. How do covariance, contravariance, and invariance enforce LSP in TypeScript?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Variance describes how subtyping of complex types (functions, generics, arrays) follows from subtyping of their inner types — it's how **TypeScript's type system enforces LSP**:
@@ -892,6 +935,8 @@ const unsafe: HandlerUnsafe = { handle: adminOnly }; // Compiles, but crashes if
 ---
 
 ### 🔴 Q22. How do SOLID principles relate to DRY, KISS, YAGNI, and the Law of Demeter in code reviews?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 In code reviews, you balance SOLID against a few practical rules of thumb so you don't over-abstract:

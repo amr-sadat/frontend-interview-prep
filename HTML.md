@@ -1,6 +1,7 @@
 # 🚀 HTML Interview Preparation Guide
 
 > 🟢 Easy | 🟡 Medium | 🔴 Advanced
+> ⬜ Not Reviewed | ✅ Reviewed
 
 ---
 
@@ -58,6 +59,8 @@
 
 ### 🟢 Q1. What is `<!DOCTYPE html>` and why is it needed?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 It tells the browser: "Render this page using modern HTML and CSS rules" (called **standards mode**).
 
@@ -76,6 +79,8 @@ HTML is a versionless Living Standard (WHATWG), so `<!DOCTYPE html>` doesn't pic
 
 ### 🟢 Q2. What is the difference between an HTML element, a tag, and void elements?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 A **tag** is the angle-bracket syntax, an **element** is the whole thing (tags + attributes + content), and a **void element** is an element that can't hold content so it has no closing tag.
 
@@ -91,6 +96,8 @@ A **tag** is the angle-bracket syntax, an **element** is the whole thing (tags +
 ---
 
 ### 🟢 Q3. What is the difference between `id` and `class`?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 An `id` uniquely names a single element on the page, while a `class` is a reusable label you can share across as many elements as you want.
@@ -108,6 +115,8 @@ An `id` uniquely names a single element on the page, while a `class` is a reusab
 ---
 
 ### 🟢 Q4. What are block-level and inline elements, and how do `<div>` and `<span>` differ?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Block elements start on a new line and take up the full width, while inline elements sit right inside a line of text and only take up the space their content needs.
@@ -151,6 +160,8 @@ Both are plain, non-semantic wrappers used purely for styling or scripting:
 ---
 
 ### 🟢 Q5. What are HTML5 sectioning and landmark elements?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 They are structural HTML tags that divide a page into clear regions so browsers and screen readers know where the header, navigation, main content, and footer live.
@@ -202,6 +213,8 @@ Most of them act as **landmarks**, letting screen reader users jump straight to 
 
 ### 🟢 Q6. What is the purpose of the `meta viewport` tag?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 It tells mobile browsers to match the page width to the device's actual screen instead of shrinking a wide desktop layout down to fit.
 
@@ -220,6 +233,8 @@ It tells mobile browsers to match the page width to the device's actual screen i
 ---
 
 ### 🟢 Q7. What are the essential `<head>` and SEO meta tags?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 The `<head>` holds page metadata that tells browsers how to decode and display the page, and tells search engines and social apps how to index and preview it.
@@ -259,6 +274,8 @@ The `<head>` holds page metadata that tells browsers how to decode and display t
 
 ### 🟢 Q8. What is the difference between GET and POST?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **GET** sends form data right in the URL to fetch information, while **POST** sends it in the request body to create or update data on the server.
 
@@ -279,6 +296,8 @@ Both are HTTP methods used on `<form action="/endpoint" method="GET|POST">`. `ac
 ---
 
 ### 🟢 Q9. What is the purpose of the `<label>` element?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 `<label>` links a text description directly to a form control (`<input>`, `<textarea>`, `<select>`, etc.) so browsers, screen readers, and users know which label belongs to which field.
@@ -306,6 +325,8 @@ Both are HTTP methods used on `<form action="/endpoint" method="GET|POST">`. `ac
 ---
 
 ### 🟢 Q10. What are `disabled`, `readonly`, `required`, and `name` used for in forms?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 They control whether a user can edit a field, whether it must be filled out, and whether its value actually gets sent when the form submits.
@@ -343,6 +364,8 @@ They control whether a user can edit a field, whether it must be filled out, and
 
 ### 🟢 Q11. Why is the `alt` attribute important?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 `alt` gives an `<img>` a text fallback that explains the image whenever someone can't see it.
 
@@ -366,6 +389,8 @@ They control whether a user can edit a field, whether it must be filled out, and
 
 ### 🟢 Q12. What do `target="_blank"` and `rel="noopener noreferrer"` do on links?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 `target="_blank"` opens a link in a new tab, and `rel="noopener noreferrer"` protects your original tab from being hijacked and hides where the user came from.
 
@@ -387,6 +412,8 @@ They control whether a user can edit a field, whether it must be filled out, and
 ---
 
 ### 🟢 Q13. What are `data-*` attributes and how does `dataset` work?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 `data-*` attributes let you attach your own custom metadata directly to HTML elements without making up invalid attributes or misusing `class` and `id`.
@@ -415,6 +442,8 @@ You can also style them in CSS with attribute selectors (`[data-in-stock="true"]
 ---
 
 ### 🟢 Q14. How do you build an accessible HTML table?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Use tables strictly for tabular data — never for page layout (use Flexbox or Grid instead) — and pair `<caption>`, `<thead>`/`<tbody>`/`<tfoot>`, and `<th scope>` so screen readers can announce each cell's row and column headers.
@@ -460,6 +489,8 @@ Use tables strictly for tabular data — never for page layout (use Flexbox or G
 
 ### 🟢 Q15. How do `<strong>`/`<b>`, `<em>`/`<i>`, and heading levels work?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 `<strong>` and `<em>` add real semantic meaning (importance and vocal stress), while `<b>` and `<i>` are mostly visual — and heading tags (`<h1>`–`<h6>`) build the page's structural outline, not its font sizes.
 
@@ -477,6 +508,8 @@ Jumping from heading to heading is the #1 way screen reader users scan a page.
 
 ### 🟡 Q16. What are semantic HTML elements and why are they important?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Semantic HTML elements describe *what* the content means — not just how it looks — so browsers, screen readers, search engines, and teammates can all understand the page structure.
 
@@ -492,6 +525,8 @@ Examples include landmarks (`<header>`, `<nav>`, `<main>`, `<search>`, `<article
 ---
 
 ### 🟡 Q17. What is the difference between `async` and `defer` on script tags?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Both let the browser download external `<script src="...">` files in the background without stopping HTML parsing — the difference is **when** they run and in **what order**.
@@ -529,6 +564,8 @@ defer:
 ---
 
 ### 🟡 Q18. What is the difference between `localStorage`, `sessionStorage`, and cookies?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 All three store key-value data in the browser, but they differ in how long they last, how much they hold, and — most importantly — **cookies are automatically sent to the server on every matching HTTP request**, while Web Storage stays in the browser.
@@ -568,6 +605,8 @@ document.cookie = 'theme=dark; max-age=3600; path=/; SameSite=Lax; Secure';
 
 ### 🟡 Q19. How do you optimize image loading in HTML?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Image optimization comes down to three things: **shipping fewer bytes**, **matching the device's screen size and format**, and **preventing layout shift (CLS)** while images load.
 
@@ -606,6 +645,8 @@ Image optimization comes down to three things: **shipping fewer bytes**, **match
 ---
 
 ### 🟡 Q20. What is progressive enhancement vs graceful degradation?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Both deal with supporting different browsers and devices, but from opposite directions: **progressive enhancement** starts with a solid basic version and layers features on top, while **graceful degradation** builds the full version first and adds fallbacks for older browsers.
@@ -655,6 +696,8 @@ document.startViewTransition ? document.startViewTransition(updateDOM) : updateD
 
 ### 🟡 Q21. Why should you use `<button>` instead of a clickable `<div>`?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 A `<button>` gives you keyboard support, screen reader semantics, form behavior, and built-in states for free — with a `<div>`, you'd have to rebuild all of that by hand in JavaScript and ARIA.
 
@@ -670,6 +713,8 @@ A `<button>` gives you keyboard support, screen reader semantics, form behavior,
 ---
 
 ### 🟡 Q22. How does HTML form validation work?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Browsers have built-in client-side validation powered by HTML attributes and the **Constraint Validation API**, so you can catch common input mistakes without writing any JavaScript.
@@ -705,6 +750,8 @@ Browsers have built-in client-side validation powered by HTML attributes and the
 
 ### 🟡 Q23. What are the key HTML form attributes for UX and file uploads?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Attributes like `enctype`, `autocomplete`, `inputmode`, `novalidate`, and the CSS `:user-invalid` pseudo-class handle real-world form headaches — from file uploads and mobile keyboards to custom error styling.
 
@@ -733,6 +780,8 @@ Attributes like `enctype`, `autocomplete`, `inputmode`, `novalidate`, and the CS
 
 ### 🟡 Q24. What is the difference between Canvas and SVG?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **Canvas** draws flat pixels onto a single bitmap using JavaScript, while **SVG** draws scalable vector shapes that live as real elements right inside the DOM.
 
@@ -751,6 +800,8 @@ Attributes like `enctype`, `autocomplete`, `inputmode`, `novalidate`, and the CS
 ---
 
 ### 🟡 Q25. How do you make an HTML form accessible?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Give every input a real label, group related choices together, link error messages directly to their fields, and make sure the whole form works smoothly with a keyboard and screen reader.
@@ -779,6 +830,8 @@ Give every input a real label, group related choices together, link error messag
 ---
 
 ### 🟡 Q26. How do you make a website keyboard accessible?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Make sure a user can reach, see, and operate every interactive control on the page using only the keyboard — no mouse required.
@@ -810,6 +863,8 @@ This is essential for people with motor disabilities, screen reader users, and k
 
 ### 🟡 Q27. What is the difference between `innerHTML`, `textContent`, and `innerText`?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 All three read or update an element's content, but `innerHTML` parses HTML markup (with XSS risk), `textContent` handles raw text super fast, and `innerText` reads only what's visibly rendered on screen (at the cost of a layout reflow).
 
@@ -827,6 +882,8 @@ el.innerHTML = '<img src="x" onerror="stealSession()">'; // EXECUTES! Use textCo
 ---
 
 ### 🟡 Q28. What are `<dialog>`, `popover`, `<details>`, and `inert` used for?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 They are modern, built-in HTML features for modals, popovers, accordions, and background disabling — patterns that used to require heavy JavaScript libraries and lots of manual accessibility work.
@@ -873,6 +930,8 @@ A boolean attribute that turns off an element and everything inside it: users ca
 
 ### 🟡 Q29. What are HTML resource hints and `fetchpriority`?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Resource hints give the browser a heads-up about important connections and files before normal HTML/CSS parsing would find them, and `fetchpriority` tells the browser which downloads should jump to the front of the line.
 
@@ -901,6 +960,8 @@ Fine-tunes download priority on `<img>`, `<link>`, `<script>`, and `fetch()`:
 
 ### 🟡 Q30. What are the key HTML security features?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 HTML and HTTP headers give you several built-in layers of defense against script injection, clickjacking, untrusted embeds, and tampered CDN files.
 
@@ -925,6 +986,8 @@ HTML and HTTP headers give you several built-in layers of defense against script
 ---
 
 ### 🟡 Q31. What is the difference between HTML attributes and DOM properties?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 **HTML attributes** are the string values written in your HTML markup that set an element's initial state, while **DOM properties** are the live values on the JavaScript object in memory.
@@ -953,6 +1016,8 @@ input.defaultValue;           // "Alice" (reflects the attribute)
 
 ### 🟡 Q32. How do you handle internationalization and RTL in HTML?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 HTML gives you built-in attributes — `lang`, `dir`, `<bdi>`, and `hreflang` — so multilingual and right-to-left (RTL) sites like Arabic or Hebrew pronounce text correctly, flip layouts cleanly, and index properly in search engines.
 
@@ -974,6 +1039,8 @@ HTML gives you built-in attributes — `lang`, `dir`, `<bdi>`, and `hreflang` �
 ---
 
 ### 🔴 Q33. How does the browser parse and render HTML (Critical Rendering Path)?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 The **Critical Rendering Path (CRP)** is the pipeline the browser runs to turn raw HTML, CSS, and JavaScript bytes from the network into pixels painted on your screen.
@@ -1007,6 +1074,8 @@ CSS  ──▶ CSSOM ┘        ▲
 ---
 
 ### 🔴 Q34. What are Web Components?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Web Components are built-in browser APIs that let you create your own reusable HTML tags with isolated DOM and styles — no framework required.
@@ -1059,6 +1128,8 @@ Web Components are built-in browser APIs that let you create your own reusable H
 
 ### 🔴 Q35. What is ARIA and when should you use it?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **ARIA** (Accessible Rich Internet Applications) is a set of HTML attributes that tell screen readers and assistive tech what a custom element is and what state it's in when native HTML doesn't have the right tag.
 
@@ -1089,6 +1160,8 @@ Web Components are built-in browser APIs that let you create your own reusable H
 ---
 
 ### 🔴 Q36. What is the Accessibility Tree and how are accessible names computed?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Alongside the DOM and Render Tree, the browser builds a simplified **Accessibility Tree** containing only meaningful UI nodes — each with a **role**, **name**, **description**, and **states** — which screen readers, voice control, and braille displays read through OS accessibility APIs.
@@ -1121,6 +1194,8 @@ When deciding *what* a screen reader announces for an element, the browser check
 ---
 
 ### 🔴 Q37. How do SSR, CSR, streaming HTML, and hydration differ?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 They differ in *where* the HTML is built and *how* it's delivered to the browser — which directly controls TTFB, FCP, LCP, SEO, and how quickly the page becomes interactive.

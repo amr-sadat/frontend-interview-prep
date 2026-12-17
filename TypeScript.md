@@ -1,5 +1,6 @@
 # 🚀 TypeScript Interview Preparation Guide
 > 🟢 Easy | 🟡 Medium | 🔴 Advanced
+> ⬜ Not Reviewed | ✅ Reviewed
 
 Concept and practical questions — from core types and `tsconfig` strictness to generics, type-level programming, runtime validation, and TypeScript 5.5–7.0. Real-world advanced & tricky production coding problems (typed REST API client, typed router, typed i18n engine, form controller, polymorphic UI, TanStack-style table columns, fluent plugin composer, mini Zod, …) live in [TypeScript-Coding-Problems.md](TypeScript-Coding-Problems.md).
 
@@ -57,6 +58,8 @@ Concept and practical questions — from core types and `tsconfig` strictness to
 
 ### 🟢 Q1. What is TypeScript, and how does it work at compile time vs runtime?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 TypeScript is a statically typed superset of JavaScript that checks your code before it runs and strips away all type annotations when compiling to plain JavaScript.
 
@@ -77,6 +80,8 @@ TypeScript is a statically typed superset of JavaScript that checks your code be
 ---
 
 ### 🟢 Q2. How do basic types and `any`, `unknown`, `never`, and `void` differ?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 TypeScript builds on JavaScript's primitives (`string`, `number`, `boolean`, `bigint`, `symbol`, `undefined`, `null`) plus arrays, tuples, and objects, and adds four special types — `any`, `unknown`, `never`, and `void` — that control how strictly values are checked.
@@ -122,6 +127,8 @@ const handler: ClickHandler = () => 42;
 
 ### 🟢 Q3. How does type inference work, and when should you annotate types?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 TypeScript automatically figures out most types from your values (**type inference**), so you should let it infer local variables and only write explicit **type annotations** where contracts matter or inference falls short.
 
@@ -151,6 +158,8 @@ export function getUserLabel(user: { name: string; role: string }): string {
 ---
 
 ### 🟢 Q4. What is the difference between `interface` and `type`?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Both `interface` and `type` can describe object shapes, but `interface` is built specifically for extendable object/class contracts with declaration merging, while `type` can represent anything — unions, tuples, primitives, and mapped or conditional types.
@@ -200,6 +209,8 @@ const r1: Record<string, unknown> = uType; // ✅ works
 
 ### 🟢 Q5. What are union (`|`) and intersection (`&`) types?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 A **union (`A | B`)** means a value can be **either** `A` or `B`, while an **intersection (`A & B`)** combines types so a value must satisfy **both** `A` and `B` at the same time.
 
@@ -238,6 +249,8 @@ type Broken = { id: string } & { id: number }; // { id: never } — unusable!
 
 ### 🟢 Q6. What are tuples, literal types, and `readonly` modifiers?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **Tuples** are fixed-length arrays where each position has a known type, **literal types** narrow a type down to an exact value like `"POST"` or `200`, and **`readonly`** stops your code from mutating properties or array elements at compile time.
 
@@ -270,6 +283,8 @@ const cfg: Config = { apiUrl: "https://api.example.com", retries: [1, 2, 4] };
 ---
 
 ### 🟢 Q7. How do `enum`, `const enum`, and `as const` unions compare?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 TypeScript `enum`s emit extra runtime JavaScript code and have tricky quirks, so modern TypeScript codebases usually prefer **`as const` objects with literal unions**, which give you the same autocomplete with zero runtime overhead and full compatibility with type-stripping runtimes.
@@ -311,6 +326,8 @@ canEdit("editor"); // ✅ also works with plain literal
 
 ### 🟢 Q8. How do you type functions (optional, default, rest parameters, and overloads)?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 TypeScript lets you type function parameters and return values directly, mark optional (`?`), default (`= val`), and rest (`...args: T[]`) parameters, and declare **function overloads** when the return type depends on the input types.
 
@@ -347,6 +364,8 @@ const many = parseDate([1700000000000, "2026-01-01"]); // Date[]
 
 ### 🟢 Q9. What are type assertions (`as`, `!`), and why can they be dangerous?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 A **type assertion** (`value as Type`) tells the compiler "trust me, treat this value as `Type`," and the **non-null assertion (`value!`)** strips `null` and `undefined` — neither does any runtime check or conversion, so if you're wrong, your app crashes at runtime.
 
@@ -373,6 +392,8 @@ const raw = "123" as unknown as number; // Still a string at runtime!
 ---
 
 ### 🟢 Q10. How do `as const` and `satisfies` work compared to `:` and `as`?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 `as const` locks a value down to its **narrowest readonly literal types**, while **`satisfies`** (TS 4.9+) checks that a value matches a type **without** throwing away its exact inferred shape.
@@ -425,6 +446,8 @@ const ROUTES = {
 
 ### 🟢 Q11. What does `"strict": true` enable, and what stricter flags live outside it?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 `"strict": true` in `tsconfig.json` turns on TypeScript's core family of safety checks (and became the default in TypeScript 6.0), catching most `null`, `any`, and `this` bugs — while a few even stricter opt-in flags live outside it.
 
@@ -455,6 +478,8 @@ const ROUTES = {
 ---
 
 ### 🟡 Q12. How do type narrowing and type guards work?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 **Type narrowing** is how TypeScript automatically refines a wide type (like `string | number | null`) into a more specific type inside conditional branches by tracking **type guards** through control-flow analysis.
@@ -503,6 +528,8 @@ const strings = raw.filter((item) => item !== null); // Inferred as string[]!
 
 ### 🟡 Q13. What are generics, constraints (`extends`), and default type params?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **Generics** act like parameters for types — they let a function, class, or type work with many different types while preserving exact type relationships instead of losing them to `any`.
 
@@ -538,6 +565,8 @@ interface ApiResponse<TData = unknown, TError = string> {
 ---
 
 ### 🟡 Q14. How do `keyof`, `typeof`, and indexed access types (`T[K]`) work together?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 `typeof` lifts a runtime value into the type world, `keyof` extracts an object type's keys as a union, and indexed access (`T[K]`) reads the type of specific properties — together they let you derive types from real values instead of duplicating them.
@@ -576,6 +605,8 @@ type CustomerTier = Order["customer"]["tier"]; // "free" | "pro"
 ---
 
 ### 🟡 Q15. What are the key utility types, and how do `Omit` and `Exclude` differ?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 TypeScript ships built-in generic helpers (**utility types**) to transform existing types without rewriting them — and the most common interview distinction is that **`Pick`/`Omit` work on object properties**, while **`Extract`/`Exclude` work on union members**.
@@ -621,6 +652,8 @@ type FetchedUser = Awaited<ReturnType<typeof fetchUser>>; // { id: string; name:
 ---
 
 ### 🟡 Q16. What are mapped types, modifiers, and key remapping (`as`)?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 A **mapped type** loops over a union of keys (`[K in keyof T]`) to build a new object type, letting you transform property values, add or strip `readonly`/`?` modifiers, and rename or filter keys with `as`.
@@ -668,6 +701,8 @@ type UserStrings = StringFieldsOnly<User>; // { readonly id: string }
 
 ### 🟡 Q17. What are template literal types, and where are they useful?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **Template literal types** use JavaScript's backtick interpolation syntax at the type level to combine string unions into precise string patterns — great for event names, CSS units, translation keys, and typed routes.
 
@@ -704,6 +739,8 @@ type UserRouteParam = RouteParams<"/users/:userId/posts/:postId">;
 ---
 
 ### 🟡 Q18. What are conditional types, and how do distributive conditional types work?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 A **conditional type** is an `if/else` ternary for types (`T extends U ? X : Y`), and when `T` is an unwrapped (naked) generic parameter holding a union, TypeScript **distributes** the check across each union member one by one.
@@ -750,6 +787,8 @@ type NewPayment = DistributiveOmit<Payment, "id">;
 
 ### 🟡 Q19. What are discriminated unions, and how do you enforce exhaustive checking?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 A **discriminated (tagged) union** models states as separate object variants sharing one literal tag property (like `status` or `kind`), so TypeScript automatically narrows each branch and lets you catch unhandled cases at compile time using `never`.
 
@@ -794,6 +833,8 @@ function renderState(state: AsyncState<string[]>): string {
 ---
 
 ### 🟡 Q20. How does structural typing differ from nominal typing?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 TypeScript uses **structural typing** ("duck typing"), meaning two types are compatible if they have the same **shape** — not the same name — while **excess property checking** adds an extra guardrail that rejects unknown fields on fresh object literals.
@@ -844,6 +885,8 @@ fetchUser(userId); // ✅
 
 ### 🟡 Q21. How do index signatures, `Record<K, V>`, and `noUncheckedIndexedAccess` work?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **Index signatures** (`{ [key: string]: V }`) and **`Record<K, V>`** type dictionaries with dynamic keys, and enabling **`noUncheckedIndexedAccess`** protects you from the #1 dictionary bug: assuming a looked-up key always exists when it can be `undefined` at runtime.
 
@@ -882,6 +925,8 @@ if (bobScore !== undefined) {
 
 ### 🟡 Q22. How do `object`, `Object`, `{}`, and `Record<string, unknown>` differ?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 `{}` and `Object` accept **almost anything except `null` and `undefined`** (including numbers and strings!), `object` means any non-primitive, and **`Record<string, unknown>`** is what you usually want when you mean a plain key-value object (note: it also rejects `interface` instances because interfaces lack an implicit index signature — see Q4).
 
@@ -913,6 +958,8 @@ function logEntries(obj: Record<string, unknown>): void {
 ---
 
 ### 🟡 Q23. How do `.d.ts` declaration files, `declare`, `@types/*`, and module augmentation work?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 **Declaration files (`.d.ts`)** contain only type signatures — no runtime JavaScript — so TypeScript knows the shape of compiled JS libraries, globals, or non-code assets like CSS modules and SVGs. Combined with **module augmentation**, they also let you safely extend third-party library types without editing `node_modules`.
@@ -956,6 +1003,8 @@ declare module "express-serve-static-core" {
 
 ### 🟡 Q24. How do `import type`, `verbatimModuleSyntax`, and `isolatedModules` work?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 `import type` explicitly marks imports that exist only for type-checking so single-file bundlers (Vite, esbuild, SWC) and Node.js can safely erase them without guessing — and `isolatedModules` / `verbatimModuleSyntax` enforce those rules at compile time.
 
@@ -979,6 +1028,8 @@ export type { User, UserRole };
 ---
 
 ### 🟡 Q25. How do you safely validate untrusted runtime data (APIs, forms, storage)?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Because TypeScript types disappear at runtime, never trust external data with `as User` — validate it at your app's boundaries using a runtime schema library (like **Zod** or **Valibot**) and infer the TypeScript type directly from that schema.
@@ -1014,6 +1065,8 @@ async function fetchUser(id: string): Promise<User> {
 ---
 
 ### 🟡 Q26. How do you properly type errors in `try/catch`, Promises, and `async/await`?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 In JavaScript, **anything** can be thrown (not just `Error` objects), so strict TypeScript types `catch (err)` as **`unknown`** — meaning you must narrow the error before reading `.message`, and remember that `Promise<T>` only types the resolved value, never the rejection type.
@@ -1057,6 +1110,8 @@ async function login(email: string, password: string): Promise<Result<{ token: s
 
 ### 🔴 Q27. How does the `infer` keyword work inside conditional types?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 `infer` declares a temporary type variable **inside the `extends` clause of a conditional type**, letting TypeScript pattern-match and extract a piece of another type (like a function's return type, an array's element type, or part of a string).
 
@@ -1090,6 +1145,8 @@ type Code = ParseStatusCode<"404 Not Found">; // 404 (number literal!)
 ---
 
 ### 🔴 Q28. How do recursive types work (`DeepReadonly<T>` and `Path<T>`)?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 A **recursive type** references itself inside its own definition to walk nested structures of any depth — and the key to making them production-safe is handling **base cases** (primitives, functions, `Date`, arrays) and avoiding TypeScript's recursion-depth limit.
@@ -1141,6 +1198,8 @@ type UserPaths = Path<UserProfile>;
 ---
 
 ### 🔴 Q29. How do covariance, contravariance, invariance, and bivariance work?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 **Variance** describes how subtyping of a generic type `Box<T>` relates to subtyping of `T`: if `Dog` is a subtype of `Animal`, can you pass `Box<Dog>` where `Box<Animal>` is expected?
@@ -1198,6 +1257,8 @@ interface Handlers<T> {
 
 ### 🔴 Q30. What are `const` type parameters and `NoInfer<T>`, and when do you need them?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **`const` type parameters** (`<const T>`, TS 5.0+) make TypeScript infer narrow readonly literal types from arguments automatically, while **`NoInfer<T>`** (TS 5.4+) tells TypeScript *not* to use a specific parameter when inferring `T` so typos don't silently widen the generic.
 
@@ -1230,6 +1291,8 @@ createTrafficLight(["red", "yellow", "green"], "red"); // ✅
 
 ### 🔴 Q31. How does TypeScript module resolution work (`bundler` vs `nodenext`)?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 `moduleResolution` in `tsconfig.json` tells TypeScript how to locate imported files and respect `package.json` `"exports"` — and choosing the right modern mode (**`"bundler"`** for frontend apps, **`"nodenext"`** for Node.js) eliminates most ESM/CJS import headaches.
 
@@ -1259,6 +1322,8 @@ createTrafficLight(["red", "yellow", "green"], "red"); // ✅
 ---
 
 ### 🔴 Q32. How do Project References and `isolatedDeclarations` scale large monorepos?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 **Project References** split a giant repo into smaller, independently cached TypeScript sub-projects (`tsc -b`), while **`isolatedDeclarations`** (TS 5.5+) lets tools generate `.d.ts` files in parallel without waiting for full type-checking.
@@ -1290,6 +1355,8 @@ createTrafficLight(["red", "yellow", "green"], "red"); // ✅
 
 ### 🔴 Q33. How do you diagnose and fix slow TypeScript builds and IDE lag?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Treat slow type-checking like any other performance issue: **measure first** with TypeScript's built-in profiler (`--extendedDiagnostics` and `--generateTrace`), then cut out expensive type-level work and overly broad file scans.
 
@@ -1313,6 +1380,8 @@ tsc --noEmit --generateTrace ./ts-trace
 
 ### 🔴 Q34. How do you migrate a large JavaScript codebase to TypeScript safely?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Never freeze feature work for a "big-bang rewrite" — add TypeScript beside JavaScript with `allowJs`, protect new code with strict rules right away, and convert existing files from the **leaves** (utilities/models) inward to the **roots** (pages/app shell).
 
@@ -1329,6 +1398,8 @@ Never freeze feature work for a "big-bang rewrite" — add TypeScript beside Jav
 ---
 
 ### 🔴 Q35. What are the biggest modern TypeScript shifts (TS 5.5–7.0 & Go compiler)?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Recent TypeScript releases (5.5 through 7.0) focus on **smarter inference**, **working cleanly with native JavaScript/Node.js type-stripping**, **stricter modern defaults**, and a **native Go rewrite of the compiler (`tsgo` / TypeScript 7.0)** for roughly 10x faster builds and snappier editors.
