@@ -72,7 +72,7 @@ Concept questions — from core language fundamentals to ES2026 features, runtim
 | Re-declare in same scope | Yes | No (`SyntaxError`) | No (`SyntaxError`) |
 | Re-assign | Yes | Yes | No (`TypeError`) |
 | Creates `window` property at top level (classic scripts) | Yes | No | No |
-| Fresh binding per loop iteration | No | Yes | Yes (`for...of`) |
+| Fresh binding per loop iteration | No | Yes | Yes (`for...of` / `for...in`) |
 
 - **`const` doesn't make values immutable:** it only locks the variable binding, not the object or array inside it. You can still mutate properties on a `const` object — use `Object.freeze()` if you need (shallow) immutability.
 
@@ -112,20 +112,25 @@ let baz = 1;
 ```
 
 #### 2. Temporal Dead Zone (TDZ)
-- The **TDZ** is the gap from the start of a block until a `let`, `const`, or `class` line actually runs.
-- During that gap, the variable already exists in the block (so it **shadows** any outer variable with the same name), but reading or writing it throws a `ReferenceError` — even with `typeof`, which is normally safe on undeclared names.
-- The same rule applies in derived classes: `this` stays uninitialised until `super()` runs, and you can't use a `class` before its declaration line.
+- The **TDZ** runs from the start of a block until a `let`, `const`, or `class` declaration executes. During that gap, the binding already **shadows** outer variables of the same name, but any access (even `typeof`) throws `ReferenceError`.
+- In derived classes, `this` is likewise in a TDZ until `super()` runs.
+
+```text
+{  <── block starts (x exists, uninitialised)
+   ├─────────────── TDZ (ReferenceError) ───────────────┤
+   let x = 1;  <── initialized here
+   ├──────────────────── usable ────────────────────────┤
+}
+```
 
 ```javascript
 let x = "outer";
 {
-  console.log(x); // ReferenceError — the inner x is already hoisted and shadows the outer one
+  typeof undeclaredVar; // 'undefined' — safe for undeclared names
+  console.log(x);       // ReferenceError — inner `x` shadows outer & is in TDZ
+  typeof x;             // ReferenceError — `typeof` is NOT safe inside TDZ
   let x = "inner";
 }
-
-typeof undeclaredVar; // 'undefined' — safe
-typeof y;             // ReferenceError — y is in its TDZ
-let y;
 ```
 
 #### 3. Scope chain (lexical scope)
@@ -203,8 +208,7 @@ In boolean checks (`if`, `&&`, `||`, `!`, ternary), only **eight values** are fa
 false, 0, -0, 0n, "", null, undefined, NaN
 ```
 
-- Everything else — including `"0"`, `"false"`, `[]`, and `{}` — is **truthy**.
-- **Browser quirk (the 9th falsy value):** in browsers, the legacy host object `document.all` has the internal `[[IsHTMLDDA]]` slot, so `Boolean(document.all)` is `false` and `typeof document.all` is `"undefined"` (kept for backwards compatibility with old `if (document.all)` IE checks).
+- Everything else — including `"0"`, `"false"`, `[]`, and `{}` — is **truthy** *(the sole legacy browser quirk is `document.all`, which is falsy with `typeof === "undefined"` for old IE compatibility)*.
 - **Common trap:** an empty array or object is truthy even though it feels empty, so check `arr.length` or `Object.keys(obj).length` instead.
 
 #### 2. Key coercion rules
@@ -354,6 +358,16 @@ For regular functions, `this` is decided by **how the function is called**, not 
 #### 1. The four binding rules (highest to lowest precedence)
 `new` > explicit (`bind`/`call`/`apply`) > implicit (method call) > default.
 
+```text
+Arrow function? ─Yes─▶ Lexical `this` (enclosing scope)
+      │ No
+      ▼
+1. `new Fn()`?           ─Yes─▶ Newly created object
+2. `call`/`apply`/`bind` ─Yes─▶ Explicitly passed `this`
+3. `obj.fn()`?           ─Yes─▶ Object left of dot (`obj`)
+4. Plain `fn()`          ─Yes─▶ `undefined` (strict) / `globalThis`
+```
+
 ```javascript
 // 1. `new` binding — constructor call: `this` is the newly created object
 function Person(name) { this.name = name; }
@@ -403,10 +417,10 @@ Unpacks values from arrays or objects directly into variables:
 const [first, , third = 0] = [10, 20];        // skip items; default applies only for undefined
 const { name, age = 18 } = { name: "Alice" }; // age falls back to 18
 const { name: userName } = { name: "Alice" }; // rename → userName
-const { address: { city } = {} } = user;      // nested, with a safe default
+const { address: { city } = {} } = user;      // nested default — triggers ONLY on undefined (null still throws!)
 [a, b] = [b, a];                              // swap without a temp variable
 
-function greet({ name, age } = {}) { return `${name}, ${age}`; } // destructure params
+function greet({ name, age } = {}) { return `${name}, ${age}`; } // greet(null) still throws TypeError!
 ```
 
 #### 2. Spread (`...`)
@@ -427,7 +441,7 @@ const { id, ...otherFields } = user;   // omit `id` immutably
 ```
 
 - **Easy rule:** on the receiving side (destructuring patterns or function parameters), `...` is **rest** (gathers). In a value position, `...` is **spread** (expands).
-- **Gotchas:** object spread is **shallow** (Q26). It only copies own enumerable properties — so getters run and their returned values are copied, and the prototype is dropped. Array spread requires an **iterable**: `[...{}]` throws, while `{ ...[1, 2] }` works and produces `{0: 1, 1: 2}`.
+- **Gotchas:** destructuring defaults only trigger on `undefined`, **not** `null` (`user.address = null` or `greet(null)` still throws `TypeError`). Object spread is **shallow** (Q26) and only copies own enumerable properties — getters run and their returned values are copied, and the prototype is dropped. Array spread requires an **iterable**: `[...{}]` throws, while `{ ...[1, 2] }` works and produces `{0: 1, 1: 2}`.
 
 ---
 
@@ -484,7 +498,7 @@ Use plain objects for fixed-shape data and JSON, `Map` for dynamic key-value loo
 | Iteration | `Object.entries()` / `for...in` (includes inherited enumerable keys) | Directly iterable (`for...of`, `.forEach`) |
 | Prototype collisions | Inherited keys like `"constructor"` / `"__proto__"` can clash (use `Object.create(null)`) | None |
 | Frequent add/delete | Can push objects into slow "dictionary mode" | Optimised for it |
-| JSON | Native | Needs conversion: `Object.fromEntries(map)` |
+| JSON | Native | Needs conversion: `Object.fromEntries(map)` (string/primitive keys only; object keys coerce to `"[object Object]"`) or `[...map]` → `new Map(entries)` for arbitrary keys |
 
 ```javascript
 const visits = new Map();
@@ -523,6 +537,21 @@ JavaScript runs your code on a single main thread, while the browser or Node.js 
 #### 2. Cycle order
 `Run 1 Task (sync call stack)` → `Drain ALL Microtasks` → `(If frame due) rAF → Style/Layout/Paint` → `Next Task`
 
+```text
+┌────────────┐  async ops   ┌───────────┐
+│ Call Stack │ ───────────▶ │ Web APIs  │ (timers, fetch, DOM)
+└─────▲──────┘              └─────┬─────┘
+      │                           │ enqueue callbacks
+      │    ┌──────────────────────┴───────────────────────┐
+      │    ▼                                              ▼
+      │ ┌─────────────────────────┐    ┌──────────────────────────┐
+      │ │ Microtask Queue         │    │ Macrotask Queue          │
+      │ │ (Promises, await)       │    │ (setTimeout, DOM events) │
+      │ │ ──▶ drain ALL first     │    │ ──▶ pick 1 per turn      │
+      │ └───────────┬─────────────┘    └─────────────┬────────────┘
+      └─────────────┴───────────▶ Render (rAF → Paint, if frame due)
+```
+
 ```javascript
 console.log("1: sync");
 
@@ -547,61 +576,46 @@ To trace these puzzles reliably, run all synchronous code first (including `new 
 
 #### Puzzle 1: `async/await` + Promises + `setTimeout`
 ```javascript
-console.log("A");
+console.log("A");                        // 1. sync
 
-setTimeout(() => console.log("B"), 0);
+setTimeout(() => console.log("B"), 0);   // 7. macrotask #1
 
 async function fn() {
-  console.log("C");
-  await Promise.resolve();
-  console.log("D");
+  console.log("C");                      // 2. sync (runs up to first await)
+  await Promise.resolve();               //    queues continuation as microtask #1
+  console.log("D");                      // 5. microtask #1
 }
 
 fn();
 
 new Promise((resolve) => {
-  console.log("E");
-  resolve();
-}).then(() => console.log("F"));
+  console.log("E");                      // 3. sync (executor runs immediately)
+  resolve();                             //    queues .then as microtask #2
+}).then(() => console.log("F"));         // 6. microtask #2
 
-console.log("G");
+console.log("G");                        // 4. sync
+// Output: A, C, E, G, D, F, B
 ```
-**Output:** `A, C, E, G, D, F, B`
-
-**Step-by-step trace:**
-1. `A` logs synchronously.
-2. `setTimeout` puts `B` into the **macrotask** queue.
-3. Calling `fn()` runs synchronously **up to the first `await`** → logs `C`. The `await` schedules the rest of `fn` (`console.log("D")`) like a `.then()` → queues `D` as microtask #1.
-4. The `new Promise(executor)` callback runs **synchronously** → logs `E`, resolves immediately, and `.then()` queues `F` as microtask #2.
-5. `G` logs synchronously, and the call stack is now empty.
-6. All microtasks drain in FIFO order → `D`, then `F`.
-7. The next macrotask runs → `B`.
 
 #### Puzzle 2: Promise `.then` / `.catch` / `.finally` chaining (`return` vs `throw`)
 ```javascript
 Promise.resolve(1)
   .then((x) => {
-    console.log(x);
-    throw new Error("boom");
+    console.log(x);                      // 1. logs 1
+    throw new Error("boom");             //    rejects chain
   })
-  .then((x) => console.log("skipped:", x))
+  .then((x) => console.log("skipped:", x)) // skipped while rejected
   .catch((err) => {
-    console.log("caught:", err.message);
-    return 2;
+    console.log("caught:", err.message); // 2. logs "caught: boom"
+    return 2;                            //    recovers chain with value 2 (must re-throw to stay rejected)
   })
   .finally(() => {
-    console.log("finally");
-    return 99;
+    console.log("finally");              // 3. logs "finally"
+    return 99;                           //    normal return ignored; only throw/rejected promise overrides
   })
-  .then((x) => console.log("after:", x));
+  .then((x) => console.log("after:", x)); // 4. logs "after: 2"
+// Output: 1, caught: boom, finally, after: 2
 ```
-**Output:** `1`, `caught: boom`, `finally`, `after: 2`
-
-**Step-by-step trace:**
-1. The first `.then` logs `1` and throws, rejecting the chain — so the next `.then` is skipped until a rejection handler is reached.
-2. `.catch` logs `caught: boom` and **returns `2`**, which **recovers** the chain back to a fulfilled state with value `2` (to keep it rejected, you must re-`throw`).
-3. `.finally` logs `finally` and its normal return value (`99`) is **ignored**, passing `2` through unchanged (only throwing or returning a rejected promise inside `.finally` overrides the outcome).
-4. The final `.then` receives `2` and logs `after: 2`.
 
 ---
 
@@ -611,6 +625,16 @@ Promise.resolve(1)
 A `Promise` is a placeholder for a future result that settles once (either fulfilled or rejected), and `async/await` is cleaner syntax on top of Promises that lets you write async code like synchronous code.
 
 - **One-way state machine:** a `Promise` starts **pending** and moves **at most once** to **fulfilled** (with a value) or **rejected** (with a reason). Once settled, its result never changes.
+
+```text
+                     resolve(value)   ┌───────────────────┐
+                   ┌─────────────────▶│ Fulfilled (value) │ (settled)
+┌───────────┐      │                  └───────────────────┘
+│  Pending  │──────┤  (one-way, immutable once settled)
+└───────────┘      │                  ┌───────────────────┐
+                   └─────────────────▶│ Rejected (reason) │ (settled)
+                     reject(reason)   └───────────────────┘
+```
 
 ```javascript
 // Promise chain
@@ -742,7 +766,7 @@ To stop slow, outdated responses from overwriting newer UI data, cancel previous
 
 **The classic bug:** the user types `"a"`, then `"ab"`. Request #1 (`"a"`) finishes *after* Request #2 (`"ab"`), overwriting the search results with stale data.
 
-#### 1. `AbortController` — cancels the old request at the network level
+#### 1. `AbortController` + `AbortSignal` helpers — cancels at the network level
 ```javascript
 let controller;
 
@@ -752,28 +776,21 @@ async function search(query) {
 
   try {
     const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`, {
-      signal: controller.signal,
+      // Combine user cancellation with a 5s timeout (modern browsers & Node 20+)
+      signal: AbortSignal.any([controller.signal, AbortSignal.timeout(5000)]),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     renderResults(await res.json());
   } catch (err) {
     if (err.name === "AbortError") return; // expected cancellation — ignore
-    showError(err);
+    showError(err); // includes TimeoutError from AbortSignal.timeout()
   }
 }
 ```
-
-#### 2. Modern `AbortSignal` helpers (modern browsers & Node 20+)
-- **`AbortSignal.timeout(ms)`:** automatically aborts after `ms` with no manual `setTimeout` cleanup (note: it rejects with `err.name === "TimeoutError"`, not `"AbortError"`).
-- **`AbortSignal.any([signal1, signal2])`:** aborts as soon as *any* input signal triggers — ideal for combining user cancel + a 5s timeout:
-```javascript
-const res = await fetch(url, {
-  signal: AbortSignal.any([controller.signal, AbortSignal.timeout(5000)]),
-});
-```
+- **`AbortSignal.timeout(ms)`:** auto-aborts after `ms` with no manual `setTimeout` cleanup (rejects with `err.name === "TimeoutError"`, not `"AbortError"`).
 - **Event listener cleanup:** pass `{ signal: controller.signal }` to `addEventListener` so one `controller.abort()` removes many listeners at once (Q27).
 
-#### 3. Sequence token / `ignore` flag (when `AbortSignal` isn't supported)
+#### 2. Sequence token / `ignore` flag (when `AbortSignal` isn't supported)
 ```javascript
 let latestId = 0;
 async function loadTab(tabId) {
@@ -848,6 +865,12 @@ const d = new Dog("Rex", "Lab");
 Object.getPrototypeOf(d) === Dog.prototype;                  // true (instance chain)
 Object.getPrototypeOf(Dog.prototype) === Animal.prototype;   // true (method inheritance)
 Object.getPrototypeOf(Dog) === Animal;                       // true (static inheritance!)
+```
+
+```text
+d ─▶ Dog.prototype ─▶ Animal.prototype ─▶ Object.prototype ─▶ null
+                                                 ▲
+Dog ─▶ Animal ─▶ Function.prototype ─────────────┘ (static chain)
 ```
 
 #### 2. Why `class` isn't *pure* syntax sugar over ES5 functions
@@ -1042,6 +1065,15 @@ A shallow copy only duplicates the top layer of an object or array (so nested ob
 - **Shallow copy:** `{ ...obj }`, `[...arr]`, `Object.assign({}, obj)`, and `arr.slice()` copy only the first level — nested objects and arrays still point to the same references.
 - **Deep copy:** recursively clones every nested level so mutating the copy can't affect the original.
 
+```text
+Shallow: original ─▶ { address ──┐ }
+                                 ▼
+         shallow  ─▶ { address ─▶ { city: "NYC" } }  (shared ref!)
+
+Deep:    original ─▶ { address ─▶ { city: "NYC" } }
+         deep     ─▶ { address ─▶ { city: "NYC" } }  (independent)
+```
+
 ```javascript
 const original = { name: "Alice", address: { city: "NYC" } };
 
@@ -1055,7 +1087,7 @@ deep.address.city = "Boston"; // original.address.city is unaffected
 | Method | Handles circular refs? | Preserves `Date`/`Map`/`Set`/`RegExp`/TypedArrays? | Handles functions / class prototypes? |
 |---|---|---|---|
 | `{ ...obj }` / `Object.assign` | N/A (shallow) | Reference only | Reference only / drops prototype |
-| `JSON.parse(JSON.stringify(obj))` | ❌ Throws | ❌ Drops `undefined`, `Symbol`, `Map`/`Set`; `Date` → string; throws on `BigInt` | ❌ Drops functions & prototype |
+| `JSON.parse(JSON.stringify(obj))` | ❌ Throws | ❌ `Map`/`Set` → `{}`; `Date` → string; `undefined` (array), `NaN`, `Infinity` → `null`; drops object `undefined`/`Symbol`; throws on `BigInt` | ❌ Drops functions & prototype |
 | **`structuredClone(obj)`** (native) | ✅ Yes | ✅ Yes | ❌ Throws `DataCloneError` on functions & DOM nodes; drops prototype |
 | Custom recursive `deepClone` | ✅ With `WeakMap` | Only what you implement | Up to your implementation |
 
@@ -1072,6 +1104,24 @@ DOM events travel down to the target element (**capturing**) and back up (**bubb
 1. **Capturing:** `window` → down the DOM tree to the target.
 2. **Target:** on the element that was actually clicked/triggered.
 3. **Bubbling:** back up from the target → `window` (this is the default phase for `addEventListener`).
+
+```text
+  Capturing          DOM Tree          Bubbling
+  (phase 1)                            (phase 3)
+     │             ┌──────────┐            ▲
+     │             │  window  │            │
+     ▼             └────┬─────┘            │
+     │             ┌────▼─────┐            │
+     │             │   <ul>   │            │
+     ▼             └────┬─────┘            │
+     │             ┌────▼─────┐            │
+     │             │   <li>   │            │
+     ▼             └────┬─────┘            │
+     │             ┌────▼─────┐            │
+     └────────────▶│ <button> │────────────┘
+                   └──────────┘
+                     Target (phase 2)
+```
 
 #### 2. Event delegation in practice
 ```javascript
@@ -1092,10 +1142,13 @@ list.addEventListener(
 #### 3. Key details interviewers ask about
 - **`event.target` vs `event.currentTarget`:** `target` is the deepest element actually clicked (like a `<span>` inside a `<button>`), while `currentTarget` is the element holding the listener (`.list`). That's why `e.target.closest(...)` is safer than `e.target.matches(...)`.
 - **Events that do NOT bubble:** `focus`, `blur`, `mouseenter`, `mouseleave`, `load`, and `scroll`. To delegate them, use `focusin`/`focusout` (which bubble) or listen during the **capture phase** (`{ capture: true }`).
-- **`stopPropagation()` vs `stopImmediatePropagation()` vs `preventDefault()`:**
-  - `stopPropagation()` stops the event from travelling further up or down the tree, while other listeners on the *same* element still run.
-  - `stopImmediatePropagation()` stops propagation **and** prevents any remaining listeners on the same element from running.
-  - `preventDefault()` cancels the browser's default action (like navigating a link or submitting a form) without stopping propagation.
+- **Stopping events vs default actions:**
+
+| Method | Stops travelling up/down tree? | Blocks other listeners on *same* element? | Cancels browser default action? |
+|---|---|---|---|
+| `stopPropagation()` | ✅ Yes | ❌ No | ❌ No |
+| `stopImmediatePropagation()` | ✅ Yes | ✅ Yes | ❌ No |
+| `preventDefault()` | ❌ No | ❌ No | ✅ Yes (e.g. link nav, form submit) |
 - **Useful `addEventListener` options:** `{ passive: true }` (promises not to call `preventDefault()`, letting the browser scroll smoothly without waiting on JS), `{ once: true }` (auto-removes after firing once), and `{ signal }` (easy cleanup via `AbortController`).
 
 ---
@@ -1186,6 +1239,7 @@ async function* fetchPages(url) {
   let next = url;
   while (next) {
     const res = await fetch(next);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     yield data.items;
     next = data.nextUrl;
@@ -1298,6 +1352,12 @@ export const config = await res.json();
 Both tame rapid-fire events, but **debounce** waits until the events stop for a quiet window before running once, while **throttle** runs at a steady maximum rate (at most once per interval) while events keep firing.
 
 #### 1. Core difference & when to use each
+```text
+Events:   ─●─●──●────●───────────●─●────────▶ time
+Debounce: ─────────────────▲────────────▲───▶ (fires after quiet gap)
+Throttle: ─▲───────▲───────▲─────▲──────────▶ (max 1 per interval)
+```
+
 - **Debounce:** waits for a quiet period of `delay` ms after the *last* call before running — every new call resets the timer.
   - *Best for:* search-as-you-type autocomplete, window resize recalculations, and auto-saving form drafts.
 - **Throttle:** guarantees the handler runs **at most once every `interval` ms** while events keep arriving.
@@ -1366,18 +1426,21 @@ V8 uses **reachability** (starting from GC roots: global object, active call sta
 **Answer:**
 To get both fast page startup and high peak speed, V8 runs JavaScript through a 4-tier pipeline — starting with quick bytecode interpretation and progressively compiling hot functions to faster native machine code using Hidden Classes and Inline Caches.
 
-#### 1. The 4-tier execution pipeline
-```
-Source → Parser (lazy + eager) → AST → Ignition (bytecode) → Sparkplug → Maglev → TurboFan/Turboshaft
-                                            ▲                                          │
-                                            └──────────── Deoptimisation ──────────────┘
+#### 1. Parsing + the 4-tier execution pipeline
+```text
+Source → Parser → AST → Ignition → Sparkplug → Maglev → TurboFan
+                           ▲                               │
+                           └──────── Deoptimisation ───────┘
 ```
 
-1. **Parsing (Lazy + Eager):** turns source code into an AST. Functions not called immediately are *pre-parsed* (syntax-checked only) to keep startup fast.
-2. **Ignition (Bytecode Interpreter):** compiles the AST into compact bytecode, runs it right away, and collects type feedback via **Inline Caches (ICs)**.
-3. **Sparkplug (Baseline Compiler):** translates Ignition bytecode 1-to-1 straight into native machine code in one fast pass (~1ms), with no IR or speculative optimizations (so it never deoptimizes).
-4. **Maglev (Mid-Tier Optimizing Compiler):** sits between Sparkplug and TurboFan — uses type feedback to build a fast SSA graph and compiles ~10x faster than TurboFan while giving strong speedups for warm code.
-5. **TurboFan / Turboshaft (Top-Tier Optimizing Compiler):** compiles very hot functions with aggressive speculative optimizations (inlining, escape analysis, unboxing). If a runtime assumption breaks (for instance, a function optimised for numbers suddenly gets a string), V8 **deoptimizes** back to Ignition bytecode.
+First, **Parsing (Lazy + Eager)** turns source into an AST — pre-parsing uncalled functions (syntax-check only) to keep startup fast. V8 then runs code through **4 execution tiers**:
+
+| Tier | Role | Speed / Trade-off |
+|---|---|---|
+| **1. Ignition** | Bytecode interpreter | Runs immediately; collects type feedback via Inline Caches (ICs). |
+| **2. Sparkplug** | Baseline compiler | 1-to-1 bytecode → machine code in ~1ms; no IR or speculation (never deopts). |
+| **3. Maglev** | Mid-tier optimizer | Builds a fast SSA graph from IC feedback; ~10× faster compile than TurboFan. |
+| **4. TurboFan / Turboshaft** | Top-tier optimizer | Aggressive speculative optimizations (inlining, unboxing); **deoptimizes** to Ignition if type assumptions break. |
 
 #### 2. Hidden Classes (Shapes / Maps) & Inline Caches
 - **Hidden Classes (Shapes):** V8 assigns every object a hidden shape describing its property layout and memory offsets. Objects created with the same properties **in the same order** share one shape, allowing fast direct offset reads instead of slow hash-table lookups.

@@ -6,6 +6,8 @@
 
 ## Table of Contents
 
+### 🟢 Easy (16)
+
 - [🟢 Q1 - What is the difference between `em`, `rem`, `px`, `%`, `vw`, and `vh`?](#-q1-what-is-the-difference-between-em-rem-px--vw-and-vh)
 - [🟢 Q2 - Explain the CSS box model and `box-sizing: border-box`.](#-q2-explain-the-css-box-model-and-box-sizing-border-box)
 - [🟢 Q3 - How does CSS specificity work?](#-q3-how-does-css-specificity-work)
@@ -22,6 +24,8 @@
 - [🟢 Q14 - How do `overflow: hidden`, `clip`, `scroll`, and `auto` differ?](#-q14-how-do-overflow-hidden-clip-scroll-and-auto-differ)
 - [🟢 Q15 - What is `aspect-ratio` and what problem does it solve?](#-q15-what-is-aspect-ratio-and-what-problem-does-it-solve)
 - [🟢 Q16 - How do `:focus`, `:focus-visible`, and `:focus-within` differ?](#-q16-how-do-focus-focus-visible-and-focus-within-differ)
+
+### 🟡 Medium (20)
 
 - [🟡 Q17 - How do `flex-grow`, `flex-shrink`, `flex-basis`, and `min-width: 0` work?](#-q17-how-do-flex-grow-flex-shrink-flex-basis-and-min-width-0-work)
 - [🟡 Q18 - What is a Block Formatting Context (BFC), and what problems does it solve?](#-q18-what-is-a-block-formatting-context-bfc-and-what-problems-does-it-solve)
@@ -44,6 +48,8 @@
 - [🟡 Q35 - How do `oklch()`, `color-mix()`, relative colors, and `light-dark()` simplify theming?](#-q35-how-do-oklch-color-mix-relative-colors-and-light-dark-simplify-theming)
 - [🟡 Q36 - How does web font loading affect performance and CLS?](#-q36-how-does-web-font-loading-affect-performance-and-cls)
 
+### 🔴 Advanced (11)
+
 - [🔴 Q37 - Explain the browser rendering pipeline: Layout, Paint, and Composite.](#-q37-explain-the-browser-rendering-pipeline-layout-paint-and-composite)
 - [🔴 Q38 - What is CSS containment (`contain` and `content-visibility: auto`)?](#-q38-what-is-css-containment-contain-and-content-visibility-auto)
 - [🔴 Q39 - How do cascade layers (`@layer`) interact with unlayered CSS and `!important`?](#-q39-how-do-cascade-layers-layer-interact-with-unlayered-css-and-important)
@@ -58,6 +64,8 @@
 
 ---
 
+## Interview Questions
+
 ### 🟢 Q1. What is the difference between `em`, `rem`, `px`, `%`, `vw`, and `vh`?
 
 **Answer:**
@@ -68,7 +76,7 @@ Each CSS sizing unit measures against a different reference point — fixed pixe
 | `px` | Fixed CSS pixel (a device-independent reference pixel) | Borders, hairlines, exact icons |
 | `em` | On `font-size`: **parent's** computed `font-size`. On everything else (`padding`, `margin`, `width`): **this element's** own computed `font-size` | Padding/margins that scale with a component's own text size (e.g. `padding: 0.5em 1em` on a button) |
 | `rem` | Root `<html>` element's `font-size` | Default choice for typography and spacing — respects user settings without compounding |
-| `%` | `font-size`: parent's `font-size`. `width`/`height`: containing block's dimension (`padding`/`margin` `%` always uses the containing block's **width**) | Fluid, container-relative layouts |
+| `%` | `font-size`: parent's `font-size`. `width`/`height`: containing block's dimension (`padding`/`margin` `%` always resolves against the containing block's **inline size** — width in horizontal writing modes) | Fluid, container-relative layouts |
 | `vw` | 1% of viewport width | Full-width heroes, fluid type (paired with `clamp()`) |
 | `vh` | 1% of viewport height (see Q33 for mobile `svh`/`lvh`/`dvh`) | Full-height sections |
 
@@ -89,6 +97,20 @@ Each CSS sizing unit measures against a different reference point — fixed pixe
 
 **Answer:**
 Every HTML element renders as a rectangular box made of four layers from outside to inside: **margin**, **border**, **padding**, and **content**. `box-sizing: border-box` makes `width` and `height` include padding and border so boxes stay the exact size you ask for.
+
+```text
++--------------- margin ----------------+
+|  +------------ border -------------+  |
+|  |  +--------- padding ---------+  |  |
+|  |  |         content           |  |  |
+|  |  +---------------------------+  |  |
+|  +---------------------------------+  |
++---------------------------------------+
+
+width: 200px; padding: 20px; border: 2px solid;
+content-box: |2|20|======= 200px =======|20|2|  -> 244px total
+border-box:  |2|20|==== 156px ====|20|2|        -> 200px total
+```
 
 - **Margin** — transparent outer space separating the box from neighbors. Never included in `width`/`height` in *either* mode.
 - **Border** — visible edge around padding and content.
@@ -211,11 +233,21 @@ When two rules tie on cascade origin and `@layer` (see Q8, Q39), the browser pic
 **Answer:**
 Both Flexbox and Grid share the same 2-axis × 3-target naming system: `justify-*` for the main/inline axis, `align-*` for the cross/block axis, and `place-*` as the shorthand (`<align-*> <justify-*>`).
 
+```text
+            Main / Inline axis: justify-*  ──▶
+         +------------------------------------+
+Cross /  |  [ item 1 ]   [ item 2 ]           |
+Block    |                                    |
+align-*  |  (Flex: flex-direction: column     |
+   │     |   flips Main/Cross axes)           |
+   ▼     +------------------------------------+
+```
+
 | Suffix | What it aligns | Flexbox | Grid |
 |---|---|---|---|
 | `*-content` | Distributes **extra container space** between/around tracks or wrapped lines | `justify-content`, `align-content` (multi-line only) | `justify-content`, `align-content` |
 | `*-items` | Aligns **items inside their cells / flex line** (on container) | `align-items` only (`justify-items` is ignored) | `justify-items`, `align-items`, `place-items` |
-| `*-self` | Overrides `*-items` for **one child** (on item) | `align-self` only (use `margin-inline: auto` on main axis) | `justify-self`, `align-self`, `place-self` |
+| `*-self` | Overrides `*-items` for **one child** (on item) | `align-self` only (use `margin-inline: auto` in `row`, `margin-block: auto` in `column`, or `margin: auto`) | `justify-self`, `align-self`, `place-self` |
 
 ```css
 /* 1. Grid one-liner (simplest for single or stacked children) */
@@ -251,7 +283,7 @@ All three hide an element visually, but they behave very differently for layout 
 | `display: none` | **No** | Layout + Paint + Composite | **No** | **No** | No |
 | `visibility: hidden` | **Yes** | **Paint** + Composite (no reflow) | **No** | **No** | **Yes** (`visibility: visible`) |
 | `opacity: 0` | **Yes** | **Composite** only | **Yes** | **Yes** (unless `pointer-events: none` / `inert`) | No (children stay `0`) |
-| `.sr-only` | No visual space (1×1px clipped) | Paint | **Yes** (built for screen readers) | Yes (e.g. skip links) | — |
+| `.sr-only` | No visual space (1×1px clipped) | Static utility (toggling triggers Layout + Paint + Composite) | **Yes** (built for screen readers) | Yes (e.g. skip links) | — |
 
 ```css
 /* Standard accessible visually-hidden utility (keeps text for screen readers) */
@@ -282,9 +314,7 @@ The **cascade** is the full tie-breaking pipeline the browser runs when multiple
 **Cascade priority (highest to lowest):**
 1. **Origin & Importance** — Active CSS transitions > User-Agent `!important` > User `!important` > Author `!important` > CSS `@keyframes` animations > Author normal > User normal > User-Agent normal.
 2. **Context (Element-attached inline `style=""`)** — Within the same origin and importance, the browser checks inline `style=""` *before* `@layer` and specificity. Normal inline styles beat all normal author stylesheets (layered or unlayered), and `!important` inline styles beat all `!important` author stylesheets.
-3. **Cascade Layers (`@layer`)** —
-   - For **normal** author rules: **unlayered CSS** beats all layered CSS, and later layers beat earlier layers.
-   - For **`!important`** author rules: the order **flips** — earlier layers beat later layers, and all layered `!important` beats unlayered `!important` (see Q39).
+3. **Cascade Layers (`@layer`)** — Normal unlayered CSS beats all layered CSS, and later layers beat earlier layers (for `!important`, layer order reverses — see Q39).
 4. **Specificity** — ID > Class/Attribute/Pseudo-class > Element/Pseudo-element (see Q3).
 5. **Scope proximity (`@scope`)** — When specificity ties, a closer scoping root beats a farther one (see Q44).
 6. **Source order** — Last rule wins if everything above ties.
@@ -553,6 +583,16 @@ A **Block Formatting Context (BFC)** is a self-contained layout bubble where flo
 **Answer:**
 A **stacking context** is a sealed painting group — `z-index` only compares elements inside the *same* group, so a child with `z-index: 9999` can never jump above a sibling whose parent has a higher stacking order.
 
+```text
+Top Layer (<dialog>.showModal(), [popover])  <- always above all
+================================================================
+Root Stacking Context:
++-- Sibling B (z-index: 2) ------------------+  <- paints ABOVE
++-- Parent A  (z-index: 1) ------------------+     Parent A & Child
+|    +-- Child (z-index: 999) -- trapped! --+|
++--------------------------------------------+
+```
+
 **What creates a stacking context:**
 - Root `<html>` element.
 - `position: relative` or `absolute` with a non-`auto` `z-index`.
@@ -613,22 +653,15 @@ These five CSS-wide keywords work on *any* property to reset it or roll it back 
 CSS custom properties (`--name: value`) are live, runtime variables that follow the cascade and inheritance — and `@property` gives them a real type so the browser can smoothly animate them.
 
 ```css
-:root {
-  --color-primary: #0066ff;
-  --spacing-md: 1rem;
-}
-
-.button {
-  background: var(--color-primary, #0055cc); /* fallback if unset */
-  padding: var(--spacing-md);
-}
+:root { --color-primary: #0066ff; }
+.button { background: var(--color-primary, #0055cc); } /* fallback if unset */
 ```
 
 **Watch out for:**
 - **Case-sensitive:** `--Color` and `--color` are two different variables.
 - **Inherited by default:** Setting `--accent: green` on `.card` cascades to descendants (unless registered with `inherits: false` via `@property`).
 - **Nested & comma fallbacks:** `var(--a, var(--b, black))` works, and commas after the first belong to the fallback (`var(--font, Inter, sans-serif)`).
-- **Invalid at computed-value time (IACVT):** If `--size: 20px` is used in `color: var(--size)`, the browser already threw away earlier `color` fallbacks at parse time, so `color` falls back to `unset` (inherited/initial) — *not* the previous `color` rule.
+- **Invalid `var()` falls back to `unset`, not the prior declaration (IACVT):** If `--size: 20px` is used in `color: var(--size)`, the browser already discarded earlier `color` rules at parse time, so `color` resets to `unset` (inherited/initial) instead of falling back to the previous `color` declaration.
 - **Animating variables with `@property` (Baseline):** Untyped custom properties snap between values because CSS sees them as raw text tokens. Registering a type lets the browser animate between values smoothly (like rotating a gradient):
 
 ```css
@@ -680,12 +713,8 @@ CSS transitions/keyframes and the Web Animations API (`el.animate()`) can run of
 | | CSS Transitions / `@keyframes` | JS (`requestAnimationFrame`, GSAP) | Web Animations API (`el.animate()`) |
 |---|---|---|---|
 | Thread | **Compositor thread** for `transform` and `opacity` (`clip-path`/`filter` acceleration is browser- and condition-dependent) | **Main thread** per frame (can jank under heavy JS) | **Compositor thread** for compositor-friendly properties |
-| Control | Declarative; limited mid-flight control | Full JS control (springs, physics, dynamic targets, scrubbing) | Native JS control (`play`, `pause`, `reverse`, `playbackRate`, `finished` Promise) |
+| Control | Declarative; **transitions** handle 2-state changes (`start → end`, reversible on interrupt), **`@keyframes`** handle multi-step loops or auto-play | Full JS control (springs, physics, dynamic targets, scrubbing) | Native JS control (`play`, `pause`, `reverse`, `playbackRate`, `finished` Promise) |
 | Best for | Hover/focus states, UI transitions, scroll-driven animations (Q41) | Complex timelines, physics, canvas/SVG morphing | Dynamic JS-triggered UI motion with zero library weight |
-
-**Transitions vs `@keyframes`:**
-- **Transitions** animate a 2-state change (`start → end`) triggered by `:hover`, `:focus`, or a class toggle — and reverse cleanly if interrupted mid-way.
-- **`@keyframes`** run multi-step sequences (`0%`, `50%`, `100%`), loops (`infinite`, `alternate`), auto-playing motion without a state trigger, or scroll-driven timelines (Q41).
 
 ```css
 /* Transition: smooth 2-state interaction */
@@ -973,6 +1002,20 @@ A regular nested grid creates its own isolated tracks, whereas **subgrid** (`gri
 **Answer:**
 On mobile browsers, the address bar and bottom toolbar grow and shrink as you scroll, and classic `100vh` usually assumed the bars were hidden — clipping bottom buttons on initial load. `svh`, `lvh`, and `dvh` let you pick the exact viewport state you want (all also come in `w`, `i`, `b`, `min`, `max` variants).
 
+```text
+svh (UI expanded)           lvh (UI collapsed)
++------------------+        +------------------+
+| [  address bar ] |        |                  |
++------------------+        |                  |
+|                  |        |                  |
+|   100svh area    |        |   100lvh area    |
+|   (safe, no clip)|        |   (max height)   |
++------------------+        |                  |
+| [ bottom bar   ] |        |                  |
++------------------+        +------------------+
+(100dvh resizes live between svh and lvh on scroll)
+```
+
 | Unit | Measures viewport when browser UI is... | Best for |
 |---|---|---|
 | `svh` (Small) | **Fully expanded** (smallest visible area) | Full-screen heroes & CTAs that must **never clip** on load; zero scroll jank |
@@ -1031,51 +1074,24 @@ Both are user-preference media queries that read OS/browser settings so your UI 
 **Answer:**
 Modern CSS replaces legacy sRGB guesswork, Sass color helpers (`lighten()`, `darken()`, `rgba()`), and duplicated dark-mode blocks with a perceptually uniform color space and built-in color functions that work directly on live CSS variables.
 
-1. **`oklch()` (perceptually uniform, wide-gamut colors)** — Uses Lightness (`0–100%`), Chroma, and Hue (`0–360deg`) so equal `L` means equal perceived brightness across hues (unlike `hsl()`, where yellow looks far brighter than blue at `50%`). It also unlocks vivid Display P3 colors with automatic sRGB gamut mapping and avoids muddy gray midpoints in gradients (`linear-gradient(in oklch, ...)`):
-
-```css
-:root {
-  --brand-500: oklch(60% 0.18 255);
-  --brand-600: oklch(50% 0.18 255); /* predictably darker by the same perceived step */
-}
-```
-
-2. **`color-mix()`** — Blends two colors in any color space (`oklch`, `srgb`), perfect for hover shades and translucent tints from a single token:
-
-```css
-.btn {
-  background: var(--brand);
-}
-.btn:hover {
-  /* Mix 85% brand with 15% black in perceptual oklch space */
-  background: color-mix(in oklch, var(--brand) 85%, black);
-}
-.badge {
-  /* 15% opacity tint without splitting hex into R,G,B variables */
-  background: color-mix(in srgb, var(--brand) 15%, transparent);
-}
-```
-
-3. **Relative Color Syntax (`from <color>`)** — Breaks any existing color (including a CSS variable) into its channels so you can tweak them on the fly:
-
-```css
-:root {
-  --brand: #0b6cff;
-  /* Generate a lighter shade & translucent variant directly from --brand */
-  --brand-light: oklch(from var(--brand) calc(l + 0.15) c h);
-  --brand-ghost: oklch(from var(--brand) l c h / 0.12);
-}
-```
-
-4. **`light-dark(lightColor, darkColor)`** — Automatically picks the light or dark color based on the element's `color-scheme` (following `prefers-color-scheme` or flipped per subtree with a class):
+| Feature | What it solves |
+|---|---|
+| **`oklch(L C H)`** | Perceptually uniform lightness (equal `L` = equal brightness across hues), vivid Display P3 colors, and clean gradients (`in oklch`). |
+| **`color-mix()`** | Blends two colors in any space (`oklch`, `srgb`) for hover shades and transparent tints from a single token. |
+| **Relative colors (`from`)** | Extracts channels from any color/variable so you can adjust lightness or alpha on the fly. |
+| **`light-dark(a, b)`** | Picks light or dark automatically from `color-scheme` (root or per-subtree) without duplicating `@media` blocks. |
 
 ```css
 :root {
   color-scheme: light dark;
+  --brand: oklch(60% 0.18 255);
   --surface: light-dark(#ffffff, #141414);
-  --text: light-dark(#1a1a1a, #f5f5f5);
+  --brand-ghost: oklch(from var(--brand) l c h / 0.12);
 }
-.force-dark { color-scheme: dark; } /* flips all light-dark() tokens inside automatically */
+
+.btn { background: var(--brand); }
+.btn:hover { background: color-mix(in oklch, var(--brand) 85%, black); }
+.force-dark { color-scheme: dark; } /* flips light-dark() inside automatically */
 ```
 
 ---
@@ -1121,6 +1137,12 @@ body { font-family: 'Inter', 'Inter Fallback', sans-serif; }
 
 **Answer:**
 Once the browser builds the DOM, CSSOM, and render tree, every frame runs through up to three stages — **Layout**, **Paint**, and **Composite** — and changing a CSS property only re-runs the *minimum* stages it affects.
+
+```text
+width/top/font-size:  [ Layout ] ──▶ [ Paint ] ──▶ [ Composite ]
+color/bg/visibility:                 [ Paint ] ──▶ [ Composite ]
+transform/opacity:                                 [ Composite ] (GPU)
+```
 
 1. **Layout (Reflow)** *(main thread)* — Figures out exact box positions and sizes (`width`, `height`, `x`, `y`, line wrapping) for every visible node.
 2. **Paint** *(main thread → raster threads)* — Main thread records **display lists** (drawing instructions for text, colors, borders, shadows) per layer; **rasterization** turns those into bitmap tiles **off the main thread** on raster workers / GPU.
@@ -1198,6 +1220,14 @@ Works like `loading="lazy"` for any DOM subtree — skips Layout and Paint while
 ```
 
 **Author cascade order (highest → lowest):**
+
+```text
+HIGHEST  !important:  reset > base > components > utilities > unlayered
+                      ▲ (earlier layers win)
+---------------------┼-------------------------------------------------
+                      ▼ (unlayered & later layers win)
+LOWEST   Normal:      unlayered > utilities > components > base > reset
+```
 
 | Priority | Rule type |
 |---|---|
@@ -1400,6 +1430,15 @@ if (document.startViewTransition) {
 **Answer:**
 `@scope` is native CSS scoping that limits rules to a specific DOM subtree — and with an optional `to (...)` boundary (**"donut scope"**), it stops before nested components so outer styles don't bleed inside them.
 
+```text
++--- .card  (@scope root: styled) ---------------+
+|   <a> styled by @scope                         |
+|   +--- .widget  (to limit: EXCLUDED) ------+   |
+|   |   <a> NOT styled by outer @scope       |   |
+|   +----------------------------------------+   |
++------------------------------------------------+
+```
+
 ```css
 /* Applies to .card descendants, but STOPS at any nested .card or .widget */
 @scope (.card) to (.card, .widget) {
@@ -1433,24 +1472,17 @@ Structure tokens in three layers (primitive → semantic → component), expose 
 - Components only read **semantic/component tokens**, so switching themes just remaps semantic tokens on `:root` or `[data-theme="dark"]`.
 
 **2. Single source of truth + Style Dictionary:**
-Store tokens in JSON (W3C Design Tokens format) and compile with **Style Dictionary** into CSS custom properties (`:root`), TypeScript types, and iOS/Android outputs. Expose tokens to web apps as **CSS custom properties** (not just TS constants) so themes switch at runtime without a rebuild.
+Author tokens in W3C JSON and compile with **Style Dictionary** to CSS custom properties (for runtime theme switching), TypeScript types, and native mobile outputs.
 
 **3. Stopping SSR / hydration theme flash (FOUC):**
-Framework bootstrap and hydration run *after* first paint, so setting `data-theme` inside a root component flashes the wrong theme. Instead, put a tiny synchronous script in `<head>` to set `data-theme` before paint, then sync app state afterward:
+Set `data-theme` in a tiny synchronous `<head>` script *before* first paint instead of waiting for framework hydration:
 
 ```html
-<!-- index.html <head>: runs before first paint -->
 <script>
   (() => {
-    let saved = null;
-    try {
-      saved = localStorage.getItem('theme');
-    } catch {
-      // Ignore SecurityError in strict privacy modes or sandboxed iframes
-    }
-    const theme = saved
-      || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    document.documentElement.dataset.theme = theme;
+    let t; try { t = localStorage.getItem('theme'); } catch {}
+    document.documentElement.dataset.theme =
+      t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   })();
 </script>
 ```

@@ -170,6 +170,14 @@ const u3 = buildUrl("/orgs/:orgId/users/:userId/:tab?", { orgId: "acme", userId:
 **Problem:** Build a real-world localization helper `t(key, vars)` that autocompletes valid dot-notation keys from a nested translation object, extracts `{{placeholder}}` variable names from the matched string, and requires `{ ...vars }` **only** when the translation contains placeholders.
 
 **Answer:**
+```text
+enMessages (as const)
+  └─▶ LeafPaths    ──▶ "common.save" | "checkout.greeting" | ...
+  └─▶ Lookup<K>    ──▶ "Hi {{name}}, you have {{count}} items..."
+  └─▶ ExtractVars  ──▶ "name" | "count"
+  └─▶ TranslateArgs ─▶ [vars: { name: str|num; count: str|num }] | []
+```
+
 ```typescript
 const enMessages = {
   common: {
@@ -313,39 +321,33 @@ type ObjectInfer<Shape extends Record<string, Schema<any>>> = {
   ? { [K in keyof O]: O[K] }
   : never;
 
+const makeSchema = <T>(parse: Schema<T>["parse"]): Schema<T> =>
+  ({ _type: undefined as unknown as T, parse });
+
 const s = {
-  string: (): Schema<string> => ({
-    _type: undefined as unknown as string,
-    parse(input, path = "value") {
+  string: () =>
+    makeSchema<string>((input, path = "value") => {
       if (typeof input !== "string") throw new TypeError(`${path}: expected string`);
       return input;
-    },
-  }),
-  number: (): Schema<number> => ({
-    _type: undefined as unknown as number,
-    parse(input, path = "value") {
+    }),
+  number: () =>
+    makeSchema<number>((input, path = "value") => {
       if (typeof input !== "number" || !Number.isFinite(input)) {
         throw new TypeError(`${path}: expected finite number`);
       }
       return input;
-    },
-  }),
-  array: <T>(item: Schema<T>): Schema<T[]> => ({
-    _type: undefined as unknown as T[],
-    parse(input, path = "value") {
+    }),
+  array: <T>(item: Schema<T>) =>
+    makeSchema<T[]>((input, path = "value") => {
       if (!Array.isArray(input)) throw new TypeError(`${path}: expected array`);
       return input.map((v, i) => item.parse(v, `${path}[${i}]`));
-    },
-  }),
-  optional: <T>(inner: Schema<T>): Schema<T | undefined> => ({
-    _type: undefined as unknown as T | undefined,
-    parse(input, path = "value") {
-      return input === undefined ? undefined : inner.parse(input, path);
-    },
-  }),
-  object: <Shape extends Record<string, Schema<any>>>(shape: Shape): Schema<ObjectInfer<Shape>> => ({
-    _type: undefined as unknown as ObjectInfer<Shape>,
-    parse(input, path = "value") {
+    }),
+  optional: <T>(inner: Schema<T>) =>
+    makeSchema<T | undefined>((input, path = "value") =>
+      input === undefined ? undefined : inner.parse(input, path),
+    ),
+  object: <Shape extends Record<string, Schema<any>>>(shape: Shape) =>
+    makeSchema<ObjectInfer<Shape>>((input, path = "value") => {
       if (typeof input !== "object" || input === null || Array.isArray(input)) {
         throw new TypeError(`${path}: expected object`);
       }
@@ -354,8 +356,7 @@ const s = {
         out[key] = fieldSchema.parse((input as Record<string, unknown>)[key], `${path}.${key}`);
       }
       return out as ObjectInfer<Shape>;
-    },
-  }),
+    }),
 };
 
 const CheckoutSchema = s.object({
@@ -396,9 +397,9 @@ type FieldPath<T, Depth extends number = 5> = Depth extends 0
 
 type PathValue<T, P extends string> = P extends `${infer Head}.${infer Rest}`
   ? Head extends keyof T
-    ? undefined extends T[Head]
-      ? PathValue<NonNullable<T[Head]>, Rest> | undefined
-      : PathValue<NonNullable<T[Head]>, Rest>
+    ? [Extract<T[Head], null | undefined>] extends [never]
+      ? PathValue<NonNullable<T[Head]>, Rest>
+      : PathValue<NonNullable<T[Head]>, Rest> | undefined
     : never
   : P extends keyof T
     ? T[P]
@@ -434,25 +435,14 @@ class FormController<T extends object> {
   }
 
   patch(partial: DeepPartial<T>): void {
+    const isPlain = (v: unknown): v is Record<string, unknown> =>
+      typeof v === "object" && v !== null && !Array.isArray(v) && !(v instanceof Date) && !(v instanceof RegExp);
     const apply = (target: any, src: any, prefix = "") => {
       for (const [k, v] of Object.entries(src)) {
         if (v === undefined) continue;
         const full = prefix ? `${prefix}.${k}` : k;
-        if (
-          v !== null &&
-          typeof v === "object" &&
-          !Array.isArray(v) &&
-          !(v instanceof Date) &&
-          !(v instanceof RegExp)
-        ) {
-          if (target[k] == null || typeof target[k] !== "object") {
-            target[k] = {};
-          }
-          apply(target[k], v, full);
-        } else {
-          target[k] = v;
-          this.dirtyFields.add(full);
-        }
+        if (isPlain(v)) apply((target[k] = isPlain(target[k]) ? target[k] : {}), v, full);
+        else { target[k] = v; this.dirtyFields.add(full); }
       }
     };
     apply(this.values, partial);
@@ -528,6 +518,12 @@ renderButton({ as: "a", label: "Docs", href: "/docs", target: "_blank" }); // �
 **Problem:** Model an e-commerce checkout flow (`cart` → `shipping` → `payment` → `submitting` → `confirmed` | `failed`) so impossible combinations (like showing a confirmation receipt without an `orderId`, or paying without an address) are compile errors — and adding a new step forces every handler to update.
 
 **Answer:**
+```text
+[cart] ──▶ [shipping] ──▶ [payment] ──▶ [submitting] ──▶ [confirmed]
+                              ▲               │
+                              └──(retry)── [failed]
+```
+
 ```typescript
 interface CartItem {
   sku: string;
@@ -677,7 +673,7 @@ type PayloadArgs<Payload> = [Payload] extends [never]
     ? []
     : [properties: Payload];
 
-class AnalyticsTracker<Events extends Record<string, unknown>> {
+class AnalyticsTracker<Events extends object> {
   private subscribers = new Map<keyof Events, Set<Function>>();
 
   on<K extends keyof Events>(
@@ -716,6 +712,13 @@ analytics.track("session_heartbeat"); // ✅
 **Problem:** Build a fluent server/frontend SDK builder (`.use(authPlugin).use(loggerPlugin).run(ctx => ...)`) where each `.use()` call merges the plugin's new properties into `ctx`, catches duplicate key collisions at compile time, and gives `.run()` full autocomplete.
 
 **Answer:**
+```text
+AppPipeline<{}>
+  └─ .use(+user) ──▶ AppPipeline<{ user }>
+  └─ .use(+log)  ──▶ AppPipeline<{ user; log }>  (blocks duplicate keys)
+  └─ .run(ctx)   ──▶ Result                      (full autocomplete)
+```
+
 ```typescript
 type Prettify<T> = { [K in keyof T]: T[K] } & {};
 
@@ -728,14 +731,15 @@ type CollisionCheck<ExistingCtx, AddedCtx> = [keyof AddedCtx & keyof ExistingCtx
   : [collision: `Duplicate context key: ${Extract<keyof AddedCtx & keyof ExistingCtx, string>}`];
 
 class AppPipeline<Ctx extends Record<string, unknown> = {}> {
-  private plugins: Array<(ctx: any) => Record<string, unknown>> = [];
+  constructor(
+    private readonly plugins: ReadonlyArray<(ctx: any) => Record<string, unknown>> = [],
+  ) {}
 
   use<Added extends Record<string, unknown>>(
     plugin: Plugin<Ctx, Added>,
     ..._check: CollisionCheck<Ctx, Added>
   ): AppPipeline<Prettify<Ctx & Added>> {
-    this.plugins.push(plugin);
-    return this as unknown as AppPipeline<Prettify<Ctx & Added>>;
+    return new AppPipeline<Prettify<Ctx & Added>>([...this.plugins, plugin]);
   }
 
   run<Result>(handler: (ctx: Ctx) => Result): Result {

@@ -6,6 +6,8 @@
 
 ## Table of Contents
 
+### 🟢 Easy (15)
+
 - [🟢 Q1 - What is `<!DOCTYPE html>` and why is it needed?](#-q1-what-is-doctype-html-and-why-is-it-needed)
 - [🟢 Q2 - What is the difference between an HTML element, a tag, and void elements?](#-q2-what-is-the-difference-between-an-html-element-a-tag-and-void-elements)
 - [🟢 Q3 - What is the difference between `id` and `class`?](#-q3-what-is-the-difference-between-id-and-class)
@@ -21,6 +23,8 @@
 - [🟢 Q13 - What are `data-*` attributes and how does `dataset` work?](#-q13-what-are-data--attributes-and-how-does-dataset-work)
 - [🟢 Q14 - How do you build an accessible HTML table?](#-q14-how-do-you-build-an-accessible-html-table)
 - [🟢 Q15 - How do `<strong>`/`<b>`, `<em>`/`<i>`, and heading levels work?](#-q15-how-do-strongb-emi-and-heading-levels-work)
+
+### 🟡 Medium (17)
 
 - [🟡 Q16 - What are semantic HTML elements and why are they important?](#-q16-what-are-semantic-html-elements-and-why-are-they-important)
 - [🟡 Q17 - What is the difference between `async` and `defer` on script tags?](#-q17-what-is-the-difference-between-async-and-defer-on-script-tags)
@@ -40,6 +44,8 @@
 - [🟡 Q31 - What is the difference between HTML attributes and DOM properties?](#-q31-what-is-the-difference-between-html-attributes-and-dom-properties)
 - [🟡 Q32 - How do you handle internationalization and RTL in HTML?](#-q32-how-do-you-handle-internationalization-and-rtl-in-html)
 
+### 🔴 Advanced (5)
+
 - [🔴 Q33 - How does the browser parse and render HTML (Critical Rendering Path)?](#-q33-how-does-the-browser-parse-and-render-html-critical-rendering-path)
 - [🔴 Q34 - What are Web Components?](#-q34-what-are-web-components)
 - [🔴 Q35 - What is ARIA and when should you use it?](#-q35-what-is-aria-and-when-should-you-use-it)
@@ -47,6 +53,8 @@
 - [🔴 Q37 - How do SSR, CSR, streaming HTML, and hydration differ?](#-q37-how-do-ssr-csr-streaming-html-and-hydration-differ)
 
 ---
+
+## Interview Questions
 
 ### 🟢 Q1. What is `<!DOCTYPE html>` and why is it needed?
 
@@ -104,6 +112,16 @@ An `id` uniquely names a single element on the page, while a `class` is a reusab
 **Answer:**
 Block elements start on a new line and take up the full width, while inline elements sit right inside a line of text and only take up the space their content needs.
 
+```text
+Block (stacks vertically, full width)    Inline (flows side by side)
++-----------------------------------+    +--------+ +------+ +-------+
+| <div> / <p> / <section>           |    | <span> | | <a>  | | <em>  |
++-----------------------------------+    +--------+ +------+ +-------+
++-----------------------------------+
+| <div> (starts on a new line)      |
++-----------------------------------+
+```
+
 HTML5 technically replaced "block-level" and "inline" with **content categories** — mainly **flow content** (most elements allowed inside `<body>`) and **phrasing content** (text-level/inline elements, which is a *subset* of flow content, not a separate category) — though developers still use "block" and "inline" to describe default layout.
 
 **Block-level (flow) elements:**
@@ -139,44 +157,42 @@ They are structural HTML tags that divide a page into clear regions so browsers 
 
 Most of them act as **landmarks**, letting screen reader users jump straight to a section without tabbing through the whole page.
 
+```text
++-----------------------------------------------+
+| <header>  (logo, <nav>, <search>)             |
++--------------------------------+--------------+
+| <main>                         | <aside>      |
+|  +--------------------------+  | (sidebar /   |
+|  | <article> / <section>    |  |  related)    |
+|  +--------------------------+  |              |
++--------------------------------+--------------+
+| <footer>  (copyright, legal links)            |
++-----------------------------------------------+
+```
+
 | Element | Meaning / Role | Key Rules |
 |---|---|---|
-| `<header>` | Intro content (logo, title, tagline, search) | Exposed as `banner` landmark **only** when top-level (not nested inside `<article>`, `<section>`, `<aside>`, `<main>`, or `<nav>`). Can repeat per section/article. |
-| `<nav>` | Major navigation blocks (primary menu, breadcrumbs, pagination) | Don't wrap every link group — reserve for major navigation. Use `aria-label` when multiple `<nav>`s exist on a page. |
-| `<main>` | Primary, unique content of the page | Only **one visible** `<main>` per page (others must have the `hidden` attribute). Don't nest inside `<article>`, `<aside>`, `<header>`, `<footer>`, or `<nav>`. |
-| `<search>` | Search or filtering controls (`search` landmark) | Standardized in 2023 (Baseline). Replaces wrapping a search `<form>` in `<div role="search">`. |
-| `<article>` | Self-contained, independently distributable content | Blog post, news story, comment, product card. Quick test: *"Could this be syndicated via RSS or reused standalone?"* |
-| `<section>` | Related group of content, usually with a heading | Chapters, tabbed panels, "Reviews" section. Only exposed as a `region` landmark if given an accessible name (`aria-label` / `aria-labelledby`). |
-| `<aside>` | Content loosely related to surrounding content | Sidebar, pull quote, related links, ads. Exposed as a `complementary` landmark when top-level or given an accessible name; when nested inside `<article>`, `<section>`, `<aside>`, or `<nav>` without an accessible name, it maps to `generic`. |
-| `<footer>` | Closing info (copyright, author, contact, legal links) | Exposed as `contentinfo` landmark **only** when top-level. Can repeat per `<article>`/`<section>`. |
-| `<div>` | Generic, non-semantic block container | Use strictly for layout/styling wrappers when no semantic element fits. |
+| `<header>` | Intro content (logo, title, search) | `banner` landmark at top level; can also repeat inside `<article>`/`<section>`. |
+| `<nav>` | Major navigation blocks | Reserve for primary menus/breadcrumbs; label with `aria-label` when multiple exist. |
+| `<main>` | Primary, unique page content | Only one visible `<main>` per page; never nest inside other landmarks. |
+| `<search>` | Search or filtering controls | Native `search` landmark (Baseline 2023), replacing `<div role="search">`. |
+| `<article>` | Self-contained, reusable content | Blog post, comment, or product card that stands on its own. |
+| `<section>` | Thematic group with a heading | Exposed as a `region` landmark only when given an accessible name. |
+| `<aside>` | Tangentially related content | Sidebar, pull quote, or related links (`complementary` landmark). |
+| `<footer>` | Closing info (copyright, legal, author) | `contentinfo` landmark at top level; can also repeat per `<article>`/`<section>`. |
+| `<div>` | Generic, non-semantic container | Use strictly for CSS layout/styling wrappers when no semantic tag fits. |
+
+**Landmark nesting note:** `<header>`, `<footer>`, and unnamed `<aside>` only expose their ARIA landmark roles (`banner`, `contentinfo`, `complementary`) when top-level — nested inside `<article>`, `<section>`, `<aside>`, `<main>`, or `<nav>`, they drop to generic roles.
 
 ```html
 <header>
   <nav aria-label="Primary">...</nav>
-  <search>
-    <form action="/search" method="GET">
-      <label for="site-search">Search</label>
-      <input id="site-search" type="search" name="q">
-      <button type="submit">Go</button>
-    </form>
-  </search>
+  <search><form action="/search"><input type="search" name="q" aria-label="Search"></form></search>
 </header>
-
 <main>
-  <article>
-    <header>
-      <h1>Blog Post Title</h1>
-    </header>
-    <p>Article body...</p>
-    <section aria-labelledby="comments-heading">
-      <h2 id="comments-heading">Comments</h2>
-      ...
-    </section>
-  </article>
+  <article><h1>Blog Post</h1><p>Body...</p></article>
   <aside>Related posts...</aside>
 </main>
-
 <footer>© 2026 Example Inc.</footer>
 ```
 
@@ -543,12 +559,10 @@ sessionStorage.setItem('step', '2');
 document.cookie = 'theme=dark; max-age=3600; path=/; SameSite=Lax; Secure';
 ```
 
-**Key cookie security attributes:**
-- **`HttpOnly`** — Blocks JS (`document.cookie`) from reading the cookie, protecting tokens from XSS.
-- **`Secure`** — Sends the cookie over HTTPS only.
-- **`SameSite=Lax|Strict|None`** — Main defense against CSRF. `Lax` is the practical default for auth cookies (`Strict` breaks logged-in sessions when users click in from external links; `None` requires `Secure`).
-
-**Rule of thumb:** Never put auth tokens or JWTs in `localStorage` or `sessionStorage`. Use `HttpOnly` + `Secure` + `SameSite=Lax` (or `Strict` + CSRF protection where needed) cookies for auth, and keep `localStorage` for non-sensitive UI state.
+**Security & rule of thumb:**
+- **`HttpOnly` + `Secure`:** `HttpOnly` blocks JS (`document.cookie`) from reading auth cookies (XSS defense); `Secure` restricts them to HTTPS.
+- **`SameSite=Lax|Strict|None`:** Primary CSRF defense (`Lax` is the practical default; `Strict` blocks cross-site link logins; `None` requires `Secure`).
+- **Never store auth tokens/JWTs in `localStorage` or `sessionStorage`** — use `HttpOnly; Secure; SameSite=Lax` cookies for auth and Web Storage only for non-sensitive UI state.
 
 ---
 
@@ -557,50 +571,35 @@ document.cookie = 'theme=dark; max-age=3600; path=/; SameSite=Lax; Secure';
 **Answer:**
 Image optimization comes down to three things: **shipping fewer bytes**, **matching the device's screen size and format**, and **preventing layout shift (CLS)** while images load.
 
-1. **Use modern formats & art direction (`<picture>`)** — AVIF and WebP are usually 30–50% smaller than JPEG/PNG at the same quality. The browser reads `<source>` tags **top to bottom**, picks the **first** match, and falls back to `<img>` (add `media` + `width`/`height` on `<source>` when serving different crops per breakpoint to avoid CLS):
-
+1. **Use modern formats & art direction (`<picture>`)** — AVIF and WebP are ~30–50% smaller than JPEG/PNG. The browser picks the **first** matching `<source>` top to bottom and falls back to `<img>`:
    ```html
    <picture>
-     <!-- Order matters: put the smallest/newest format (AVIF) first -->
      <source srcset="photo.avif" type="image/avif">
      <source srcset="photo.webp" type="image/webp">
      <img src="photo.jpg" alt="Mountain landscape" width="800" height="500">
    </picture>
    ```
 
-2. **Serve the right resolution (`srcset` + `sizes`)** — Don't send a 2000px hero image to a 375px phone. `srcset` lists each file's real pixel width (`400w`), and `sizes` tells the browser its rendered width *before* layout runs; the browser multiplies by DPR and downloads the smallest sharp file (use `1x`/`2x` for fixed-size icons, or `sizes="auto"` with `loading="lazy"`):
-
+2. **Serve the right resolution (`srcset` + `sizes`)** — `srcset` lists each file's pixel width (`400w`), and `sizes` tells the browser its rendered width before layout so it downloads the smallest sharp file for the device's DPR:
    ```html
-   <img
-     src="photo-800.jpg"
-     srcset="photo-400.jpg 400w, photo-800.jpg 800w, photo-1600.jpg 1600w"
-     sizes="(max-width: 600px) 100vw, 50vw"
-     alt="Mountain landscape" width="800" height="500">
+   <img src="photo-800.jpg"
+        srcset="photo-400.jpg 400w, photo-800.jpg 800w, photo-1600.jpg 1600w"
+        sizes="(max-width: 600px) 100vw, 50vw"
+        alt="Mountain landscape" width="800" height="500">
    ```
 
-3. **Lazy-load below the fold (`loading="lazy"`), prioritize above the fold** — Native lazy loading waits to fetch off-screen `<img>` and `<iframe>` elements until they're near the viewport (browsers adjust that threshold by connection speed — wider on slow 3G, tighter on fast Wi-Fi). **Never** lazy-load your hero/LCP image; instead, give it `fetchpriority="high"` (and optionally `<link rel="preload" as="image">`, see Q29) so it downloads immediately:
-
+3. **Prioritize above the fold, lazy-load below** — Give your LCP hero `fetchpriority="high"` (never `loading="lazy"`), and use `loading="lazy"` (valid values: `eager` | `lazy`) on off-screen images and iframes:
    ```html
-   <!-- Above-the-fold hero (LCP candidate): default eager loading + high priority -->
-   <img src="hero.avif" alt="Dashboard overview" width="1200" height="600" fetchpriority="high">
-
-   <!-- Below-the-fold image & iframe: lazy-loaded + async decoding -->
-   <img src="feature.avif" alt="Analytics chart" width="800" height="450" loading="lazy" decoding="async">
-   <iframe src="https://maps.example.com/embed" title="Office map" loading="lazy"></iframe>
+   <img src="hero.avif" alt="Dashboard" width="1200" height="600" fetchpriority="high">
+   <img src="feature.avif" alt="Chart" width="800" height="450" loading="lazy" decoding="async">
    ```
 
-   - **Good to know:** Valid `loading` values are `eager` (default — fetch right away) and `lazy`. (`loading="auto"` was dropped from the spec and isn't valid.)
-
-4. **Prevent layout shift with `width` and `height`** — Always set intrinsic `width` and `height` attributes, especially on lazy-loaded images so the browser can reserve space and calculate viewport distance accurately. Modern browsers turn those attributes into an automatic `aspect-ratio` before the image downloads, eliminating CLS. Pair them with responsive CSS:
-
+4. **Prevent layout shift with `width` and `height`** — Always set intrinsic `width`/`height` attributes so the browser reserves the aspect ratio before download, paired with responsive CSS:
    ```css
-   img {
-     max-width: 100%;
-     height: auto;
-   }
+   img { max-width: 100%; height: auto; }
    ```
 
-5. **Compress & use an image CDN** — Compress assets at build time (`sharp`, Squoosh) or use an image CDN (Cloudflare Images, Cloudinary, Imgix) to auto-resize and serve AVIF/WebP based on the `Accept` header.
+5. **Compress & use an image CDN** — Compress at build time (`sharp`) or let an image CDN (Cloudflare Images, Cloudinary) auto-resize and negotiate AVIF/WebP via the `Accept` header.
 
 **Good to know:** `loading="lazy"`, `fetchpriority`, `width`/`height`, and `srcset` are pure HTML with zero JS — you only need a build step or image CDN to generate the different sizes and formats.
 
@@ -624,48 +623,27 @@ Start with a minimal, working baseline (semantic HTML, real links and forms that
 ```
 
 ```js
-// Enhancement layer: intercept submit for instant results via fetch
-const form = document.getElementById('search-form');
-const input = document.getElementById('search-q');
-
+// Enhancement layer: intercept submit for instant results; fall back to native form on failure
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   try {
-    const query = encodeURIComponent(input.value);
-    const res = await fetch(`/search?q=${query}`, {
-      headers: { Accept: 'application/json' },
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const results = await res.json();
-    renderResults(results); // if JS never loads, the HTML form still works
-  } catch {
-    form.submit(); // fall back to native server submission on failure
-  }
+    const res = await fetch(`/search?q=${encodeURIComponent(input.value)}`, { headers: { Accept: 'application/json' } });
+    if (!res.ok) throw new Error(res.status);
+    renderResults(await res.json());
+  } catch { form.submit(); }
 });
 ```
 
 **Graceful Degradation (GD):**
-Build the full modern experience first, then add fallbacks so older or less-capable browsers don't break.
+Build the full modern experience first, then add fallbacks so older browsers don't break — e.g. feature-detecting View Transitions in JS or gating modern CSS with `@supports`:
 
 ```js
-if (document.startViewTransition) {
-  document.startViewTransition(() => updateDOM());
-} else {
-  // fallback: update DOM immediately without animated transition
-  updateDOM();
-}
+document.startViewTransition ? document.startViewTransition(updateDOM) : updateDOM();
 ```
 
-**CSS supports PE too via `@supports`:**
 ```css
-/* Baseline positioning, enhanced where CSS Anchor Positioning or :has() is supported */
 @supports selector(:has(*)) {
   .card:has(img) { display: grid; grid-template-columns: 120px 1fr; }
-}
-
-@supports (anchor-name: --trigger) {
-  .trigger { anchor-name: --trigger; }
-  .tooltip { position: fixed; position-anchor: --trigger; top: anchor(bottom); }
 }
 ```
 
@@ -835,30 +813,16 @@ This is essential for people with motor disabilities, screen reader users, and k
 **Answer:**
 All three read or update an element's content, but `innerHTML` parses HTML markup (with XSS risk), `textContent` handles raw text super fast, and `innerText` reads only what's visibly rendered on screen (at the cost of a layout reflow).
 
-**`innerHTML`**
-- Reads/writes an **HTML string** and parses tags into live DOM nodes.
-- **Performance:** Slow on writes — it re-parses the HTML and destroys/recreates child nodes and their event listeners.
-- **Watch out for XSS:** Dropping unsanitized user input into `innerHTML` is a classic XSS hole. Even though **HTML5 blocks `<script>` tags inserted via `innerHTML` from running**, inline event handlers **do** run immediately:
-  ```js
-  // Dangerous with untrusted input:
-  el.innerHTML = '<img src="x" onerror="stealSession()">'; // EXECUTES!
-  ```
-  Always sanitize untrusted HTML (for example, with **DOMPurify**) or use `textContent`.
+| Property | Parses HTML? | CSS / Layout aware? | Performance | Security / Best Use |
+|---|---|---|---|---|
+| `innerHTML` | **Yes** (recreates child nodes & listeners) | No | Slow on writes | **XSS risk** — only for trusted or **DOMPurify**-sanitized HTML |
+| `textContent` | No (plain text) | No (includes hidden text, `<style>`, `<script>`) | **Fastest** (no reflow) | **Safe default** for reading/writing plain text and user input |
+| `innerText` | No (plain text) | **Yes** (skips `display: none`, applies `text-transform`) | **Forces reflow** on read | Only when you need visibly rendered text (avoid inside loops) |
 
-**`textContent`**
-- Reads/writes **plain text** — zero HTML parsing, so it's completely safe from HTML-injection XSS.
-- **Ignores CSS:** Returns text from all child nodes, including `display: none` elements, `<style>`, and `<script>`, without applying CSS `text-transform` or visual line breaks.
-- **Fastest:** Doesn't trigger style or layout calculations on read. **Best default** for plain text.
-
-**`innerText`**
-- Also doesn't parse HTML, but is **CSS and layout aware** — returns roughly what the user actually sees (skips `display: none`, applies `text-transform`, adds newlines for `<br>` and block elements).
-- **Watch out for performance:** Because it has to check computed layout and visibility, reading `innerText` forces a synchronous **reflow** — avoid calling it inside loops.
-
-| Goal | Best Choice |
-|---|---|
-| Insert or read plain text (especially user input) | `textContent` (safest, fastest) |
-| Insert trusted or sanitized HTML markup | `innerHTML` (sanitize untrusted input with DOMPurify) |
-| Read only visibly rendered text as displayed | `innerText` (aware of reflow cost) |
+**Watch out for XSS:** HTML5 blocks `<script>` tags inserted via `innerHTML`, but inline event handlers still execute immediately:
+```js
+el.innerHTML = '<img src="x" onerror="stealSession()">'; // EXECUTES! Use textContent or DOMPurify
+```
 
 ---
 
@@ -1014,17 +978,24 @@ HTML gives you built-in attributes — `lang`, `dir`, `<bdi>`, and `hreflang` �
 **Answer:**
 The **Critical Rendering Path (CRP)** is the pipeline the browser runs to turn raw HTML, CSS, and JavaScript bytes from the network into pixels painted on your screen.
 
-1. **Bytes → Characters** — The browser decodes raw network bytes using `<meta charset>` (like UTF-8) or the HTTP `Content-Type` header.
-2. **Characters → Tokens** — The HTML5 tokenizer splits characters into start/end tags, attributes, text, and comments, using spec-defined error recovery for broken HTML.
-3. **Tokens → Nodes → DOM** — Tokens become nodes in the DOM tree. At the same time, a **preload scanner** looks ahead in the HTML to start downloading `<link>`, `<script>`, and `<img>` assets early — which is why declaring critical resources in HTML (instead of injecting them late with JS) makes pages load faster.
-4. **CSS → CSSOM** — The browser parses CSS into the CSS Object Model. CSS is **render-blocking**: the browser waits for the CSSOM before painting so users don't see a flash of unstyled content (**FOUC**).
-5. **JS execution (bidirectional blocking):**
+```text
+HTML ──▶ DOM ──┐
+               ├──▶ Render Tree ──▶ Layout ──▶ Paint ──▶ Composite
+CSS  ──▶ CSSOM ┘        ▲
+           │            │ (CSS is render-blocking)
+           ▼
+     Classic <script> blocks HTML parser & waits for pending CSSOM
+```
+
+1. **HTML → DOM (+ preload scanner)** — The browser decodes bytes (`<meta charset>`), tokenizes tags, and builds the DOM tree while a **preload scanner** looks ahead to fetch `<link>`, `<script>`, and `<img>` assets early (declaring critical assets in HTML beats late JS injection).
+2. **CSS → CSSOM** — The browser parses CSS into the CSS Object Model. CSS is **render-blocking**: the browser waits for the CSSOM before painting so users don't see a flash of unstyled content (**FOUC**).
+3. **JS execution (bidirectional blocking):**
    - Classic `<script>` tags are **parser-blocking** because JS can change the DOM (`async`/`defer` prevent this — see Q17).
    - Scripts are also **blocked by pending CSSOM**: if a `<script>` comes after a `<link rel="stylesheet">`, the browser waits for the CSSOM first in case the script reads computed styles.
-6. **DOM + CSSOM → Render Tree** — Combines only visible nodes (`display: none`, `<head>`, and `<script>` are left out; `visibility: hidden` *stays* in because it still takes up space).
-7. **Layout (Reflow)** — Calculates exact size and position for every node in the render tree. Reading layout metrics (`offsetHeight`, `getBoundingClientRect()`) right after writing to the DOM in a loop triggers **forced synchronous layout / layout thrashing**.
-8. **Paint** — The main thread records **paint commands (display lists)** for text, colors, borders, and shadows into paint layers. Separate **raster/GPU threads** then turn those layers into pixel bitmaps (tiles).
-9. **Composite** — The compositor thread combines rasterized layers on the GPU into the final frame. Animating `transform` and `opacity` happens only here (skipping Layout and Paint), which is why they stay smooth at 60–120fps.
+4. **DOM + CSSOM → Render Tree** — Combines only visible nodes (`display: none`, `<head>`, and `<script>` are left out; `visibility: hidden` *stays* in because it still takes up space).
+5. **Layout (Reflow)** — Calculates exact size and position for every node in the render tree. Reading layout metrics (`offsetHeight`, `getBoundingClientRect()`) right after writing to the DOM in a loop triggers **forced synchronous layout / layout thrashing**.
+6. **Paint** — The main thread records **paint commands (display lists)** for text, colors, borders, and shadows into paint layers. Separate **raster/GPU threads** then turn those layers into pixel bitmaps (tiles).
+7. **Composite** — The compositor thread combines rasterized layers on the GPU into the final frame. Animating `transform` and `opacity` happens only here (skipping Layout and Paint), which is why they stay smooth at 60–120fps.
 
 **Good to know (minimum stages triggered by a CSS change):**
 - `width` / `top` / `font-size` → **Layout + Paint + Composite**
@@ -1045,29 +1016,24 @@ Web Components are built-in browser APIs that let you create your own reusable H
 1. **Custom Elements** — Register a new tag name (must include a hyphen) backed by a JS class:
    ```js
    class UserCard extends HTMLElement {
-     static get observedAttributes() { return ['name']; }
-
+     static observedAttributes = ['name'];
      constructor() {
        super();
-       // Attach Shadow DOM in constructor(), NOT connectedCallback()
        // Guard with !this.shadowRoot so Declarative Shadow DOM doesn't throw on upgrade
-       if (!this.shadowRoot) {
-         this.attachShadow({ mode: 'open' });
-       }
+       if (!this.shadowRoot) this.attachShadow({ mode: 'open' });
      }
-
-     connectedCallback() { this.render(); }
+     connectedCallback() {
+       // Preserve prerendered DSD <style>/markup; only scaffold if empty
+       if (!this.shadowRoot.childElementCount) this.shadowRoot.append(document.createElement('p'));
+       this.updateName();
+     }
      disconnectedCallback() { /* clean up listeners/timers */ }
-     attributeChangedCallback(name, oldValue, newValue) {
-       // Skip no-op updates and avoid double-rendering before initial mount
-       if (oldValue === newValue || !this.isConnected) return;
-       this.render();
+     attributeChangedCallback(_, oldVal, newVal) {
+       if (oldVal !== newVal && this.isConnected) this.updateName();
      }
-
-     render() {
-       const p = document.createElement('p');
-       p.textContent = `Hello, ${this.getAttribute('name') ?? 'Guest'}`;
-       this.shadowRoot.replaceChildren(p);
+     updateName() {
+       const p = this.shadowRoot.querySelector('p');
+       if (p) p.textContent = `Hello, ${this.getAttribute('name') ?? 'Guest'}`;
      }
    }
    customElements.define('user-card', UserCard);
@@ -1075,7 +1041,7 @@ Web Components are built-in browser APIs that let you create your own reusable H
 
 2. **Shadow DOM** — Attaches an isolated DOM subtree (`mode: 'open'` is reachable via `el.shadowRoot`; `'closed'` hides it). Component styles don't leak out, and page styles don't leak in (except inherited properties like `color`/`font-family` and CSS custom properties). *(See [CSS.md](CSS.md) Q47 for how Shadow DOM compares to CSS Modules and CSS-in-JS.)*
 
-3. **HTML Templates & Slots** — `<template>` holds inert markup (parsed by the browser, not rendered until cloned via `tpl.content.cloneNode(true)`). `<slot>` projects light-DOM children into the shadow tree:
+3. **HTML Templates & Slots** — `<template>` holds inert markup (parsed, not rendered until cloned via `tpl.content.cloneNode(true)`), and `<slot>` projects light-DOM children into the shadow tree:
    ```html
    <template id="card-tpl">
      <style>p { color: navy; }</style>
@@ -1084,16 +1050,8 @@ Web Components are built-in browser APIs that let you create your own reusable H
    ```
 
 **Modern additions worth knowing:**
-- **Declarative Shadow DOM (DSD)** — Fixes the old SSR limitation by letting servers stream Shadow DOM in plain HTML with zero JS needed for the first paint:
-  ```html
-  <user-card>
-    <template shadowrootmode="open">
-      <style>p { color: navy; }</style>
-      <p>Hello, Alice</p>
-    </template>
-  </user-card>
-  ```
-- **Form-Associated Custom Elements (`ElementInternals`)** — Adding `static formAssociated = true` and calling `this.attachInternals()` lets a custom element work natively with `<form>` submission, validation (`setValidity()`), `FormData`, and default ARIA roles/states.
+- **Declarative Shadow DOM (DSD):** Streams SSR Shadow DOM in plain HTML via `<template shadowrootmode="open">` with zero JS needed for first paint.
+- **Form-Associated Custom Elements (`ElementInternals`):** `static formAssociated = true` + `this.attachInternals()` integrates custom elements with `<form>`, `FormData`, `setValidity()`, and default ARIA roles.
 
 **Good to know:** Web Components shine for shared, cross-framework design systems (like Shoelace or Ionic), though they don't include built-in reactive state (many teams use a tiny library like Lit on top).
 
@@ -1119,7 +1077,7 @@ Web Components are built-in browser APIs that let you create your own reusable H
 **When to use it:**
 1. **Custom composite widgets** that HTML doesn't have natively (tabs, comboboxes, tree views, custom menus) — following the **WAI-ARIA Authoring Practices Guide (APG)**.
 2. **Enhancing native HTML** where needed:
-   - `aria-label` on icon-only buttons (`<button aria-label="Close">×</button>`).
+   - `aria-label` on icon-only buttons (`<button type="button" aria-label="Close">×</button>`).
    - `aria-describedby` to link inputs to error or hint text (see Q25).
    - `aria-live="polite"` / `"assertive"` to announce dynamic status updates.
    - `aria-hidden="true"` to hide purely decorative icons from screen readers (**watch out:** never put `aria-hidden="true"` on a focusable element!).
@@ -1134,6 +1092,16 @@ Web Components are built-in browser APIs that let you create your own reusable H
 
 **Answer:**
 Alongside the DOM and Render Tree, the browser builds a simplified **Accessibility Tree** containing only meaningful UI nodes — each with a **role**, **name**, **description**, and **states** — which screen readers, voice control, and braille displays read through OS accessibility APIs.
+
+```text
+DOM ──▶ (prune generic / display:none / aria-hidden) ──▶ A11y Tree
+                                                         (role, name,
+                                                          state, desc)
+
+AccName Priority (highest -> lowest):
+1. aria-labelledby  >  2. aria-label  >  3. Native (<label>, alt)
+                    >  4. Text content >  5. title / placeholder
+```
 
 **Key details:**
 - Each node exposes a **role** (like `button`, `link`, `heading`), **name** (like `"Submit"`), **description**, and **states** (`expanded`, `disabled`, `checked`).
@@ -1157,6 +1125,12 @@ When deciding *what* a screen reader announces for an element, the browser check
 **Answer:**
 They differ in *where* the HTML is built and *how* it's delivered to the browser — which directly controls TTFB, FCP, LCP, SEO, and how quickly the page becomes interactive.
 
+```text
+CSR:       [TTFB][==JS fetch & exec==][FCP/LCP + Interactive]
+SSR:       [===Server render===][TTFB][FCP/LCP][==Hydrate==][Interactive]
+Streaming: [TTFB][Shell FCP][Chunk 2..N LCP][===Hydrate===][Interactive]
+```
+
 | Strategy | What the server sends | Pros | Trade-offs |
 |---|---|---|---|
 | **CSR** (Client-Side Rendering) | Minimal HTML shell (`<div id="root"></div>`) + JS bundle | Cheap static hosting, fast follow-up navigations | Blank screen until JS downloads/runs; slower FCP/LCP; preload scanner can't discover images/text early |
@@ -1168,5 +1142,3 @@ They differ in *where* the HTML is built and *how* it's delivered to the browser
 - After SSR or streaming HTML paints on screen, the client JS downloads, attaches event listeners, and wires up component state onto the existing DOM nodes.
 - **Watch out for:** Until hydration finishes, the page *looks* ready, but clicks do nothing — which hurts **INP**.
 - Modern patterns like **selective/progressive hydration**, **Islands Architecture** (Astro), and **resumability** (Qwik) cut down how much JavaScript has to hydrate upfront.
-
----

@@ -52,7 +52,7 @@ Practical frontend and Angular performance questions — covering Core Web Vital
 | Metric | What it measures | Good | Needs Improvement | Poor |
 | --- | --- | --- | --- | --- |
 | **LCP** (Largest Contentful Paint) | When the biggest above-the-fold image or text block finishes rendering | ≤ 2.5 s | 2.5 s – 4.0 s | > 4.0 s |
-| **INP** (Interaction to Next Paint) | Worst-case delay from a click, tap, or keypress to the next visual paint (replaced FID) | ≤ 200 ms | 200 ms – 500 ms | > 500 ms |
+| **INP** (Interaction to Next Paint) | Near-worst (~98th-percentile) delay from a click, tap, or keypress to the next visual paint (replaced FID) | ≤ 200 ms | 200 ms – 500 ms | > 500 ms |
 | **CLS** (Cumulative Layout Shift) | How much visible elements unexpectedly jump around during the page's life | ≤ 0.1 | 0.1 – 0.25 | > 0.25 |
 | **TTFB** (Time to First Byte) | Time from navigation start until the browser receives the first byte of HTML | ≤ 800 ms | 800 ms – 1.8 s | > 1.8 s |
 
@@ -171,6 +171,12 @@ async function exportToExcel(rows: Row[]): Promise<void> {
 **Answer:**
 Both limit how often a function runs in response to high-frequency events (typing, scrolling, resizing), saving CPU work and network calls — they just differ in *when* they fire:
 
+```text
+Events:    ─a─b─c─d───────e─f────────────────▶ time
+Debounce:  ───────────d─────────f────────────▶ (fires after N ms quiet)
+Throttle:  ─a─────d───────e──────────────────▶ (at most once per N ms)
+```
+
 | Technique | How it works | Best for |
 | --- | --- | --- |
 | **Debounce** | Waits until the event stops firing for `N` ms, then runs once | Search-as-you-type API calls, form validation, window resize end |
@@ -194,6 +200,13 @@ searchControl.valueChanges.pipe(
 **Answer:**
 HTTP caching lets the browser (and CDNs) reuse files it already downloaded instead of fetching them over the network again.
 
+```text
+main.a1b2c3.js (immutable) ──▶ Browser Cache HIT (0ms, no network)
+index.html (no-cache)      ──▶ Server If-None-Match: ETag
+                               ├─ Same    ──▶ 304 Not Modified (tiny)
+                               └─ Changed ──▶ 200 OK (new HTML + hashes)
+```
+
 **The gold-standard caching strategy for SPAs (like Angular):**
 1. **Versioned static assets (`main.a1b2c3d4.js`, `styles.9f8e7d6c.css`, images):**
    - Angular CLI automatically adds content hashes to filenames on production builds.
@@ -211,6 +224,11 @@ HTTP caching lets the browser (and CDNs) reuse files it already downloaded inste
 **Answer:**
 LCP breaks down into four phases — **TTFB → Resource load delay → Resource load duration → Element render delay** — so you fix whichever phase is the bottleneck:
 
+```text
+|<- TTFB ->|<- Load Delay ->|<- Load Duration ->|<- Render Delay ->|
+0ms                                                               LCP
+```
+
 1. **Speed up TTFB:** Use SSR/prerendering (`@angular/ssr`), put static pages and assets behind a CDN, and avoid slow blocking API calls before sending HTML.
 2. **Make the LCP resource discoverable immediately:**
    - Put the hero `<img>` directly in the initial HTML (not injected late via JS or hidden behind a client-side API call).
@@ -227,6 +245,12 @@ LCP breaks down into four phases — **TTFB → Resource load delay → Resource
 **INP** measures the full time from when a user clicks, taps, or presses a key until the browser paints the updated frame. Anything blocking the main thread for more than **50ms** (a **Long Task**) delays that response.
 
 An interaction has three parts: **Input delay** (waiting for an already-running task to finish) + **Processing duration** (your event handler) + **Presentation delay** (layout & paint).
+
+```text
+Click/Key                                                    Next Paint
+|<- Input Delay ->|<- Processing Duration ->|<- Presentation ->|
+|◀──────────────────────── INP (≤ 200ms) ─────────────────────▶|
+```
 
 **How to bring INP under 200ms:**
 1. **Cut input delay:** Break up long initialization/hydration tasks (use incremental hydration in Angular, lazy-load heavy features, and yield to the main thread).
@@ -276,7 +300,7 @@ Layout shifts happen when visible elements move unexpectedly after the user has 
 **Built-in triggers:**
 - `on viewport` — When the placeholder enters the viewport (`IntersectionObserver`).
 - `on interaction` — When the user clicks or focuses the placeholder.
-- `on hover` — On mouseover or focus.
+- `on hover` — On `mouseenter` or `focusin`.
 - `on idle` — When the browser is idle (`requestIdleCallback`).
 - `on timer(2s)` — After a delay.
 - `when condition()` — When a signal or boolean expression becomes truthy.
@@ -290,8 +314,17 @@ Layout shifts happen when visible elements move unexpectedly after the user has 
 **Answer:**
 Default Zone.js change detection checks the **entire component tree** from top to bottom on every async event (clicks, timers, HTTP, mousemove). `OnPush`, Signals, and Zoneless narrow that down to only the components whose data actually changed.
 
+```text
+Default (checks whole tree)      OnPush + Signals (local CD)
+        [App] *                          [App] (skip)
+       /     \                          /     \
+  [Nav] *   [List] *              [Nav]       [List] (skip)
+              |                   (skip)        |
+           [Row] *                           [Row] * (signal changed)
+```
+
 1. **`ChangeDetectionStrategy.OnPush`:** Skips an entire subtree unless an input reference changes, a DOM event fires inside it, an `async` pipe emits, or a Signal read in its template changes.
-2. **Signals (`signal`, `computed`):** Angular knows *exactly* which component templates read which signals. When a signal updates, Angular marks only that component dirty — not all of its ancestors and siblings (local change detection).
+2. **Signals (`signal`, `computed`):** Angular knows *exactly* which component templates read which signals. When a signal updates, Angular marks only that component dirty — skipping ancestors and siblings that use `OnPush` (or Zoneless with `OnPush`) via local change detection.
 3. **Zoneless Angular (`provideZonelessChangeDetection()`):** Removes Zone.js completely (~15–30 KB saved, zero monkey-patching of browser APIs, cleaner stack traces). Change detection runs only when Angular is explicitly notified (signal updates, template events, `async` pipe, `markForCheck()`).
 
 ```typescript
@@ -312,6 +345,11 @@ readonly activeUsers = computed(() =>
 
 **Answer:**
 **Layout thrashing** happens when JavaScript reads a geometric layout property (like `offsetHeight` or `getBoundingClientRect()`) right after changing a style, inside a loop. That forces the browser to pause JS and recalculate layout immediately — over and over in the same frame.
+
+```text
+Thrashing: [Write]─▶[Read]─▶(Reflow)─▶[Write]─▶[Read]─▶(Reflow) ...
+Batched:   [Read]─▶[Read]─▶[Write]─▶[Write]─▶(1 Reflow at frame end)
+```
 
 ```typescript
 // ❌ Layout thrashing: write → read → write → read forces layout on every iteration
@@ -391,7 +429,7 @@ export class ConfigService {
 **Other ways to cut redundant calls:**
 - **Stale-while-revalidate / query caching:** Use TanStack Query or a SignalStore cache so navigating back to a screen shows cached data immediately and refreshes only when stale.
 - **Cancel superseded requests:** Use `switchMap` (RxJS) or `AbortController` (`fetch`) so rapid filter/search changes cancel in-flight requests you no longer need.
-- **Angular SSR Transfer Cache:** `withHttpTransferCacheOptions()` reuses GET responses fetched on the server during hydration instead of re-fetching them in the browser.
+- **Angular SSR Transfer Cache:** `provideClientHydration()` enables GET/HEAD transfer caching by default (reusing server-fetched responses during hydration); use `withHttpTransferCacheOptions()` to customize it (e.g., include POST or headers).
 - **Watch out for `shareReplay` on error:** If a `shareReplay(1)` observable errors, it replays the error to future subscribers unless you catch/reset it.
 
 ---
@@ -406,10 +444,13 @@ Always **measure first, change one thing at a time, and re-measure** — guessin
 - Use **Incognito** (no browser extensions) with **4x CPU throttling** and **Slow 4G** in DevTools to mimic mid-tier mobile devices.
 
 **Step 2 — Pick the right profiler:**
-1. **Lighthouse:** Quick baseline for LCP, CLS, TBT (lab proxy for INP), unused JS/CSS, and unoptimized images.
-2. **Chrome DevTools Performance tab:** Record the slow load or interaction. Look for **red-flagged Long Tasks (> 50ms)**, purple **Layout** spikes (layout thrashing), and deep JS flamegraphs showing which exact function ate the time.
-3. **Angular DevTools Profiler:** Record a session to see which components ran change detection, how many milliseconds each cycle took, and what triggered it (click, timer, signal, scroll).
-4. **Chrome Memory tab:** Take heap snapshots before and after repeating an action to catch retained detached DOM nodes or leaked subscriptions.
+
+| Tool | What to look for |
+| --- | --- |
+| **Lighthouse** | Baseline LCP, CLS, TBT (lab proxy for INP), unused JS/CSS, unoptimized images. |
+| **Chrome Performance tab** | Red-flagged Long Tasks (> 50ms), purple Layout spikes (thrashing), and slow JS flamegraphs. |
+| **Angular DevTools Profiler** | Which components ran change detection, ms per cycle, and what triggered it. |
+| **Chrome Memory tab** | Heap snapshots before/after repeating an action to spot detached DOM nodes or leaks. |
 
 **Step 3 — Fix the biggest bottleneck & guard against regressions:**
 - Fix the #1 item on the flamegraph (usually excessive CD, a huge unsplit library, a heavy template expression, or an unindexed list).
@@ -430,11 +471,9 @@ A memory leak happens when objects you no longer need stay reachable in memory, 
 4. **Unbounded in-memory caches:** Maps/arrays or `RouteReuseStrategy` handles that grow forever without LRU eviction.
 
 **How to hunt a leak in Chrome DevTools:**
-1. Open **Memory → Heap snapshot**.
-2. Take **Snapshot 1** on Page A.
-3. Navigate to Page B and back to Page A (repeat 3–5 times) — this forces any leak to stand out clearly.
-4. Click **Collect garbage** (trash icon) and take **Snapshot 2**.
-5. Switch view to **Comparison** (or **Objects allocated between Snapshot 1 and 2**) and filter by `Detached` or your component class name. Inspect the **Retainers** panel at the bottom to see the exact reference chain keeping it alive.
+1. Open **Memory → Heap snapshot** and take **Snapshot 1** on Page A.
+2. Navigate to Page B and back to Page A 3–5 times, click **Collect garbage** (trash icon), and take **Snapshot 2**.
+3. Switch to **Comparison**, filter by `Detached` or your component class name, and inspect **Retainers** to find the reference keeping it alive.
 
 ---
 
@@ -447,12 +486,10 @@ The browser's main thread handles JS execution, user input, layout, and painting
    - Splits a long loop into smaller chunks so the browser can handle pending user clicks and paint frames in between, then resumes your work with priority.
 
 ```typescript
-async function yieldToMain(): Promise<void> {
-  if ("scheduler" in globalThis && "yield" in (globalThis as any).scheduler) {
-    return (globalThis as any).scheduler.yield();
-  }
-  return new Promise((resolve) => setTimeout(resolve, 0));
-}
+const yieldToMain = () =>
+  (globalThis as any).scheduler?.yield
+    ? (globalThis as any).scheduler.yield()
+    : new Promise((r) => setTimeout(r, 0));
 
 async function processItems(items: Item[]): Promise<void> {
   let deadline = performance.now() + 40;
@@ -479,15 +516,24 @@ async function processItems(items: Item[]): Promise<void> {
 **Answer:**
 Rendering strategy directly trades off server cost, freshness, and Core Web Vitals:
 
+```text
+CSR:        [TTFB][===JS + API===][LCP + Interactive]
+SSR:        [==Server==][TTFB][LCP][===Full Hydrate===][Interactive]
+Streaming:  [TTFB][Shell][Chunk 2..N LCP][==Hydrate==][Interactive]
+Incr. Hydr: [==Server==][TTFB][LCP][Core Ready]  ...hydrate on demand
+```
+
 | Strategy | TTFB | LCP | INP (during load) | Best for |
 | --- | --- | --- | --- | --- |
 | **CSR (SPA)** | Fast (static shell) | Slow (waits for JS + API) | Delayed until bundle executes | Auth-gated dashboards, internal tools |
 | **SSG / Prerendering** | Fastest (CDN edge) | Fastest | Good (still needs hydration) | Marketing pages, docs, blogs |
 | **SSR** | Slower (server renders per request) | Fast (HTML arrives ready) | Can suffer if full-page hydration blocks main thread | Dynamic, SEO-critical pages |
+| **Streaming SSR** | Fast (flushes `<head>` + shell immediately) | Fast (slow chunks stream as data resolves) | Better than blocking SSR (still needs hydration) | Data-heavy pages with slow secondary sections |
 | **SSR + Incremental Hydration** | Same as SSR | Fast | Much better — only hydrates interactive islands on demand | Large, content + interactive Angular apps |
 
-**Why Incremental Hydration (`withIncrementalHydration()` in Angular) matters:**
-With standard hydration, the browser still has to download and hydrate the *entire* page's JS before buttons work (hurting INP). With incremental hydration, you pair `@defer (hydrate on viewport)` or `@defer (hydrate on interaction)` so server-rendered HTML stays visible immediately, while Angular skips downloading and hydrating off-screen or untouched widgets until the user actually interacts with them.
+**Why Streaming SSR & Incremental Hydration (`withIncrementalHydration()` in Angular) matter:**
+- **Streaming SSR** avoids holding back the entire HTML response for one slow API call: the server flushes `<head>` and the page shell immediately (cutting TTFB) and streams deferred sections as data resolves.
+- **Incremental Hydration** pairs `@defer (hydrate on viewport)` or `@defer (hydrate on interaction)` so server-rendered HTML stays visible immediately while Angular skips downloading and hydrating off-screen or untouched widgets until the user actually interacts with them — keeping INP low.
 
 ---
 
@@ -497,7 +543,7 @@ With standard hydration, the browser still has to download and hydrate the *enti
 Performance degrades quietly one PR at a time (someone imports `moment.js` or a full icon pack and adds 200 KB). The fix is making bundle size visible and failing CI when it regresses.
 
 **1. Inspect what's actually inside your bundle:**
-- **Angular (esbuild / application builder):** Run `ng build --stats-json`, then upload `dist/<app>/stats.json` to **esbuild Bundle Size Analyzer** (or run `npx webpack-bundle-analyzer` / `source-map-explorer` on source maps) to see exact byte sizes per package.
+- **Angular (esbuild / application builder):** Run `ng build --stats-json` to emit an esbuild metafile at `dist/<app>/stats.json`, then inspect it in **esbuild Bundle Size Analyzer** (not `webpack-bundle-analyzer`, which expects webpack stats). Alternatively, build with `ng build --source-map` and run `npx source-map-explorer dist/<app>/browser/*.js`.
 
 **2. Enforce hard limits in `angular.json`:**
 ```json
@@ -544,15 +590,8 @@ Performance degrades quietly one PR at a time (someone imports `moment.js` or a 
 **Answer:**
 Tackle it in order of impact — **measure → rendering → DOM → network → bundle**:
 
-1. **Measure first:** Capture a Chrome Performance trace and an Angular DevTools flamegraph on a production build to find whether the lag is initial load (LCP), slow interactions (INP), or growing RAM (memory leak).
-2. **Stop wasted re-renders:**
-   - Enforce `OnPush` + Signals (and Zoneless where possible).
-   - Replace template method calls and getters with `computed()` signals or pure pipes.
-   - If still using Zone.js, move high-frequency listeners (WebSockets, scroll, resize, mousemove) into `ngZone.runOutsideAngular()`.
-3. **Cut DOM size:**
-   - Use `@angular/cdk/scrolling` virtual scroll for tables/lists with hundreds or thousands of rows.
-   - Use stable unique IDs in `@for (row of rows(); track row.id)`.
-4. **Cut initial JS & network payload:**
-   - Lazy-load routes and wrap heavy charts/widgets in `@defer (on viewport; prefetch on idle)`.
-   - Deduplicate shared API calls, paginate or filter on the server instead of downloading 50,000 rows to the browser, and compress responses with Brotli.
-5. **Prevent regressions:** Add `angular.json` bundle budgets and track real-user p75 LCP/INP/CLS with RUM.
+1. **Measure first:** Profile a production build with Chrome Performance + Angular DevTools to pinpoint LCP, INP, or memory leaks (see Q18, Q19).
+2. **Stop wasted re-renders:** Use `OnPush` + Signals/Zoneless, replace template getters with `computed()`/pure pipes, and run high-frequency listeners outside Angular if still on Zone.js (see Q13).
+3. **Cut DOM size:** Virtualize large tables/lists with `@angular/cdk/scrolling` and use stable unique IDs in `@for (...; track row.id)` (see Q6, Q15).
+4. **Cut JS & network payload:** Lazy-load routes and `@defer` heavy widgets, deduplicate shared API calls, paginate/filter server-side, and serve Brotli (see Q4, Q12, Q16, Q17).
+5. **Prevent regressions:** Enforce `angular.json` bundle budgets in CI and track real-user p75 LCP/INP/CLS with RUM (see Q22, Q23).

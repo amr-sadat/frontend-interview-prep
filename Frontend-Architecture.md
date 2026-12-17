@@ -106,6 +106,7 @@ The **Smart vs. Dumb** pattern splits components into two clear roles:
 // ✅ Dumb (Presentational) component: pure inputs/outputs, no injected API services
 @Component({
   selector: 'app-order-card',
+  imports: [CurrencyPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <article>
@@ -131,13 +132,20 @@ Signals and `inject()` make it *tempting* to inject stores into every leaf compo
 **Answer:**
 These strategies decide **where and when HTML is built** and how navigation works:
 
+```text
+CSR:  Browser ─▶ Empty HTML ─▶ Download JS ─▶ Fetch API ─▶ Render
+SSR:  Request ─▶ Server Renders HTML ─▶ Browser Paints ─▶ Hydrate JS
+SSG:  Build Time ─▶ Pre-built HTML on CDN ─▶ Instant Paint ─▶ Hydrate
+ISR:  Build/CDN ─▶ Serve Cached HTML ─▶ Revalidate in Background (TTL)
+```
+
 | Pattern | How it works | Pros | Cons | Best for |
 | --- | --- | --- | --- | --- |
-| **MPA** (Multi-Page App) | Server returns a full HTML page on every link click | Simple, great SEO, minimal JS | Full page reload on navigation | Content sites, simple CRUD apps |
-| **SPA / CSR** (Client-Side Rendering) | Server sends an empty HTML shell; browser downloads JS and renders the UI | Smooth transitions, cheap static hosting, rich interactivity | Slower first paint (LCP), weak SEO without extra work | Auth-gated dashboards, SaaS tools |
-| **SSR** (Server-Side Rendering) | Server renders full HTML on every request, then client hydrates JS | Fast first paint, strong SEO, always fresh data | Higher server cost, slower TTFB if APIs are slow | Personalized pages, e-commerce, news |
-| **SSG** (Static Site Generation) | HTML is pre-built at deploy time and served from a CDN | Fastest TTFB/LCP, cheapest, highest reliability | Needs rebuild to update content; slow builds at huge scale | Blogs, docs, marketing landing pages |
-| **ISR** (Incremental Static Regeneration) | Static pages cached at the edge and re-rendered in the background after a TTL or on-demand webhook | SSG speed + fresh content without full rebuilds | Stale-while-revalidate cache invalidation complexity | Large e-commerce catalogs, media sites |
+| **MPA** | Full HTML per navigation | Simple, great SEO, low JS | Full page reloads | Content sites, simple CRUD |
+| **SPA / CSR** | Empty shell; browser renders via JS | Smooth UX, cheap static host | Slower LCP, weak SEO | Auth dashboards, SaaS |
+| **SSR** | Server renders HTML per request + hydrate | Fast LCP, strong SEO, fresh data | Server cost, slower TTFB | Personalized pages, e-commerce |
+| **SSG** | Pre-built HTML at deploy, served via CDN | Fastest TTFB/LCP, cheapest | Rebuild needed for updates | Blogs, docs, landing pages |
+| **ISR** | Cached static HTML revalidated on TTL/webhook | SSG speed + fresh content | Cache invalidation complexity | Large catalogs, media sites |
 
 **Modern reality:** Most serious frameworks (Angular SSR with `@angular/ssr` `RenderMode`, Next.js, Nuxt) let you **mix modes per route** — e.g., SSG for `/pricing`, SSR for `/products/:id`, and CSR for `/dashboard`.
 
@@ -205,6 +213,19 @@ Web Browser ──▶ Web BFF ──┬──▶ Users Service
 
 **Answer:**
 Both models balance **confidence**, **speed**, and **maintenance cost**:
+
+```text
+   Testing Pyramid               Testing Trophy
+         /\                           /  \
+        /E2E\                        /E2E \
+       /─────\                     ┌────────┐
+      / Integ \                    │  Integ │ (biggest investment)
+     /─────────\                   └────────┘
+    /   Unit    \                   \ Unit /
+   /─────────────\                 ┌────────┐
+                                   │ Static │ (TS + ESLint)
+                                   └────────┘
+```
 
 - **Testing Pyramid (classic):** Many fast unit tests at the bottom, fewer integration tests in the middle, very few slow E2E tests at the top.
 - **Testing Trophy (modern frontend favorite, popularized by Kent C. Dodds):** Static analysis at the base, unit tests for pure logic, the **biggest investment in integration tests** (rendering real component trees with mocked network via MSW), and a thin layer of E2E tests (Playwright) for critical user journeys.
@@ -274,6 +295,21 @@ libs/
 ```
 
 **Allowed dependency rules (enforced via `@nx/enforce-module-boundaries`):**
+
+```text
+   ┌─────────┐
+   │ feature │──────────┬──────────────┐
+   └────┬────┘          ▼              ▼
+        │          ┌─────────┐   ┌───────────┐
+        ├─────────▶│   ui    │   │data-access│
+        │          └────┬────┘   └─────┬─────┘
+        │               │  (ui ✕ data-access)
+        ▼               ▼              ▼
+   ┌─────────────────────────────────────────┐
+   │                  util                   │
+   └─────────────────────────────────────────┘
+```
+
 - **By type (vertical):**
   - `feature` → can import `feature`, `ui`, `data-access`, `util`
   - `ui` → can import `ui`, `util` (never `data-access` or `feature`)
@@ -301,7 +337,27 @@ src/
 └── shared/     # Reusable UI kit, API client, utilities (zero business logic)
 ```
 
-**Two strict rules that prevent spaghetti code:**
+**Three strict rules that prevent spaghetti code:**
+
+```text
+  app       (bootstrap, router, providers)
+   │
+   ▼
+  pages     (full screens)
+   │
+   ▼
+  widgets   (composite UI blocks)
+   │
+   ▼
+  features  [cart] ✕ [checkout]  (no sibling cross-imports)
+   │
+   ▼
+  entities  (user, product, order)
+   │
+   ▼
+  shared    (UI kit, API client, utils)
+```
+
 1. **Unidirectional layer imports:** A layer can **only** import from layers strictly **below** it (`pages` → `widgets` → `features` → `entities` → `shared`). A `shared` button can never import from `features/auth`.
 2. **No cross-imports between sibling slices:** `features/cart` cannot import directly from `features/checkout`. Shared concepts either live lower in `entities/` or are composed higher up in `widgets/` or `pages/`.
 3. **Public API rule:** Every slice exposes an `index.ts`; other slices can only import from that public entry point, never deep internal paths.
@@ -316,7 +372,17 @@ src/
 In a classic SSR + SPA app, the browser gets HTML quickly, but still has to download, parse, and hydrate the **entire page's JavaScript** before anything becomes interactive — hurting INP on mobile devices.
 
 - **Islands Architecture (e.g., Astro, Fresh):** Renders the whole page as zero-JS static HTML ("the ocean"), and ships JavaScript **only** for isolated interactive widgets ("islands" like a search bar, carousel, or cart drawer). Each island hydrates independently (on load, on idle, or when scrolled into view).
-- **Partial / Incremental Hydration (e.g., Angular `@defer (hydrate on ...)` + `withIncrementalHydration()`, React Server Components):** Keeps a single unified framework, renders HTML on the server, and skips hydrating off-screen or untouched sub-trees until a trigger fires (viewport, click, hover).
+- **Partial / Incremental Hydration (e.g., Angular `@defer (hydrate on ...)` — enabled by default in `provideClientHydration()` as of Angular v22, or via `withIncrementalHydration()` in v19–21; React Server Components):** Keeps a single unified framework, renders HTML on the server, and skips hydrating off-screen or untouched sub-trees until a trigger fires (viewport, click, hover).
+
+```text
+┌────────────────────────────────────────────────────────┐
+│  Static HTML Ocean (0 KB JS — header, copy, specs)     │
+│  ┌──────────────────────┐  ┌────────────────────────┐  │
+│  │ Island 1: Cart Btn   │  │ Island 2: Reviews      │  │
+│  │ (hydrate on click)   │  │ (hydrate on viewport)  │  │
+│  └──────────────────────┘  └────────────────────────┘  │
+└────────────────────────────────────────────────────────┘
+```
 
 ```html
 <!-- Angular Incremental Hydration: SSR HTML renders immediately, JS loads & hydrates only when scrolled into view -->
@@ -364,11 +430,11 @@ Treat the browser as an **untrusted environment** — never rely on client-side 
 
 | Threat | How it happens | Architectural defenses |
 | --- | --- | --- |
-| **XSS (Cross-Site Scripting)** | Attacker injects JS that runs in the user's origin and steals data/sessions | Rely on framework auto-escaping; forbid raw `innerHTML` / `bypassSecurityTrustHtml` unless sanitized (e.g., DOMPurify); enforce strict **CSP** (`script-src 'self' 'nonce-...'`, no `'unsafe-inline'`) |
-| **Token Theft** | Injected script reads JWTs from `localStorage` | Store session/refresh tokens in **`HttpOnly; Secure; SameSite=Lax/Strict` cookies** (via BFF) so JS can never read them |
-| **CSRF (Cross-Site Request Forgery)** | Malicious site tricks the user's browser into sending authenticated cookies to your API | `SameSite=Lax` or `Strict` cookies + Anti-CSRF token (`X-XSRF-TOKEN` header verified against cookie) + strict CORS allowlist |
-| **Clickjacking** | Attacker embeds your app in an invisible `<iframe>` to hijack clicks | Set `Content-Security-Policy: frame-ancestors 'none'` (replaces legacy `X-Frame-Options`) |
-| **Supply-Chain / CDN Tampering** | Compromised npm package or third-party script | Lockfiles (`npm ci`), automated vulnerability scanning (Dependabot/Snyk), and **SRI** (`integrity="sha384-..."`) on external CDN scripts |
+| **XSS (Cross-Site Scripting)** | Attacker injects JS into your origin | Auto-escaping, DOMPurify, strict **CSP** (nonces, no `'unsafe-inline'`) |
+| **Token Theft** | Injected script reads JWT from `localStorage` | **`HttpOnly; Secure; SameSite`** cookies via BFF |
+| **CSRF** | Malicious site sends authenticated cross-origin requests | `SameSite=Lax/Strict`, `X-XSRF-TOKEN`, strict CORS |
+| **Clickjacking** | Hidden `<iframe>` hijacks user clicks | `CSP: frame-ancestors 'none'` |
+| **Supply-Chain / CDN** | Compromised npm package or CDN script | Lockfiles (`npm ci`), SCA scanning, **SRI** (`integrity`) |
 
 ---
 
@@ -379,7 +445,7 @@ A failing widget or flaky 3G connection should **degrade gracefully**, not white
 
 1. **Layered Error Handling:**
    - **Global handler (`ErrorHandler` in Angular / `window.onerror` + `unhandledrejection`):** Catches unexpected crashes, logs structured telemetry, and shows a friendly recovery UI.
-   - **Localized Error Boundaries / `@defer` `@error` blocks:** Wrap independent widgets (e.g., recommendations, charts) so one broken widget shows a "Retry" card while the rest of the page keeps working.
+   - **Localized Error Boundaries & `@defer @error`:** Wrap independent widgets so one failure shows a "Retry" card while the rest of the page stays up. Note that Angular `@defer @error` **only catches lazy chunk-load failures**; catching runtime render crashes requires **React Error Boundaries** or **Angular v22.2+ `@boundary` / `@error`**.
 2. **Stale Chunk-Load Recovery (post-deploy bug):**
    - When you deploy a new build, users with an already-open tab may navigate to a lazy route whose old hashed chunk (`chunk-AB12.js`) no longer exists on the CDN, causing a `ChunkLoadError`.
    - **Fix:** Detect `ChunkLoadError` in the router error handler, guard against infinite loops with `sessionStorage`, and trigger a clean `window.location.reload()` to fetch the latest `index.html`.
@@ -412,8 +478,9 @@ Pick the simplest transport that matches your data direction and scale:
 
 | Pattern | Direction | Best for | Trade-offs |
 | --- | --- | --- | --- |
-| **Short Polling** | Client → Server (interval) | Low-frequency status checks (job progress, dashboards updating every 30s) | Simplest to cache/scale; wastes bandwidth when nothing changes |
-| **SSE (Server-Sent Events)** | Server → Client (one-way HTTP stream) | Live notifications, stock tickers, **AI streaming responses** | Native auto-reconnect, works over standard HTTP/2, simpler than WebSockets; text-only, one-way |
+| **Short Polling** | Client → Server (interval) | Low-frequency checks (job status every 30s) | Simplest to cache/scale; wastes bandwidth when idle |
+| **Long Polling** | Client → Server (held open until event/timeout) | Near-real-time updates through strict proxies/firewalls where SSE/WS are blocked | Lower latency than short polling, standard HTTP; holds server connections open and re-establishes on every message |
+| **SSE (Server-Sent Events)** | Server → Client (one-way HTTP stream) | Live notifications, stock tickers, **AI streaming responses** | Native auto-reconnect, works over HTTP/2, simpler than WebSockets; text-only, one-way |
 | **WebSockets** | Full-duplex (two-way) | Chat, collaborative editors, multiplayer games, live auctions | Low latency, binary support; stateful servers, needs heartbeats, custom reconnect + backoff |
 
 **Frontend architectural concerns for real-time apps:**
@@ -521,17 +588,16 @@ Getting these four boundaries right is what separates a clean MFE setup from a d
 An **offline-first** app treats network connectivity as an enhancement rather than a requirement — the UI loads instantly from local storage and syncs in the background.
 
 1. **App Shell & Asset Caching (Service Worker):**
-   - **Cache-First (with content hashes):** Immutable static assets (JS/CSS bundles, fonts, icons).
-   - **Stale-While-Revalidate:** Semi-fresh API data (catalogs, user profile) — render cached data instantly, update in the background.
-   - **Network-First (fallback to cache):** Critical fresh data (account balance, latest feed).
-2. **Local Data Persistence (`IndexedDB`):**
-   - Don't use `localStorage` for structured app data (it's synchronous, blocks the main thread, and caps around ~5 MB).
-   - Store normalized records and an **outbox queue** of pending offline mutations (`CREATE_NOTE`, `UPDATE_TASK`) in **IndexedDB** (e.g., via Dexie.js or `idb`).
-3. **Syncing Mutations When Back Online:**
-   - Apply **optimistic UI updates** immediately and enqueue the mutation with a client-generated **idempotency key** (UUID) so retries never create duplicates.
-   - Replay the queue on the `online` event or via the **Background Sync API** (where supported).
-4. **Conflict Resolution:**
-   - When two devices edit the same record offline, decide up front: **Last-Write-Wins** (timestamp/version — simplest), **Server-Side Merge** (field-level diff), **User Prompt** (show both versions), or **CRDTs** (for real-time collaborative docs).
+
+| Strategy | Behavior | Best for |
+| --- | --- | --- |
+| **Cache-First** | Serve cache immediately; fetch only on miss | Content-hashed JS/CSS bundles, fonts, icons |
+| **Stale-While-Revalidate** | Serve cache instantly, refresh in background | Catalogs, user profile, semi-fresh API data |
+| **Network-First** | Try network; fall back to cache offline | Account balance, latest feed, critical fresh data |
+
+2. **Local Data Persistence (`IndexedDB`):** Store normalized records and an **outbox queue** of pending mutations in IndexedDB (async, large quota) — never `localStorage` (synchronous, ~5 MB cap).
+3. **Background Sync:** Apply optimistic UI updates with a client **idempotency key** (UUID), then replay the outbox on `online` or via the **Background Sync API**.
+4. **Conflict Resolution:** Pick up front — **Last-Write-Wins** (simplest), **Server-Side Merge** (field diff), **User Prompt**, or **CRDTs** (collaborative docs).
 
 ---
 
@@ -559,6 +625,11 @@ A complete frontend observability stack has **four pillars**:
 **Big-bang rewrites almost always fail** — they freeze product work for 12+ months, miss years of hidden edge cases, and fall behind the legacy app while it's still changing.
 
 Use the **Strangler Fig pattern** to replace the old app piece by piece while shipping features:
+
+```text
+Browser ──▶ Edge Router / Proxy ──┬── /legacy/* ──▶ Old App (retiring)
+                                  └── /orders/* ──▶ New App (growing)
+```
 
 1. **Draw the Seam (Route-Level or Widget-Level):**
    - **Route-level (easiest & cleanest):** Put a reverse proxy / edge router (Cloudflare, Nginx, CDN) in front. `/legacy/*` routes to the old app; `/orders/*` routes to the new app. Share auth cookies and a unified header/footer so the user barely notices the seam.
@@ -599,11 +670,11 @@ Use the **RADIO** framework:
 
 | Step | Time | What to cover |
 | --- | --- | --- |
-| **R — Requirements** | 5 min | Clarify functional scope (core flows vs. out-of-scope) and non-functional needs: SEO, target devices/networks, scale (rows/updates per sec), offline, a11y, i18n |
-| **A — Architecture** | 10 min | Rendering strategy (CSR/SSR/ISR/Islands), high-level client/BFF/CDN diagram, component hierarchy, routing & code-splitting boundaries |
-| **D — Data Model** | 10 min | Client state vs. server cache, normalized entities, pagination (cursor vs. offset), optimistic updates, local persistence |
-| **I — Interface (API)** | 8 min | REST / GraphQL / SSE / WebSocket contracts, payload shapes, error & retry semantics, component props/events |
-| **O — Optimizations** | 12 min | Deep-dive into the hardest bottlenecks: virtualization, Core Web Vitals (LCP/INP/CLS), debouncing/batching, security (XSS/CSP), observability, accessibility |
+| **R — Requirements** | 5 min | Functional scope; non-functional: SEO, devices, scale, offline, a11y, i18n |
+| **A — Architecture** | 10 min | CSR/SSR/ISR/Islands, client/BFF/CDN diagram, component tree, code-splitting |
+| **D — Data Model** | 10 min | Client vs. server state, normalized entities, cursor pagination, optimistic UI |
+| **I — Interface (API)** | 8 min | REST/GraphQL/SSE/WS contracts, payload shapes, retries, component props/events |
+| **O — Optimizations** | 12 min | Virtualization, CWV (LCP/INP/CLS), batching, XSS/CSP, observability, a11y |
 
 **Quick Example — "Design an Infinite Social Feed (like X/Instagram)":**
 - **R:** Mobile-first, fast initial paint, smooth 60fps scrolling, likes/comments, offline read optional, a11y keyboard nav.
