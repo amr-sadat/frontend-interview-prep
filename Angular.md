@@ -39,7 +39,7 @@ Comprehensive Angular interview questions, clear explanations, and modern TypeSc
 - [🟡 Q25 - How do you implement the Repository and Strategy patterns in Angular with DI?](#-q25-how-do-you-implement-the-repository-and-strategy-patterns-in-angular-with-di)
 - [🟡 Q26 - What is the difference between `CoreModule` and `SharedModule`, and how does standalone Angular replace them?](#-q26-what-is-the-difference-between-coremodule-and-sharedmodule-and-how-does-standalone-angular-replace-them)
 
-### 🔴 Advanced (16)
+### 🔴 Advanced (20)
 
 - [🔴 Q27 - How does Zone.js work under the hood, and how does Zoneless Angular replace it?](#-q27-how-does-zonejs-work-under-the-hood-and-how-does-zoneless-angular-replace-it)
 - [🔴 Q28 - How does Angular's Ivy compiler work (locality, incremental DOM, tree-shaking, AOT vs JIT)?](#-q28-how-does-angulars-ivy-compiler-work-locality-incremental-dom-tree-shaking-aot-vs-jit)
@@ -55,8 +55,12 @@ Comprehensive Angular interview questions, clear explanations, and modern TypeSc
 - [🔴 Q38 - How do the Bridge pattern (`InjectionToken` + `useExisting`) and Lightweight Injection Tokens work?](#-q38-how-do-the-bridge-pattern-injectiontoken--useexisting-and-lightweight-injection-tokens-work)
 - [🔴 Q39 - How do you render Dynamic Components at runtime (`createComponent`, `NgComponentOutlet`, bindings)?](#-q39-how-do-you-render-dynamic-components-at-runtime-createcomponent-ngcomponentoutlet-bindings)
 - [🔴 Q40 - How does `RouteReuseStrategy` work for caching detached route views, and what are its memory pitfalls?](#-q40-how-does-routereusestrategy-work-for-caching-detached-route-views-and-what-are-its-memory-pitfalls)
-- [🔴 Q41 - How do you handle global and HTTP errors in modern/zoneless Angular (`ErrorHandler`, global listeners)?](#-q41-how-do-you-handle-global-and-http-errors-in-modernzoneless-angular-errorhandler-global-listeners)
+- [🔴 Q41 - How do template `@boundary`/`@error` boundaries, `ErrorHandler`, and zoneless global error listeners work?](#-q41-how-do-template-boundaryerror-boundaries-errorhandler-and-zoneless-global-error-listeners-work)
 - [🔴 Q42 - How do you profile and optimize a sluggish enterprise Angular dashboard?](#-q42-how-do-you-profile-and-optimize-a-sluggish-enterprise-angular-dashboard)
+- [🔴 Q43 - How do Signal Forms (`@angular/forms/signals`) work in depth (`FormField` vs `FieldState`, schemas, `validateAsync`)?](#-q43-how-do-signal-forms-angularformssignals-work-in-depth-formfield-vs-fieldstate-schemas-validateasync)
+- [🔴 Q44 - What is Angular Aria (`@angular/aria`), and how do headless accessible directives work with CSS and Signal Forms?](#-q44-what-is-angular-aria-angulararia-and-how-do-headless-accessible-directives-work-with-css-and-signal-forms)
+- [🔴 Q45 - How does modern zoneless unit testing work (Vitest, `fixture.whenStable()`, Component Harnesses, `RouterTestingHarness`)?](#-q45-how-does-modern-zoneless-unit-testing-work-vitest-fixturewhenstable-component-harnesses-routertestingharness)
+- [🔴 Q46 - What are the biggest shifts across Angular v17–v22, and how do you migrate a legacy app incrementally?](#-q46-what-are-the-biggest-shifts-across-angular-v17v22-and-how-do-you-migrate-a-legacy-app-incrementally)
 
 ---
 
@@ -1521,15 +1525,28 @@ By default, Angular destroys a routed component when you navigate away and recre
 
 ---
 
-### 🔴 Q41. How do you handle global and HTTP errors in modern/zoneless Angular (`ErrorHandler`, global listeners)?
+### 🔴 Q41. How do template `@boundary`/`@error` boundaries, `ErrorHandler`, and zoneless global error listeners work?
 
 **Answer:**
-Production Angular apps need layered error handling so unhandled exceptions are captured, logged, and turned into recoverable UI states:
+Production Angular apps combine **template-scoped**, **HTTP-level**, and **app-wide** error handling:
 
-1. **Global `ErrorHandler`:** Override Angular's default `ErrorHandler` to report runtime exceptions to Sentry/Datadog and show a user-friendly notification.
-2. **`provideBrowserGlobalErrorListeners()` (essential in Zoneless apps):** Without Zone.js intercepting errors, unhandled `window` `'error'` events and `'unhandledrejection'` promises bypass Angular unless you register `provideBrowserGlobalErrorListeners()` in `app.config.ts`, which forwards them to your `ErrorHandler`.
-3. **Centralized HTTP Error Interceptor:** Handle `HttpErrorResponse` consistently — map status `0` (offline/CORS), refresh expired tokens on `401`, redirect on `403`, and normalize error payloads for UI components.
-4. **Local error states:** Handle expected feature failures locally with `resource.error()` / `httpResource.error()` or `@defer ... @error` blocks rather than letting every API failure hit the global handler.
+1. **Template Error Boundaries (`@boundary` / `@error`, Angular v22.2+):** Declaratively isolate a risky component subtree so a render or change-detection exception renders a fallback UI instead of blanking the whole page. Exposes `$error` and `$reset()` to retry rendering, and supports conditional `when` clauses for specific error types.
+   - **Content projection caveat:** Projected content belongs to the declaring parent template — wrap the host and its projected content in the parent's `@boundary`, not around `<ng-content>` inside the child.
+2. **Global `ErrorHandler`:** Override Angular's default `ErrorHandler` to report unhandled exceptions to Sentry/OpenTelemetry. `@boundary` does **not** replace `ErrorHandler`.
+3. **`provideBrowserGlobalErrorListeners()` (essential in Zoneless apps):** Without Zone.js intercepting errors, unhandled `window` `'error'` events and `'unhandledrejection'` promises bypass Angular unless you register `provideBrowserGlobalErrorListeners()` in `app.config.ts`.
+4. **HTTP Error Interceptor:** Centralize `HttpErrorResponse` handling (status `0` network errors, `401` token refresh, `403` redirects) while handling expected feature failures locally with `httpResource.error()` or `@defer ... @error`.
+
+```html
+@boundary {
+  <app-analytics-widget />
+} @error (let err; reset = $reset; when isNetworkError(err)) {
+  <p>Network error: {{ err.message }}</p>
+  <button type="button" (click)="reset()">Retry</button>
+} @error {
+  <p>Widget unavailable.</p>
+  <button type="button" (click)="$reset()">Try again</button>
+}
+```
 
 ```typescript
 import { ApplicationConfig, ErrorHandler, Injectable, provideBrowserGlobalErrorListeners } from "@angular/core";
@@ -1537,7 +1554,6 @@ import { ApplicationConfig, ErrorHandler, Injectable, provideBrowserGlobalErrorL
 @Injectable()
 export class GlobalErrorHandler implements ErrorHandler {
   handleError(error: unknown): void {
-    // Forward to telemetry (Sentry / OpenTelemetry) without crashing the app
     console.error("[GlobalErrorHandler]", error);
   }
 }
@@ -1570,3 +1586,163 @@ Always **measure first, then optimize** using a structured workflow:
 4. **Optimize initial load & interactivity:**
    - Lazy-load routes (`loadComponent` / `loadChildren`) and defer below-the-fold heavy widgets/charts with **`@defer (on viewport)`** (and `hydrate on interaction` in SSR).
    - Use `NgOptimizedImage` (`ngSrc` + `priority` for LCP images) and enforce `budgets` in `angular.json` to catch bundle regressions in CI.
+
+---
+
+### 🔴 Q43. How do Signal Forms (`@angular/forms/signals`) work in depth (`FormField` vs `FieldState`, schemas, `validateAsync`)?
+
+**Answer:**
+**Signal Forms** (experimental in v21, **stable in Angular v22+**) are Angular's signal-native, model-driven form system that replaces `FormGroup`/`FormControl`/`FormArray` and `ControlValueAccessor` boilerplate.
+
+**Core mental model:**
+1. **Model-driven:** Start with a writable `signal({...})` holding your form data (avoid `null`/`undefined` — use `""`, `0`, `[]`). Pass it to `form(modelSignal, schemaFn)`.
+2. **`FormField` (structure) vs `FieldState` (signals):** Navigating the tree (`userForm.address.city`) gives a `FormField`. **Calling it as a function** (`userForm.address.city()`) returns its `FieldState` signals (`value()`, `valid()`, `invalid()`, `touched()`, `dirty()`, `pending()`, `errors()`, `disabled()`, `hidden()`).
+   - Exception: array length is structural (`userForm.items.length`, no `()`).
+3. **Declarative schema rules:** Inside `form(model, (s) => { ... })`, `s` is a **path object** (not a signal). Use `valueOf(s.otherField)` and `stateOf(s.otherField)` inside rules like `required`, `email`, `min`, `disabled`, `hidden`, `readonly`, `debounce`, `applyWhen`, `applyEach`, and `validate`.
+4. **Async validation (`validateAsync`):** Integrates directly with `resource()` — requires `params: ({ value }) => value()`, `factory`, `onSuccess`, and a required `onError`.
+5. **Submission (`submit()`):** Marks all fields as touched and only runs the **async** callback if the form is valid.
+
+```typescript
+import { Component, resource, signal } from "@angular/core";
+import {
+  debounce,
+  email,
+  form,
+  FormField,
+  required,
+  submit,
+  validateAsync,
+} from "@angular/forms/signals";
+
+@Component({
+  selector: "app-signup-form",
+  imports: [FormField],
+  template: `
+    <form (submit)="onSubmit(); $event.preventDefault()">
+      <input [formField]="signupForm.username" />
+      <input type="email" [formField]="signupForm.email" />
+      <button type="submit" [disabled]="signupForm().invalid() || signupForm().pending()">
+        Sign up
+      </button>
+    </form>
+  `,
+})
+export class SignupForm {
+  protected readonly model = signal({ username: "", email: "" });
+
+  protected readonly signupForm = form(this.model, (s) => {
+    required(s.username, { message: "Username is required" });
+    debounce(s.username, 300);
+    validateAsync(s.username, {
+      params: ({ value }) => value(),
+      factory: (username) =>
+        resource({
+          params: username,
+          loader: async ({ params, abortSignal }) => {
+            const res = await fetch(`/api/check-username?u=${encodeURIComponent(params)}`, {
+              signal: abortSignal,
+            });
+            return (await res.json()) as { taken: boolean };
+          },
+        }),
+      onSuccess: (res) => (res.taken ? { kind: "taken", message: "Username already taken" } : undefined),
+      onError: () => ({ kind: "network", message: "Could not verify username" }),
+    });
+
+    required(s.email);
+    email(s.email, { message: "Invalid email" });
+  });
+
+  protected onSubmit(): void {
+    submit(this.signupForm, async () => {
+      await fetch("/api/signup", { method: "POST", body: JSON.stringify(this.model()) });
+    });
+  }
+}
+```
+
+- **Common pitfalls:** Never bind `[value]`, `[disabled]`, `[readonly]`, `min`, or `max` on an element that uses `[formField]` (control those in the schema; static `value` on radio/checkbox is the only exception), and update values by mutating the **model signal** (`this.model.update(...)`), not `form.field.set(...)`.
+
+---
+
+### 🔴 Q44. What is Angular Aria (`@angular/aria`), and how do headless accessible directives work with CSS and Signal Forms?
+
+**Answer:**
+**Angular Aria (`@angular/aria`)** (preview in v21, **stable in Angular v22**) is Google's first-party library of **headless, WAI-ARIA-compliant directives** for complex interactive widgets: **Accordion, Listbox, Combobox, Menu/Menubar, Tabs, Toolbar, Tree, and Grid**.
+
+- **Headless by design:** The directives handle keyboard navigation (arrow keys, roving `tabindex` / `aria-activedescendant`, Escape/Home/End), focus management, screen reader roles, and ARIA states — while **you own 100% of the HTML structure and CSS** (great for custom design systems and Tailwind CSS).
+- **CSS styling via ARIA state attributes:** Style active/open/selected states directly with `[aria-expanded="true"]`, `[aria-selected="true"]`, `[aria-disabled="true"]`, and `:focus-visible`.
+- **Lazy panel rendering:** Pair structural directives like `ngTabContent`, `ngAccordionContent`, and `ngComboboxPopup` with `<ng-template>` so hidden panels aren't instantiated until opened.
+- **Zero-boilerplate Signal Forms integration:** Because Angular Aria directives expose `model()` signals (e.g., `value`), `[formField]` binds directly to `ngCombobox` or `ngListbox` without writing a custom `ControlValueAccessor`!
+
+```html
+<div ngTabs>
+  <ul ngTabList [(selectedTab)]="activeTab" class="tab-list">
+    <li ngTab value="profile" class="tab-btn">Profile</li>
+    <li ngTab value="billing" class="tab-btn">Billing</li>
+  </ul>
+
+  <div ngTabPanel value="profile">
+    <ng-template ngTabContent><app-profile-settings /></ng-template>
+  </div>
+  <div ngTabPanel value="billing">
+    <ng-template ngTabContent><app-billing-settings /></ng-template>
+  </div>
+</div>
+```
+
+---
+
+### 🔴 Q45. How does modern zoneless unit testing work (Vitest, `fixture.whenStable()`, Component Harnesses, `RouterTestingHarness`)?
+
+**Answer:**
+Starting in **Angular v21+**, **Vitest** replaced Karma as the default unit test runner, and tests run **zoneless** by default — changing how component tests must be written:
+
+1. **Act → `await fixture.whenStable()` → Assert:** In zoneless tests, signal updates and input changes schedule rendering asynchronously. **Avoid calling `fixture.detectChanges()`** (or `markForCheck()`, which won't refresh `OnPush` templates) — instead, update signals/inputs (`fixture.componentRef.setInput(...)`) or dispatch DOM events, then `await fixture.whenStable()`.
+2. **Component Harnesses (`@angular/cdk/testing`):** Decouple tests from brittle CSS selectors and internal DOM structure. Both Angular Material and `@angular/aria` ship official harnesses (e.g., `AccordionHarness`, `ListboxHarness`) via `TestbedHarnessEnvironment.loader(fixture)`.
+3. **`RouterTestingHarness`:** Tests routed components, guards, resolvers, and `withComponentInputBinding()` cleanly in a real navigation cycle (`await RouterTestingHarness.create('/users/42')`).
+
+```typescript
+import { TestBed } from "@angular/core/testing";
+import { Counter } from "./counter";
+
+describe("Counter", () => {
+  it("increments when clicked", async () => {
+    const fixture = TestBed.createComponent(Counter);
+    fixture.componentRef.setInput("step", 2);
+    await fixture.whenStable();
+
+    fixture.nativeElement.querySelector("button").click();
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.textContent).toContain("2");
+  });
+});
+```
+
+---
+
+### 🔴 Q46. What are the biggest shifts across Angular v17–v22, and how do you migrate a legacy app incrementally?
+
+**Answer:**
+Angular underwent a complete modernization between v17 and v22 — knowing this timeline and how to migrate production apps safely is a frequent senior/lead interview topic:
+
+| Version | Landmark Shifts |
+| --- | --- |
+| **v17** | Built-in control flow (`@if`/`@for`/`@switch`), `@defer` deferrable views, esbuild/Vite application builder, `afterNextRender`. |
+| **v18** | Zoneless experimental, `<ng-content>` fallback content, `withEventReplay()`, template `@let` variables (v18.1). |
+| **v19** | **Standalone by default** (`standalone: true` no longer needed), `linkedSignal`, `resource`/`rxResource`, incremental hydration preview, `afterRenderEffect`. |
+| **v20** | Zoneless Developer Preview, `httpResource`, `createComponent` signal bindings (`inputBinding`/`outputBinding`), Vitest experimental, "Intent over Role" naming style. |
+| **v21** | **Zoneless default** for new apps, **Vitest default** test runner, `HttpClient` available by default, Signal Forms & Angular Aria preview, `@Service()` decorator. |
+| **v22** | **Signal Forms** & **Angular Aria** stable, incremental hydration + event replay enabled by default in `provideClientHydration()`, **`@boundary` / `@error`** template error boundaries (v22.2). |
+
+**Incremental migration playbook for a legacy `NgModule` + `Zone.js` enterprise app:**
+1. **Upgrade Angular major versions one at a time** (`ng update @angular/core @angular/cli`) and switch to the esbuild application builder.
+2. **Run official automated schematics** feature-by-feature (in separate reviewable PRs):
+   - `ng generate @angular/core:standalone` (convert components → bootstrapApplication)
+   - `ng generate @angular/core:control-flow` (`*ngIf`/`*ngFor` → `@if`/`@for`)
+   - `ng generate @angular/core:inject` (constructor DI → `inject()`)
+   - `ng generate @angular/core:signal-input-migration` & `signal-queries-migration`
+   - `ng generate @schematics/angular:refactor-jasmine-vitest` (Karma/Jasmine → Vitest)
+3. **Prepare for Zoneless:** Audit every component for `ChangeDetectionStrategy.OnPush`, replace plain mutable state read in templates with Signals, and eliminate `NgZone.onMicrotaskEmpty` / `onStable` assumptions.
+4. **Flip the switch:** Enable `provideZonelessChangeDetection()` + `provideBrowserGlobalErrorListeners()`, test thoroughly, then drop `zone.js` from `angular.json` and `package.json`.
