@@ -7,7 +7,7 @@ Concept questions — from core language fundamentals to ES2026 features, runtim
 
 ## Table of Contents
 
-### 🟢 Easy (13)
+### 🟢 Easy (12)
 
 - [🟢 Q1 - What is the difference between `var`, `let`, and `const`?](#-q1-what-is-the-difference-between-var-let-and-const)
 - [🟢 Q2 - What are hoisting, the Temporal Dead Zone (TDZ), and the scope chain?](#-q2-what-are-hoisting-the-temporal-dead-zone-tdz-and-the-scope-chain)
@@ -20,48 +20,41 @@ Concept questions — from core language fundamentals to ES2026 features, runtim
 - [🟢 Q9 - How is `this` determined in JavaScript?](#-q9-how-is-this-determined-in-javascript)
 - [🟢 Q10 - What are destructuring and the spread/rest operators?](#-q10-what-are-destructuring-and-the-spreadrest-operators)
 - [🟢 Q11 - How do optional chaining, nullish coalescing, and logical assignment work?](#-q11-how-do-optional-chaining-nullish-coalescing-and-logical-assignment-work)
-- [🟢 Q12 - What is strict mode, and what does it change?](#-q12-what-is-strict-mode-and-what-does-it-change)
-- [🟢 Q13 - When should you use `Map` and `Set` instead of plain objects and arrays?](#-q13-when-should-you-use-map-and-set-instead-of-plain-objects-and-arrays)
+- [🟢 Q12 - When should you use `Map` and `Set` instead of plain objects and arrays?](#-q12-when-should-you-use-map-and-set-instead-of-plain-objects-and-arrays)
 
-### 🟡 Medium (23)
+### 🟡 Medium (19)
 
-- [🟡 Q14 - How does the JavaScript Event Loop work?](#-q14-how-does-the-javascript-event-loop-work)
-- [🟡 Q15 - How do you solve classic Event Loop and Promise output puzzles?](#-q15-how-do-you-solve-classic-event-loop-and-promise-output-puzzles)
-- [🟡 Q16 - How do Promises and `async/await` work?](#-q16-how-do-promises-and-asyncawait-work)
-- [🟡 Q17 - How do `Promise.all`, `race`, `allSettled`, `any`, and `withResolvers` differ?](#-q17-how-do-promiseall-race-allsettled-any-and-withresolvers-differ)
-- [🟡 Q18 - How does error handling work in synchronous and asynchronous JavaScript?](#-q18-how-does-error-handling-work-in-synchronous-and-asynchronous-javascript)
-- [🟡 Q19 - How do you cancel async operations and prevent race conditions in UI fetching?](#-q19-how-do-you-cancel-async-operations-and-prevent-race-conditions-in-ui-fetching)
-- [🟡 Q20 - What is prototypal inheritance?](#-q20-what-is-prototypal-inheritance)
-- [🟡 Q21 - How do `prototype`, `__proto__`, and ES6 classes work under the hood?](#-q21-how-do-prototype-__proto__-and-es6-classes-work-under-the-hood)
-- [🟡 Q22 - What is the difference between `call`, `apply`, and `bind`?](#-q22-what-is-the-difference-between-call-apply-and-bind)
-- [🟡 Q23 - What are property descriptors, getters/setters, and `Symbol`?](#-q23-what-are-property-descriptors-getterssetters-and-symbol)
-- [🟡 Q24 - How do `Object.freeze`, `Object.seal`, and `Object.preventExtensions` differ?](#-q24-how-do-objectfreeze-objectseal-and-objectpreventextensions-differ)
-- [🟡 Q25 - What's the difference between `map`, `filter`, `reduce`, and `forEach`?](#-q25-whats-the-difference-between-map-filter-reduce-and-foreach)
-- [🟡 Q26 - What are the modern immutable array methods and `groupBy` helpers?](#-q26-what-are-the-modern-immutable-array-methods-and-groupby-helpers)
-- [🟡 Q27 - Why does `0.1 + 0.2 !== 0.3`, and how do `BigInt` and `Math.sumPrecise` help?](#-q27-why-does-01--02--03-and-how-do-bigint-and-mathsumprecise-help)
-- [🟡 Q28 - What's the difference between shallow copy and deep copy?](#-q28-whats-the-difference-between-shallow-copy-and-deep-copy)
-- [🟡 Q29 - What is event delegation, and how does event bubbling/capturing work?](#-q29-what-is-event-delegation-and-how-does-event-bubblingcapturing-work)
-- [🟡 Q30 - What's the difference between ES Modules (ESM) and CommonJS (CJS)?](#-q30-whats-the-difference-between-es-modules-esm-and-commonjs-cjs)
-- [🟡 Q31 - What are `WeakMap`, `WeakSet`, `WeakRef`, and `FinalizationRegistry`?](#-q31-what-are-weakmap-weakset-weakref-and-finalizationregistry)
-- [🟡 Q32 - What are iterators, generators, and async iteration?](#-q32-what-are-iterators-generators-and-async-iteration)
-- [🟡 Q33 - What are Iterator Helpers (ES2025–ES2026), and why do they matter?](#-q33-what-are-iterator-helpers-es2025es2026-and-why-do-they-matter)
-- [🟡 Q34 - How do private class fields (`#field`) work?](#-q34-how-do-private-class-fields-field-work)
-- [🟡 Q35 - What are the key ES2025 additions every JS developer should know?](#-q35-what-are-the-key-es2025-additions-every-js-developer-should-know)
-- [🟡 Q36 - What are the notable ES2026 additions every JS developer should know?](#-q36-what-are-the-notable-es2026-additions-every-js-developer-should-know)
+- [🟡 Q13 - How does the JavaScript Event Loop work?](#-q13-how-does-the-javascript-event-loop-work)
+- [🟡 Q14 - How do you solve classic Event Loop and Promise output puzzles?](#-q14-how-do-you-solve-classic-event-loop-and-promise-output-puzzles)
+- [🟡 Q15 - How do Promises and `async/await` work?](#-q15-how-do-promises-and-asyncawait-work)
+- [🟡 Q16 - How do `Promise.all`, `race`, `allSettled`, `any`, and `withResolvers` differ?](#-q16-how-do-promiseall-race-allsettled-any-and-withresolvers-differ)
+- [🟡 Q17 - How does error handling work in synchronous and asynchronous JavaScript?](#-q17-how-does-error-handling-work-in-synchronous-and-asynchronous-javascript)
+- [🟡 Q18 - How do you cancel async operations and prevent race conditions in UI fetching?](#-q18-how-do-you-cancel-async-operations-and-prevent-race-conditions-in-ui-fetching)
+- [🟡 Q19 - What is prototypal inheritance?](#-q19-what-is-prototypal-inheritance)
+- [🟡 Q20 - How do `prototype`, `__proto__`, and ES6 classes work under the hood?](#-q20-how-do-prototype-__proto__-and-es6-classes-work-under-the-hood)
+- [🟡 Q21 - What is the difference between `call`, `apply`, and `bind`?](#-q21-what-is-the-difference-between-call-apply-and-bind)
+- [🟡 Q22 - What are property descriptors, getters/setters, and `Symbol`?](#-q22-what-are-property-descriptors-getterssetters-and-symbol)
+- [🟡 Q23 - What's the difference between `map`, `filter`, `reduce`, and `forEach`?](#-q23-whats-the-difference-between-map-filter-reduce-and-foreach)
+- [🟡 Q24 - What are the modern immutable array methods and `groupBy` helpers?](#-q24-what-are-the-modern-immutable-array-methods-and-groupby-helpers)
+- [🟡 Q25 - Why does `0.1 + 0.2 !== 0.3`, and how do `BigInt` and `Math.sumPrecise` help?](#-q25-why-does-01--02--03-and-how-do-bigint-and-mathsumprecise-help)
+- [🟡 Q26 - What's the difference between shallow copy and deep copy?](#-q26-whats-the-difference-between-shallow-copy-and-deep-copy)
+- [🟡 Q27 - What is event delegation, and how does event bubbling/capturing work?](#-q27-what-is-event-delegation-and-how-does-event-bubblingcapturing-work)
+- [🟡 Q28 - What's the difference between ES Modules (ESM) and CommonJS (CJS)?](#-q28-whats-the-difference-between-es-modules-esm-and-commonjs-cjs)
+- [🟡 Q29 - What are `WeakMap`, `WeakSet`, `WeakRef`, and `FinalizationRegistry`?](#-q29-what-are-weakmap-weakset-weakref-and-finalizationregistry)
+- [🟡 Q30 - What are iterators, generators, and async iteration?](#-q30-what-are-iterators-generators-and-async-iteration)
+- [🟡 Q31 - How do private class fields (`#field`) work?](#-q31-how-do-private-class-fields-field-work)
 
-### 🔴 Advanced (11)
+### 🔴 Advanced (9)
 
-- [🔴 Q37 - How do dynamic `import()`, top-level `await`, and code splitting work?](#-q37-how-do-dynamic-import-top-level-await-and-code-splitting-work)
-- [🔴 Q38 - What is the difference between debounce and throttle?](#-q38-what-is-the-difference-between-debounce-and-throttle)
-- [🔴 Q39 - What is memoization, and what are its production trade-offs?](#-q39-what-is-memoization-and-what-are-its-production-trade-offs)
-- [🔴 Q40 - What is the difference between currying and partial application?](#-q40-what-is-the-difference-between-currying-and-partial-application)
-- [🔴 Q41 - How does garbage collection work, and how do you debug memory leaks?](#-q41-how-does-garbage-collection-work-and-how-do-you-debug-memory-leaks)
-- [🔴 Q42 - How does the V8 engine execute and optimize JavaScript?](#-q42-how-does-the-v8-engine-execute-and-optimize-javascript)
-- [🔴 Q43 - What are `Proxy` and `Reflect` objects?](#-q43-what-are-proxy-and-reflect-objects)
-- [🔴 Q44 - How does tree-shaking work at the JS module level, and what breaks it?](#-q44-how-does-tree-shaking-work-at-the-js-module-level-and-what-breaks-it)
-- [🔴 Q45 - How do you keep the JavaScript main thread responsive?](#-q45-how-do-you-keep-the-javascript-main-thread-responsive)
-- [🔴 Q46 - What is Explicit Resource Management (`using` and `await using`)?](#-q46-what-is-explicit-resource-management-using-and-await-using)
-- [🔴 Q47 - What is the `Temporal` API, and what problems with legacy `Date` does it solve?](#-q47-what-is-the-temporal-api-and-what-problems-with-legacy-date-does-it-solve)
+- [🔴 Q32 - How do dynamic `import()`, top-level `await`, and code splitting work?](#-q32-how-do-dynamic-import-top-level-await-and-code-splitting-work)
+- [🔴 Q33 - What is the difference between debounce and throttle?](#-q33-what-is-the-difference-between-debounce-and-throttle)
+- [🔴 Q34 - What is memoization, and what are its production trade-offs?](#-q34-what-is-memoization-and-what-are-its-production-trade-offs)
+- [🔴 Q35 - How does garbage collection work, and how do you debug memory leaks?](#-q35-how-does-garbage-collection-work-and-how-do-you-debug-memory-leaks)
+- [🔴 Q36 - How does the V8 engine execute and optimize JavaScript?](#-q36-how-does-the-v8-engine-execute-and-optimize-javascript)
+- [🔴 Q37 - What are `Proxy` and `Reflect` objects?](#-q37-what-are-proxy-and-reflect-objects)
+- [🔴 Q38 - How does tree-shaking work at the JS module level, and what breaks it?](#-q38-how-does-tree-shaking-work-at-the-js-module-level-and-what-breaks-it)
+- [🔴 Q39 - How do you keep the JavaScript main thread responsive?](#-q39-how-do-you-keep-the-javascript-main-thread-responsive)
+- [🔴 Q40 - What is the `Temporal` API, and what problems with legacy `Date` does it solve?](#-q40-what-is-the-temporal-api-and-what-problems-with-legacy-date-does-it-solve)
 
 ---
 
@@ -89,7 +82,7 @@ user.name = "Bob"; // ✅ allowed — mutating the object
 user = {};          // ❌ TypeError: Assignment to constant variable
 ```
 
-- **Best practice:** default to `const`, switch to `let` only when you need to reassign, and avoid `var`. The per-iteration binding difference is what causes the classic loop + `setTimeout` puzzle (see Q7 and Q15). Hoisting and the TDZ are covered in Q2.
+- **Best practice:** default to `const`, switch to `let` only when you need to reassign, and avoid `var`. The per-iteration binding difference is what causes the classic loop + `setTimeout` puzzle (see Q7 and Q14). Hoisting and the TDZ are covered in Q2.
 
 ---
 
@@ -138,7 +131,7 @@ let y;
 #### 3. Scope chain (lexical scope)
 - Every function remembers the scope where it was **written**, not where it is later called from.
 - When you read a variable, JavaScript checks the current scope first, then the outer scope, and keeps walking up to the global scope.
-- Reading a variable that was never declared throws `ReferenceError` in both strict and sloppy modes. Sloppy mode only creates an accidental global **when you assign to it** (`x = 1`), not when you read it (see Q12).
+- Reading a variable that was never declared throws `ReferenceError` in both strict and sloppy modes. Sloppy mode only creates an accidental global **when you assign to it** (`x = 1`), not when you read it.
 - This lexical lookup chain is what makes closures work (Q7).
 
 ---
@@ -211,6 +204,7 @@ false, 0, -0, 0n, "", null, undefined, NaN
 ```
 
 - Everything else — including `"0"`, `"false"`, `[]`, and `{}` — is **truthy**.
+- **Browser quirk (the 9th falsy value):** in browsers, the legacy host object `document.all` has the internal `[[IsHTMLDDA]]` slot, so `Boolean(document.all)` is `false` and `typeof document.all` is `"undefined"` (kept for backwards compatibility with old `if (document.all)` IE checks).
 - **Common trap:** an empty array or object is truthy even though it feels empty, so check `arr.length` or `Object.keys(obj).length` instead.
 
 #### 2. Key coercion rules
@@ -314,8 +308,8 @@ for (var i = 0; i < 3; i++) {
 }
 ```
 
-- **Where you use them:** private state and the module pattern, factory functions, memoization caches (Q39), partial application and currying (Q40), stateful event handlers/callbacks, and debounce/throttle timers (Q38).
-- **Watch out for memory leaks:** anything a closure captures stays in memory as long as that closure is reachable. A long-lived event listener closing over a large object or DOM node is a classic leak (Q41).
+- **Where you use them:** private state and the module pattern, factory functions, memoization caches (Q34), partial application and currying, stateful event handlers/callbacks, and debounce/throttle timers (Q33).
+- **Watch out for memory leaks:** anything a closure captures stays in memory as long as that closure is reachable. A long-lived event listener closing over a large object or DOM node is a classic leak (Q35).
 
 ---
 
@@ -387,7 +381,7 @@ const detached = obj.show;
 detached(); // TypeError: Cannot read properties of undefined (strict mode)
             // in sloppy mode `this` is window → logs window.name (usually "")
 ```
-- The exact same bug happens when you pass a method straight as a callback (`btn.addEventListener("click", obj.show)` or `setTimeout(obj.show)`), because it gets called without its object.
+- A similar bug happens when you pass a method straight as a callback (`btn.addEventListener("click", obj.show)` or `setTimeout(obj.show)`): instead of `obj`, `this` gets bound to the **wrong object** (`btn` / `event.currentTarget` for DOM listeners, or `window` for browser timers) rather than `undefined`.
 - **Fixes:** bind it (`obj.show.bind(obj)`), wrap it in an arrow (`() => obj.show()`), or define the method as an arrow class field.
 
 #### 3. Special cases to remember
@@ -433,7 +427,7 @@ const { id, ...otherFields } = user;   // omit `id` immutably
 ```
 
 - **Easy rule:** on the receiving side (destructuring patterns or function parameters), `...` is **rest** (gathers). In a value position, `...` is **spread** (expands).
-- **Gotchas:** object spread is **shallow** (Q28). It only copies own enumerable properties — so getters run and their returned values are copied, and the prototype is dropped. Array spread requires an **iterable**: `[...{}]` throws, while `{ ...[1, 2] }` works and produces `{0: 1, 1: 2}`.
+- **Gotchas:** object spread is **shallow** (Q26). It only copies own enumerable properties — so getters run and their returned values are copied, and the prototype is dropped. Array spread requires an **iterable**: `[...{}]` throws, while `{ ...[1, 2] }` works and produces `{0: 1, 1: 2}`.
 
 ---
 
@@ -477,35 +471,7 @@ const displayName = user?.profile?.name ?? "Anonymous"; // the common combo
 
 ---
 
-### 🟢 Q12. What is strict mode, and what does it change?
-
-**Answer:**
-Strict mode (`"use strict"`, ES5) puts JavaScript into a safer mode that turns silent mistakes into real errors and removes old, error-prone features — and **ES modules and `class` bodies turn it on automatically**.
-
-Because modern stacks (Angular, React, Vite, TypeScript compiling to ESM) use ES modules, most of your code already runs in strict mode.
-
-| Behaviour | Sloppy mode | Strict mode |
-|---|---|---|
-| Assigning to an undeclared variable | Creates an accidental global | `ReferenceError` |
-| `this` in a plain function call | `globalThis` | `undefined` |
-| Writing to a read-only / getter-only property, or to a frozen object | Fails silently | `TypeError` |
-| Deleting a non-configurable property | Returns `false` | `TypeError` |
-| Duplicate parameter names | Allowed | `SyntaxError` |
-| `with` statement, legacy octal `010` | Allowed | `SyntaxError` |
-| `arguments` | Mirrors parameter changes | Not linked to parameters |
-| `eval` | Can create variables in the outer scope | Gets its own scope |
-
-```javascript
-"use strict";
-mistypedVariable = 17; // ReferenceError instead of a silent global
-Object.freeze(config).debug = true; // TypeError instead of silently ignoring the write
-```
-
-- **Why interviewers ask:** lots of "what does this code do?" questions (`this`, `Object.freeze`, undeclared assignments) have two different answers depending on sloppy vs strict mode. Knowing modules are strict by default also explains why top-level `this` in a module is `undefined`.
-
----
-
-### 🟢 Q13. When should you use `Map` and `Set` instead of plain objects and arrays?
+### 🟢 Q12. When should you use `Map` and `Set` instead of plain objects and arrays?
 
 **Answer:**
 Use plain objects for fixed-shape data and JSON, `Map` for dynamic key-value lookups (especially with non-string keys or frequent adds/deletes), and `Set` when you need unique values and fast membership checks.
@@ -530,7 +496,7 @@ const tags = new Set(["js", "css", "js"]); // { 'js', 'css' } — unique values
 tags.has("js");              // O(1) vs array.includes() O(n)
 const unique = [...new Set(arr)]; // dedupe idiom
 
-// ES2025 set algebra (see Q35)
+// ES2025 set algebra
 new Set([1, 2, 3]).intersection(new Set([2, 3, 4])); // Set {2, 3}
 ```
 
@@ -538,11 +504,11 @@ new Set([1, 2, 3]).intersection(new Set([2, 3, 4])); // Set {2, 3}
 - **Plain object:** fixed-shape records, config objects, and anything going through `JSON.stringify`.
 - **`Map`:** dynamic collections, non-string keys, or heavy inserts/deletes (caches, lookup tables by ID).
 - **`Set`:** deduplication and O(1) `.has()` membership checks.
-- **`WeakMap` / `WeakSet`:** attaching metadata to objects whose lifetime you don't control, like DOM nodes (Q31).
+- **`WeakMap` / `WeakSet`:** attaching metadata to objects whose lifetime you don't control, like DOM nodes (Q29).
 
 ---
 
-### 🟡 Q14. How does the JavaScript Event Loop work?
+### 🟡 Q13. How does the JavaScript Event Loop work?
 
 **Answer:**
 JavaScript runs your code on a single main thread, while the browser or Node.js handles slow work (timers, network, clicks) in the background and uses the **Event Loop** to decide which callback runs next.
@@ -574,7 +540,7 @@ console.log("2: sync");
 
 ---
 
-### 🟡 Q15. How do you solve classic Event Loop and Promise output puzzles?
+### 🟡 Q14. How do you solve classic Event Loop and Promise output puzzles?
 
 **Answer:**
 To trace these puzzles reliably, run all synchronous code first (including `new Promise` executors and `async` functions up to their first `await`), then drain every microtask in FIFO order, and only then run macrotasks like `setTimeout`.
@@ -639,7 +605,7 @@ Promise.resolve(1)
 
 ---
 
-### 🟡 Q16. How do Promises and `async/await` work?
+### 🟡 Q15. How do Promises and `async/await` work?
 
 **Answer:**
 A `Promise` is a placeholder for a future result that settles once (either fulfilled or rejected), and `async/await` is cleaner syntax on top of Promises that lets you write async code like synchronous code.
@@ -687,7 +653,7 @@ const [user2, posts2] = await Promise.all([fetchUser(), fetchPosts()]);
 
 ---
 
-### 🟡 Q17. How do `Promise.all`, `race`, `allSettled`, `any`, and `withResolvers` differ?
+### 🟡 Q16. How do `Promise.all`, `race`, `allSettled`, `any`, and `withResolvers` differ?
 
 **Answer:**
 The four Promise combinators let you coordinate multiple async operations in parallel with different success/failure rules, while `Promise.withResolvers()` gives you a Promise and its `resolve`/`reject` handles upfront.
@@ -708,7 +674,7 @@ const [user, posts] = await Promise.all([fetchUser(), fetchPosts()]);
 // Independent batch: handle partial failures gracefully
 const outcomes = await Promise.allSettled([upload(file1), upload(file2)]);
 
-// Timeout pattern via Promise.race (for fetch, prefer AbortSignal.timeout — Q19)
+// Timeout pattern via Promise.race (for fetch, prefer AbortSignal.timeout — Q18)
 const data = await Promise.race([
   fetch("/api/data"),
   new Promise((_, rej) => setTimeout(() => rej(new Error("Timeout")), 5000)),
@@ -718,7 +684,7 @@ const data = await Promise.race([
 const fastest = await Promise.any([fetchCDN1(), fetchCDN2(), fetchCDN3()]);
 ```
 
-- **Important caveat:** none of these *cancel* the losing promises — in-flight `fetch` calls keep running in the background unless you abort them with an `AbortController` (Q19).
+- **Important caveat:** none of these *cancel* the losing promises — in-flight `fetch` calls keep running in the background unless you abort them with an `AbortController` (Q18).
 - **`Promise.withResolvers()` (ES2024):** gives you `{ promise, resolve, reject }` directly without the clunky `let resolve; const p = new Promise(r => { resolve = r; })` pattern:
 
 ```javascript
@@ -728,7 +694,7 @@ const { promise, resolve, reject } = Promise.withResolvers();
 
 ---
 
-### 🟡 Q18. How does error handling work in synchronous and asynchronous JavaScript?
+### 🟡 Q17. How does error handling work in synchronous and asynchronous JavaScript?
 
 **Answer:**
 `try/catch` only catches errors thrown while the current call stack is still active — for async work, you either chain `.catch()` on a Promise or `await` it inside an `async` function's `try/catch`.
@@ -769,7 +735,7 @@ class HttpError extends Error {
 
 ---
 
-### 🟡 Q19. How do you cancel async operations and prevent race conditions in UI fetching?
+### 🟡 Q18. How do you cancel async operations and prevent race conditions in UI fetching?
 
 **Answer:**
 To stop slow, outdated responses from overwriting newer UI data, cancel previous requests with `AbortController` — or track a request ID and ignore stale responses when an API doesn't support cancellation.
@@ -805,7 +771,7 @@ const res = await fetch(url, {
   signal: AbortSignal.any([controller.signal, AbortSignal.timeout(5000)]),
 });
 ```
-- **Event listener cleanup:** pass `{ signal: controller.signal }` to `addEventListener` so one `controller.abort()` removes many listeners at once (Q29).
+- **Event listener cleanup:** pass `{ signal: controller.signal }` to `addEventListener` so one `controller.abort()` removes many listeners at once (Q27).
 
 #### 3. Sequence token / `ignore` flag (when `AbortSignal` isn't supported)
 ```javascript
@@ -821,7 +787,7 @@ async function loadTab(tabId) {
 
 ---
 
-### 🟡 Q20. What is prototypal inheritance?
+### 🟡 Q19. What is prototypal inheritance?
 
 **Answer:**
 In JavaScript, objects inherit directly from other objects: if you look up a property that isn't on an object, the engine follows its hidden `[[Prototype]]` link up the chain until it finds the property or hits `null`.
@@ -854,13 +820,13 @@ Object.getPrototypeOf(Object.prototype); // null (end of chain)
 
 ---
 
-### 🟡 Q21. How do `prototype`, `__proto__`, and ES6 classes work under the hood?
+### 🟡 Q20. How do `prototype`, `__proto__`, and ES6 classes work under the hood?
 
 **Answer:**
-`__proto__` (the internal `[[Prototype]]`) is the live parent link on every object, `.prototype` is the blueprint object on a constructor or class that new instances inherit from, and ES6 `class` builds on prototypes while adding stricter rules.
+Every object has a hidden internal `[[Prototype]]` link to its parent (exposed on normal objects via the legacy `Object.prototype.__proto__` accessor), `.prototype` is the blueprint object on a constructor or class that new instances inherit from, and ES6 `class` builds on prototypes while adding stricter rules.
 
-#### 1. `__proto__` vs `.prototype`
-- **`[[Prototype]]` / `__proto__`:** lives on **every object** and points to the parent object it inherits from. Prefer `Object.getPrototypeOf(obj)` over the legacy `__proto__` accessor, and avoid `Object.setPrototypeOf` in hot paths because it breaks V8 inline caches.
+#### 1. `[[Prototype]]` / `__proto__` vs `.prototype`
+- **`[[Prototype]]` vs `__proto__`:** `[[Prototype]]` is the internal slot on **every object** pointing to its parent. `__proto__` is **not** that slot itself — it is a legacy getter/setter accessor on `Object.prototype`, so null-prototype objects (`Object.create(null)`) do not have a `__proto__` accessor at all. Prefer `Object.getPrototypeOf(obj)` over `__proto__`, and avoid `Object.setPrototypeOf` in hot paths because it breaks V8 inline caches.
 - **`.prototype`:** a normal property on **constructor functions and classes**; when you run `new Dog()`, the new instance's `[[Prototype]]` is set to `Dog.prototype`.
 
 ```javascript
@@ -889,13 +855,13 @@ Object.getPrototypeOf(Dog) === Animal;                       // true (static inh
 2. Stays in the **TDZ** until its declaration runs — you cannot instantiate a class before its line.
 3. Calling a class without `new` throws a `TypeError`.
 4. Prototype methods are **non-enumerable**, so they don't show up in `for...in`.
-5. Supports native `#private` fields/methods (Q34), `super`, `static` initialization blocks (`static { ... }`), and subclassing built-ins like `Array` and `Error`.
+5. Supports native `#private` fields/methods (Q31), `super`, `static` initialization blocks (`static { ... }`), and subclassing built-ins like `Array` and `Error`.
 
 - **Inheritance vs composition:** in frontend apps, prefer composition (small functions, mixins, dependency injection) over deep `extends` chains so subclasses aren't tightly coupled to parent internals.
 
 ---
 
-### 🟡 Q22. What is the difference between `call`, `apply`, and `bind`?
+### 🟡 Q21. What is the difference between `call`, `apply`, and `bind`?
 
 **Answer:**
 All three let you manually set `this` for a regular function: `call` and `apply` run the function right away (with comma-separated args vs an array), while `bind` returns a new permanently bound function to call later.
@@ -920,7 +886,7 @@ boundGreet("!");                      // 'Hello, Alice!'
 
 ---
 
-### 🟡 Q23. What are property descriptors, getters/setters, and `Symbol`?
+### 🟡 Q22. What are property descriptors, getters/setters, and `Symbol`?
 
 **Answer:**
 Property descriptors control *how* a property behaves (read-only, hidden, getter/setter), while `Symbol` creates guaranteed-unique property keys that won't collide with normal string keys or show up in standard loops.
@@ -957,38 +923,11 @@ A primitive type that is always unique — even with the same label (`Symbol("id
   - `Symbol.toPrimitive` — custom type coercion (Q5)
   - `Symbol.toStringTag` — custom `Object.prototype.toString.call(x)` tag
   - `Symbol.hasInstance` — custom `instanceof` behaviour
-  - `Symbol.dispose` / `Symbol.asyncDispose` — `using` / `await using` cleanup (Q46)
+  - `Symbol.dispose` / `Symbol.asyncDispose` — `using` / `await using` cleanup
 
 ---
 
-### 🟡 Q24. How do `Object.freeze`, `Object.seal`, and `Object.preventExtensions` differ?
-
-**Answer:**
-These three methods lock down an object to different degrees — `preventExtensions` blocks new properties, `seal` also blocks deletes and reconfiguring, and `freeze` also makes existing values read-only.
-
-All three work by flipping the object's internal `[[Extensible]]` flag and updating its property descriptors:
-
-| | Add new properties | Delete properties | Modify existing values | Reconfigure descriptors |
-|---|---|---|---|---|
-| `Object.preventExtensions()` | ❌ No | ✅ Yes | ✅ Yes | ✅ Yes |
-| `Object.seal()` | ❌ No | ❌ No | ✅ Yes | ❌ No |
-| `Object.freeze()` | ❌ No | ❌ No | ❌ No | ❌ No |
-
-```javascript
-const frozen = Object.freeze({ name: "Alice", address: { city: "NYC" } });
-frozen.name = "Bob";          // TypeError in strict mode (silently ignored in sloppy mode)
-frozen.address.city = "LA";   // ✅ works! — freeze is SHALLOW
-```
-
-**Key gotchas:**
-- **All three are shallow:** nested objects and arrays inside a frozen object can still be mutated unless you freeze recursively.
-- **One-way street:** once an object is frozen, sealed, or made non-extensible, you cannot undo it.
-- **Checking state:** use `Object.isFrozen()`, `Object.isSealed()`, and `Object.isExtensible()`.
-- **In real apps:** rather than deep-freezing huge state trees, prefer structural sharing with spread updates, Immer, or immutable array methods (Q26).
-
----
-
-### 🟡 Q25. What's the difference between `map`, `filter`, `reduce`, and `forEach`?
+### 🟡 Q23. What's the difference between `map`, `filter`, `reduce`, and `forEach`?
 
 **Answer:**
 `forEach` just runs side effects and returns `undefined`, `map` transforms every item into a new array of the same length, `filter` keeps matching items in a new array, and `reduce` folds the array down into a single value of any type.
@@ -1012,11 +951,11 @@ const sum = nums.reduce((acc, n) => acc + n, 0);  // 15
 **Common traps interviewers test:**
 - **`forEach` can't `break` and won't `await`:** `return` inside `forEach` only skips the current item (like `continue`), and an `async` callback fires every iteration at once without waiting. Use `for...of` whenever you need early exit or sequential `await`.
 - **Avoid O(n²) spread inside `reduce`:** writing `arr.reduce((acc, x) => [...acc, x * 2], [])` copies the entire accumulator on every step — mutate the fresh `acc` (`acc.push(...)`) or just use `.map()`.
-- **Non-mutating vs mutating:** `map`, `filter`, `reduce`, and `forEach` leave the original array untouched. Older methods (`sort`, `reverse`, `splice`, `push`, `pop`) mutate in place — use the ES2023 immutable versions (Q26) for state updates.
+- **Non-mutating vs mutating:** `map`, `filter`, `reduce`, and `forEach` leave the original array untouched. Older methods (`sort`, `reverse`, `splice`, `push`, `pop`) mutate in place — use the ES2023 immutable versions (Q24) for state updates.
 
 ---
 
-### 🟡 Q26. What are the modern immutable array methods and `groupBy` helpers?
+### 🟡 Q24. What are the modern immutable array methods and `groupBy` helpers?
 
 **Answer:**
 ES2023 added non-mutating versions of `sort`, `reverse`, `splice`, and index assignment so you don't accidentally mutate state, and ES2024 added `Object.groupBy()` and `Map.groupBy()` to group collections in one line.
@@ -1060,7 +999,7 @@ const byActive = Map.groupBy(users, (u) => u.role === "admin"); // Map with bool
 
 ---
 
-### 🟡 Q27. Why does `0.1 + 0.2 !== 0.3`, and how do `BigInt` and `Math.sumPrecise` help?
+### 🟡 Q25. Why does `0.1 + 0.2 !== 0.3`, and how do `BigInt` and `Math.sumPrecise` help?
 
 **Answer:**
 JavaScript numbers use 64-bit binary floating-point math where decimals like `0.1` and `0.2` can't be stored exactly — `BigInt` solves exact huge integers, and ES2026's `Math.sumPrecise()` avoids accumulated rounding error when summing numbers.
@@ -1070,11 +1009,16 @@ JavaScript `number` is an **IEEE 754 64-bit binary floating-point** value (`doub
 
 ```javascript
 0.1 + 0.2 === 0.3;                           // false (0.30000000000000004)
-Math.abs(0.1 + 0.2 - 0.3) < Number.EPSILON;  // true (tolerance comparison)
+Math.abs(0.1 + 0.2 - 0.3) < Number.EPSILON;  // true (unscaled EPSILON only works near 1!)
+
+// For larger magnitudes, scale tolerance relative to the operands:
+const nearlyEqual = (a, b) =>
+  Math.abs(a - b) <= Number.EPSILON * Math.max(1, Math.abs(a), Math.abs(b));
 
 // Money best practice: store integer minor units (cents)
 const totalCents = 10 + 20; // 30 ($0.30) — exact integer arithmetic
 ```
+- **Tolerance gotcha:** `Number.EPSILON` (~`2.22e-16`) is the gap between `1` and the next representable float. An unscaled `< Number.EPSILON` check only works for values near `1`; comparing larger numbers requires a relative tolerance scaled by magnitude.
 
 #### 2. Safe integer limits & `BigInt`
 - **Safe integer ceiling:** IEEE 754 gives 53 bits of significand, so exact integers stop at `Number.MAX_SAFE_INTEGER` (`2**53 - 1` = `9_007_199_254_740_991`). Past that, precision silently drops (`9007199254740992 === 9007199254740993` is `true` — a real bug with 64-bit Snowflake IDs in JSON).
@@ -1090,7 +1034,7 @@ Math.sumPrecise([1e20, 0.1, -1e20]);           // 0.1 ✅ accurate
 
 ---
 
-### 🟡 Q28. What's the difference between shallow copy and deep copy?
+### 🟡 Q26. What's the difference between shallow copy and deep copy?
 
 **Answer:**
 A shallow copy only duplicates the top layer of an object or array (so nested objects are still shared), while a deep copy duplicates every nested level so changes never leak back to the original.
@@ -1119,7 +1063,7 @@ deep.address.city = "Boston"; // original.address.city is unaffected
 
 ---
 
-### 🟡 Q29. What is event delegation, and how does event bubbling/capturing work?
+### 🟡 Q27. What is event delegation, and how does event bubbling/capturing work?
 
 **Answer:**
 DOM events travel down to the target element (**capturing**) and back up (**bubbling**), which lets you attach **one** listener to a parent container (**event delegation**) instead of separate listeners on every child.
@@ -1156,7 +1100,7 @@ list.addEventListener(
 
 ---
 
-### 🟡 Q30. What's the difference between ES Modules (ESM) and CommonJS (CJS)?
+### 🟡 Q28. What's the difference between ES Modules (ESM) and CommonJS (CJS)?
 
 **Answer:**
 ES Modules (`import`/`export`) are the modern, static, async-capable standard used by both browsers and Node.js, while CommonJS (`require`/`module.exports`) is Node's older, synchronous, runtime-loaded format.
@@ -1164,9 +1108,9 @@ ES Modules (`import`/`export`) are the modern, static, async-capable standard us
 | | CommonJS (`require` / `module.exports`) | ES Modules (`import` / `export`) |
 |---|---|---|
 | Resolution & loading | Synchronous, at runtime | Asynchronous-capable, parsed & linked **before** execution |
-| Structure | Dynamic (`require(cond ? "a" : "b")`) | **Static** top-level imports/exports (plus dynamic `import()` — Q37) |
+| Structure | Dynamic (`require(cond ? "a" : "b")`) | **Static** top-level imports/exports (plus dynamic `import()` — Q32) |
 | Bindings | Value copies of exported properties | **Live read-only bindings** to the exporting module's variables |
-| Tree-shaking | Very limited (dynamic by nature) | First-class static dead-code elimination (Q44) |
+| Tree-shaking | Very limited (dynamic by nature) | First-class static dead-code elimination (Q38) |
 | Strict mode & top-level `this` | Opt-in; `this === module.exports` | Always strict; `this === undefined` |
 | Circular dependencies | Returns partially populated `exports` object | Live bindings work, **but** reading a `let`/`const` export before its declaration runs throws a **TDZ `ReferenceError`** |
 | Browser support | None natively (needs bundler) | Native via `<script type="module">` |
@@ -1188,7 +1132,7 @@ console.log(count); // 1 (in CJS, destructuring `const { count } = require(...)`
 
 ---
 
-### 🟡 Q31. What are `WeakMap`, `WeakSet`, `WeakRef`, and `FinalizationRegistry`?
+### 🟡 Q29. What are `WeakMap`, `WeakSet`, `WeakRef`, and `FinalizationRegistry`?
 
 **Answer:**
 These tools hold **weak references** to objects — meaning they let you attach metadata, track instances, or watch for cleanup **without** stopping the garbage collector from freeing those objects when nothing else uses them.
@@ -1210,11 +1154,11 @@ function getMetrics(element) {
 // both `element` and its cached metrics can be garbage-collected.
 ```
 
-- **Important caveats:** simply removing a DOM node from the page isn't enough for GC if a closure, array, or event listener still holds a reference to it. Also, never depend on `FinalizationRegistry` for critical cleanup (file handles, locks) because GC is never guaranteed to run right away — use `using` / Explicit Resource Management (Q46) for deterministic cleanup.
+- **Important caveats:** simply removing a DOM node from the page isn't enough for GC if a closure, array, or event listener still holds a reference to it. Also, never depend on `FinalizationRegistry` for critical cleanup (file handles, locks) because GC is never guaranteed to run right away — use explicit cleanup (`try/finally` or `using`) for deterministic release.
 
 ---
 
-### 🟡 Q32. What are iterators, generators, and async iteration?
+### 🟡 Q30. What are iterators, generators, and async iteration?
 
 **Answer:**
 Iterators and generators let you produce values **one at a time on demand** instead of building a full array in memory, and async generators (`async function*`) do the same for data that arrives asynchronously like paginated APIs or streams.
@@ -1256,20 +1200,8 @@ for await (const page of fetchPages("/api/posts?page=1")) {
 const allPages = await Array.fromAsync(fetchPages("/api/posts?page=1"));
 ```
 
-- **Practical use cases:** lazy infinite sequences, paginated data streaming, custom tree/graph traversals, and zero-copy pipelines with **Iterator Helpers** (Q33).
-
----
-
-### 🟡 Q33. What are Iterator Helpers (ES2025–ES2026), and why do they matter?
-
-**Answer:**
-Iterator Helpers add `.map()`, `.filter()`, `.take()`, and other pipeline methods directly onto iterators so you can process `Map`, `Set`, and generator data **lazily** — without allocating intermediate arrays or crashing on infinite sequences.
-
-Before ES2025, transforming a `Set`, `Map`, or generator meant spreading it into an array first (`[...set].filter(...).map(...)`), which created extra arrays and eagerly consumed the entire sequence.
-
-- **Lazy transforms (return a new Iterator):** `.map(fn)`, `.filter(fn)`, `.flatMap(fn)`, `.take(n)`, `.drop(n)`.
-- **Eager consumers:** `.toArray()`, `.forEach(fn)`, `.reduce(fn, init)`, `.some(fn)`, `.every(fn)`, `.find(fn)`.
-- **Factories & combinators:** `Iterator.from(iterable)` (ES2025) and **`Iterator.concat(...iterables)`** (ES2026).
+#### 3. Iterator Helpers (ES2025–ES2026)
+Iterator Helpers add lazy pipeline methods (`.map()`, `.filter()`, `.flatMap()`, `.take()`, `.drop()`) and eager consumers (`.toArray()`, `.reduce()`, `.find()`) directly onto iterators, plus `Iterator.from()` and `Iterator.concat()`, so you can transform `Map`, `Set`, and infinite generators without allocating intermediate arrays:
 
 ```javascript
 function* naturals() {
@@ -1277,30 +1209,21 @@ function* naturals() {
   while (true) yield n++;
 }
 
-// Zero intermediate arrays, works on an INFINITE generator!
+// Zero intermediate arrays — works on an infinite generator!
 const firstFiveEvenSquares = naturals()
   .filter((n) => n % 2 === 0)
   .map((n) => n * n)
   .take(5)
-  .toArray();
-// [4, 16, 36, 64, 100]
+  .toArray(); // [4, 16, 36, 64, 100]
 
-// Works directly on Map/Set iterators too
-const activeEmails = usersMap
-  .values()
-  .filter((u) => u.active)
-  .map((u) => u.email)
-  .toArray();
-
-// ES2026: lazily concatenate multiple iterables without copying
 const combined = Iterator.concat([1, 2], new Set([3, 4])).toArray(); // [1, 2, 3, 4]
 ```
 
-- **Why interviewers like this:** it shows you understand lazy vs eager evaluation, memory pressure in large data pipelines, and modern JS beyond ES6.
+- **Practical use cases:** lazy infinite sequences, paginated data streaming, custom tree/graph traversals, and zero-copy data pipelines.
 
 ---
 
-### 🟡 Q34. How do private class fields (`#field`) work?
+### 🟡 Q31. How do private class fields (`#field`) work?
 
 **Answer:**
 Private class fields and methods (`#field`, ES2022) give you **true runtime privacy enforced by the JS engine**, unlike `_field` naming conventions (just a hint) or TypeScript's `private` keyword (erased at compile time).
@@ -1337,85 +1260,11 @@ acc["#balance"]; // undefined — bracket notation cannot access private slots
 **Trade-offs and gotchas:**
 1. **Parse-time error:** writing `obj.#field` outside the class body is an **early `SyntaxError`** before the code even runs, not a runtime `TypeError`.
 2. **Invisible to reflection:** private fields don't appear in `Object.keys()`, `Object.getOwnPropertyNames()`, `JSON.stringify()`, or object spread `{ ...acc }`.
-3. **`Proxy` pitfall:** private fields are stored in internal slots tied to the real *target* object, not a `Proxy` wrapper. Calling `proxy.deposit(10)` throws `TypeError: Cannot read private member #balance` unless the `Proxy`'s `get` trap binds methods back to `target` (Q43).
+3. **`Proxy` pitfall:** private fields are stored in internal slots tied to the real *target* object, not a `Proxy` wrapper. Calling `proxy.deposit(10)` throws `TypeError: Cannot read private member #balance` unless the `Proxy`'s `get` trap binds methods back to `target` (Q37).
 
 ---
 
-### 🟡 Q35. What are the key ES2025 additions every JS developer should know?
-
-**Answer:**
-ES2025 standardised four everyday helpers that used to require boilerplate or small libraries: native `Set` math methods, `Promise.try()`, `RegExp.escape()`, and Import Attributes.
-
-#### 1. Native `Set` methods (mathematical set operations)
-No more manual loops or array spreads for set algebra — and they accept any set-like object:
-```javascript
-const a = new Set([1, 2, 3]);
-const b = new Set([3, 4, 5]);
-
-a.union(b);               // Set {1, 2, 3, 4, 5}
-a.intersection(b);        // Set {3}
-a.difference(b);          // Set {1, 2}
-a.symmetricDifference(b); // Set {1, 2, 4, 5}
-a.isSubsetOf(b);          // false
-a.isSupersetOf(b);        // false
-a.isDisjointFrom(b);      // false
-```
-
-#### 2. `Promise.try(fn, ...args)`
-Starts a Promise chain from a function that might be **sync or async**, turning synchronous throws into rejected Promises **without** delaying execution to a microtask (unlike `Promise.resolve().then(fn)`):
-```javascript
-function readConfig(path) {
-  return Promise.try(() => {
-    if (!path) throw new Error("Missing path"); // caught as a rejected Promise!
-    return fetch(path).then((r) => r.json());
-  });
-}
-```
-
-#### 3. `RegExp.escape(str)`
-Safely escapes arbitrary user text before passing it to `new RegExp(...)`, avoiding broken patterns and ReDoS bugs:
-```javascript
-const userInput = "price ($10.00)";
-const re = new RegExp(RegExp.escape(userInput), "i");
-```
-
-#### 4. Import Attributes (`with { type: "json" }`)
-Standard syntax for importing non-JS assets safely without MIME-type spoofing:
-```javascript
-import config from "./config.json" with { type: "json" };
-```
-
----
-
-### 🟡 Q36. What are the notable ES2026 additions every JS developer should know?
-
-**Answer:**
-ES2026 (approved June 2026) adds practical standard-library methods that eliminate common boilerplate — including `Map` upsert, native Base64/Hex on `Uint8Array`, `Error.isError()`, `Math.sumPrecise()`, `Array.fromAsync()`, `Iterator.concat()`, and raw JSON source access.
-
-1. **`Map.prototype.getOrInsert` / `getOrInsertComputed` (Map Upsert, also on `WeakMap`):** replaces the verbose `if (!map.has(k)) map.set(k, ...); return map.get(k);` check:
-   ```javascript
-   const groups = new Map();
-   // Eager default:
-   groups.getOrInsert("admins", []).push(user);
-   // Lazy factory — callback only runs when key is missing (avoids wasted allocations):
-   const entry = cache.getOrInsertComputed(id, (key) => computeExpensive(key));
-   ```
-2. **`Uint8Array` Base64 & Hex methods:** built-in binary-to-text encoding/decoding without `btoa`/`atob` UTF-16 issues or polyfills:
-   ```javascript
-   const bytes = new Uint8Array([72, 105]);
-   const b64 = bytes.toBase64();             // "SGk="
-   const back = Uint8Array.fromBase64(b64);  // Uint8Array(2) [72, 105]
-   bytes.toHex();                            // "4869"
-   ```
-3. **`Error.isError(val)`:** reliable cross-realm check for real Error instances (Q6, Q18).
-4. **`Math.sumPrecise(iterable)`:** exact IEEE 754 compensated summation (Q27).
-5. **`Array.fromAsync(asyncIterable, mapFn)`:** collects async iterables into an array (Q32).
-6. **`Iterator.concat(...iterables)`:** lazily chains iterables without copying (Q33).
-7. **`JSON.parse` source text access (`context.source` in reviver) & `JSON.rawJSON()`:** lets revivers read exact raw numeric tokens (for example, turning 64-bit Snowflake IDs into `BigInt` before `JSON.parse` loses precision).
-
----
-
-### 🔴 Q37. How do dynamic `import()`, top-level `await`, and code splitting work?
+### 🔴 Q32. How do dynamic `import()`, top-level `await`, and code splitting work?
 
 **Answer:**
 Dynamic `import()` loads a module on demand as a Promise so bundlers can split heavy code into separate chunks, while top-level `await` lets an ES module wait for async setup before exporting — though it blocks any module that imports it.
@@ -1443,7 +1292,7 @@ export const config = await res.json();
 
 ---
 
-### 🔴 Q38. What is the difference between debounce and throttle?
+### 🔴 Q33. What is the difference between debounce and throttle?
 
 **Answer:**
 Both tame rapid-fire events, but **debounce** waits until the events stop for a quiet window before running once, while **throttle** runs at a steady maximum rate (at most once per interval) while events keep firing.
@@ -1467,7 +1316,7 @@ Both tame rapid-fire events, but **debounce** waits until the events stop for a 
 
 ---
 
-### 🔴 Q39. What is memoization, and what are its production trade-offs?
+### 🔴 Q34. What is memoization, and what are its production trade-offs?
 
 **Answer:**
 Memoization caches the output of an expensive **pure** function by its inputs so repeated calls with the same arguments return instantly — but in production you have to manage purity, cache keys, and memory bounds.
@@ -1487,31 +1336,7 @@ Memoization caches the output of an expensive **pure** function by its inputs so
 
 ---
 
-### 🔴 Q40. What is the difference between currying and partial application?
-
-**Answer:**
-Both use closures to turn a general function into a more specific one: **currying** converts a multi-argument function into a chain of single-argument functions, while **partial application** pre-fills some arguments upfront and returns a function that takes the rest.
-
-- **Currying:** transforms `f(a, b, c)` into a chain of **unary (1-argument)** functions `f(a)(b)(c)`. *(Libraries like Lodash and Ramda offer "auto-currying", which also allows grouped calls like `f(a, b)(c)`.)*
-- **Partial application:** locks in **some** arguments ahead of time and returns a function expecting the remaining arguments in one call (`const add10 = add.bind(null, 10)`).
-
-```javascript
-// Currying
-const multiply = (a) => (b) => a * b;
-const double = multiply(2);
-double(5); // 10
-
-// Partial application
-const log = (level, scope, msg) => console.log(`[${level}:${scope}] ${msg}`);
-const authError = log.bind(null, "ERROR", "Auth");
-authError("Token expired"); // [ERROR:Auth] Token expired
-```
-
-- **Gotcha with generic `curry(fn)`:** checking `fn.length` (declared arity) breaks on functions with **default** or **rest** parameters (`((a, b = 1, ...rest) => {}).length === 1`). Production curriers accept an explicit `arity` parameter.
-
----
-
-### 🔴 Q41. How does garbage collection work, and how do you debug memory leaks?
+### 🔴 Q35. How does garbage collection work, and how do you debug memory leaks?
 
 **Answer:**
 V8 frees any object that can no longer be reached from active roots (globals, call stack, closures, active DOM) using a two-generation collector — and you track down SPA memory leaks in Chrome DevTools using the 3-snapshot heap technique.
@@ -1536,7 +1361,7 @@ V8 uses **reachability** (starting from GC roots: global object, active call sta
 
 ---
 
-### 🔴 Q42. How does the V8 engine execute and optimize JavaScript?
+### 🔴 Q36. How does the V8 engine execute and optimize JavaScript?
 
 **Answer:**
 To get both fast page startup and high peak speed, V8 runs JavaScript through a 4-tier pipeline — starting with quick bytecode interpretation and progressively compiling hot functions to faster native machine code using Hidden Classes and Inline Caches.
@@ -1566,7 +1391,7 @@ Initialize object properties in a consistent order (in constructors or factories
 
 ---
 
-### 🔴 Q43. What are `Proxy` and `Reflect` objects?
+### 🔴 Q37. What are `Proxy` and `Reflect` objects?
 
 **Answer:**
 A `Proxy` wraps an object so you can intercept operations like reading or writing properties via **trap** functions, and `Reflect` provides matching default operations that forward `receiver` properly so getters and inheritance keep working.
@@ -1592,11 +1417,11 @@ state.count++; // logs: count -> 1
 - **Why `Reflect.get(obj, key, receiver)` matters:** if `obj` has a getter like `get double() { return this.count * 2; }`, writing `obj[key]` sets `this = obj` and **bypasses the proxy** when reading `this.count`. Passing `receiver` keeps `this` pointed at the proxy so nested reads are tracked too (which is how Vue 3's reactivity works).
 - **Traps available:** `get`, `set`, `has`, `deleteProperty`, `apply`, `construct`, and more.
 - **Real-world uses:** Vue 3 reactivity, Immer draft tracking, validation layers, negative array indexing, and mocking/logging. *(Angular Signals track reads via explicit getter functions rather than Proxy.)*
-- **Caveats:** proxies are **shallow** (nested objects must be wrapped lazily or recursively), add overhead in hot loops, and break on built-ins with internal slots (`Map`, `Set`, `Date`, `#private` class fields — Q34) unless method `this` is bound back to `target`.
+- **Caveats:** proxies are **shallow** (nested objects must be wrapped lazily or recursively), add overhead in hot loops, and break on built-ins with internal slots (`Map`, `Set`, `Date`, `#private` class fields — Q31) unless method `this` is bound back to `target`.
 
 ---
 
-### 🔴 Q44. How does tree-shaking work at the JS module level, and what breaks it?
+### 🔴 Q38. How does tree-shaking work at the JS module level, and what breaks it?
 
 **Answer:**
 Tree-shaking is build-time dead-code elimination where bundlers (Rollup/Vite, webpack, esbuild, Parcel) trace static ES Module imports and strip out any unused exports from the final bundle.
@@ -1613,7 +1438,7 @@ Tree-shaking is build-time dead-code elimination where bundlers (Rollup/Vite, we
 
 ---
 
-### 🔴 Q45. How do you keep the JavaScript main thread responsive?
+### 🔴 Q39. How do you keep the JavaScript main thread responsive?
 
 **Answer:**
 Because JS, DOM updates, layout, and user input all share one main thread, any task over 50ms blocks clicks and hurts **INP** — so you keep the UI responsive by breaking up work with `scheduler.yield()`, deferring low-priority work, or moving heavy compute to Web Workers.
@@ -1645,48 +1470,7 @@ Runs non-urgent jobs (analytics, prefetching, background indexing) only when the
 
 ---
 
-### 🔴 Q46. What is Explicit Resource Management (`using` and `await using`)?
-
-**Answer:**
-Explicit Resource Management (`using` and `await using`) gives JavaScript automatic, block-scoped cleanup — like Python's `with` or C#'s `using` — so locks, connections, and listeners are always released when leaving a block without repetitive `try/finally` wrappers.
-
-*(TC39 Stage 4; shipping in modern Chromium, Firefox, Node.js, TypeScript 5.2+, and rolling out in WebKit.)*
-
-#### 1. Core building blocks
-- **`using`:** binds a block-scoped resource that implements `[Symbol.dispose]()`. When execution exits the block (normally, via `return`, or via a thrown error), `[Symbol.dispose]()` runs automatically in **reverse declaration order (LIFO)**.
-- **`await using`:** the async version inside `async` functions/blocks for resources implementing `[Symbol.asyncDispose]()` (such as closing DB connections or flushing streams).
-- **`DisposableStack` / `AsyncDisposableStack`:** groups multiple resources — including legacy APIs via `.defer(() => cleanup())` — into one disposable unit.
-
-```javascript
-function openLock(name) {
-  acquire(name);
-  return {
-    [Symbol.dispose]() {
-      release(name);
-    },
-  };
-}
-
-function criticalSection() {
-  using lock = openLock("inventory");
-  // Even if an error is thrown here, lock[Symbol.dispose]() is guaranteed to run!
-  updateInventory();
-}
-
-// Adapting existing APIs (e.g. AbortController, timers, listeners) with DisposableStack:
-function runWithCleanup() {
-  using stack = new DisposableStack();
-  const controller = new AbortController();
-  stack.defer(() => controller.abort());
-  // Automatically aborts when scope exits
-}
-```
-
-- **Error handling detail:** if both the block body *and* cleanup throw, JavaScript throws a **`SuppressedError`** carrying both `.error` and `.suppressed` so neither error disappears silently.
-
----
-
-### 🔴 Q47. What is the `Temporal` API, and what problems with legacy `Date` does it solve?
+### 🔴 Q40. What is the `Temporal` API, and what problems with legacy `Date` does it solve?
 
 **Answer:**
 `Temporal` is the modern, immutable replacement for JavaScript's broken `Date` object — giving you 1-indexed months, proper timezone and DST handling, and distinct types for instants, calendar dates, wall-clock times, and durations.

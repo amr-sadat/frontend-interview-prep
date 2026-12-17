@@ -2,7 +2,7 @@
 
 > 🔴 Advanced & Tricky Only — Real-World Production Problems
 
-Hands-on, senior-level TypeScript coding and type-design problems drawn from real production frontend applications — typed REST clients, typed routers, typed i18n engines, form controllers, design-system components, TanStack-style table columns, branded domain types, and runtime schema validation. For conceptual TypeScript questions, see [TypeScript.md](TypeScript.md).
+Hands-on, senior-level TypeScript coding and type-design problems drawn from real production frontend applications — typed REST clients, typed routers, typed i18n engines, form controllers, design-system components, TanStack-style table columns, fluent plugin composers, and runtime schema validation. For conceptual TypeScript questions, see [TypeScript.md](TypeScript.md).
 
 ---
 
@@ -16,21 +16,17 @@ Hands-on, senior-level TypeScript coding and type-design problems drawn from rea
 - [🔴 P4 - Backend `snake_case` to frontend `camelCase` API mapper](#-p4-backend-snake_case-to-frontend-camelcase-api-mapper)
 - [🔴 P5 - Mini Zod runtime schema validator with `Infer<S>`](#-p5-mini-zod-runtime-schema-validator-with-infers)
 
-### 🔴 UI Components, Forms & State Modeling (6)
+### 🔴 UI Components, Forms & State Modeling (5)
 
 - [🔴 P6 - Typed nested form controller (`getValue`, `setValue`, `patch`)](#-p6-typed-nested-form-controller-getvalue-setvalue-patch)
 - [🔴 P7 - Polymorphic design-system component (`<Button as="a">`)](#-p7-polymorphic-design-system-component-button-asa)
-- [🔴 P8 - Mutually exclusive component props (`Button`, `Modal`, `IconButton`)](#-p8-mutually-exclusive-component-props-button-modal-iconbutton)
-- [🔴 P9 - Multi-step checkout state machine and exhaustive reducer](#-p9-multi-step-checkout-state-machine-and-exhaustive-reducer)
-- [🔴 P10 - Typed data table column builder (`ColumnDef<Row>`)](#-p10-typed-data-table-column-builder-columndefrow)
-- [🔴 P11 - Typed analytics and event tracker (`track` with optional payloads)](#-p11-typed-analytics-and-event-tracker-track-with-optional-payloads)
+- [🔴 P8 - Multi-step checkout state machine and exhaustive reducer](#-p8-multi-step-checkout-state-machine-and-exhaustive-reducer)
+- [🔴 P9 - Typed data table column builder (`ColumnDef<Row>`)](#-p9-typed-data-table-column-builder-columndefrow)
+- [🔴 P10 - Typed analytics and event tracker (`track` with optional payloads)](#-p10-typed-analytics-and-event-tracker-track-with-optional-payloads)
 
-### 🔴 Domain Safety, SDKs & Production TS Traps (4)
+### 🔴 SDKs & Fluent Architecture (1)
 
-- [🔴 P12 - Domain-safe branded types (`UserId`, `Cents`, `ValidatedEmail`)](#-p12-domain-safe-branded-types-userid-cents-validatedemail)
-- [🔴 P13 - Immutable store, config merger, and union DTOs](#-p13-immutable-store-config-merger-and-union-dtos)
-- [🔴 P14 - Type-safe fluent plugin and middleware composer](#-p14-type-safe-fluent-plugin-and-middleware-composer)
-- [🔴 P15 - Parallel dashboard loader and `Object.keys` security trap](#-p15-parallel-dashboard-loader-and-objectkeys-security-trap)
+- [🔴 P11 - Type-safe fluent plugin and middleware composer](#-p11-type-safe-fluent-plugin-and-middleware-composer)
 
 ---
 
@@ -66,7 +62,7 @@ type RequestOptions<K extends keyof ApiEndpoints & string> = ([
 ] extends [never]
   ? {}
   : { params: Record<PathParamNames<ExtractPath<K>>, string> }) &
-  ("body" extends keyof ApiEndpoints[K] ? { body: ApiEndpoints[K]["body"] } : {}) & {
+  (ApiEndpoints[K] extends { body: infer B } ? { body: B } : {}) & {
     validate: (raw: unknown) => ApiEndpoints[K]["response"];
   };
 
@@ -250,14 +246,16 @@ type DeepCamelCaseKeys<T> = T extends readonly (infer U)[]
   ? DeepCamelCaseKeys<U>[]
   : T extends Date | RegExp | Function
     ? T
-    : T extends Record<string, unknown>
+    : T extends object
       ? {
           [K in keyof T as K extends string ? CamelCase<K> : K]: DeepCamelCaseKeys<T[K]>;
         }
       : T;
 
 function toCamel(str: string): string {
-  return str.toLowerCase().replace(/_([a-z0-9])/g, (_, ch: string) => ch.toUpperCase());
+  return str
+    .toLowerCase()
+    .replace(/_+([a-z0-9]?)/g, (_, ch: string) => ch.toUpperCase());
 }
 
 function camelizeKeys<T>(input: T): DeepCamelCaseKeys<T> {
@@ -285,8 +283,8 @@ const order = camelizeKeys(rawOrder);
 ```
 
 **Why it's tricky & edge cases:**
-- **Order of conditional checks matters:** checking `readonly (infer U)[]` and `Date | RegExp | Function` *before* `Record<string, unknown>` stops arrays and `Date`s from being mapped like plain objects.
-- **Type + runtime parity:** both `CamelCase<S>` and `toCamel()` must lowercase the prefix and handle consecutive/leading underscores consistently so runtime keys always match the static type.
+- **Order of conditional checks matters:** checking `readonly (infer U)[]` and `Date | RegExp | Function` *before* `T extends object` stops arrays and `Date`s from being mapped like plain objects while still recursing cleanly into TypeScript `interface`s (which don't extend `Record<string, unknown>`).
+- **Type + runtime parity:** using `/_+([a-z0-9]?)/g` in `toCamel()` matches `CamelCase<S>` even on consecutive (`foo__bar`), leading (`_foo`), and trailing (`foo_`) underscores so runtime keys always agree with the static type.
 
 ---
 
@@ -326,7 +324,7 @@ const s = {
   number: (): Schema<number> => ({
     _type: undefined as unknown as number,
     parse(input, path = "value") {
-      if (typeof input !== "number" || Number.isNaN(input)) {
+      if (typeof input !== "number" || !Number.isFinite(input)) {
         throw new TypeError(`${path}: expected finite number`);
       }
       return input;
@@ -383,34 +381,36 @@ const validated = CheckoutSchema.parse({ email: "ada@example.com", items: [{ sku
 
 **Answer:**
 ```typescript
-type PlainObj = Record<string, unknown>;
+type NonPlainObj = readonly unknown[] | Date | RegExp | Function;
 type PrevDepth = [never, 0, 1, 2, 3, 4, 5];
 
 type FieldPath<T, Depth extends number = 5> = Depth extends 0
   ? never
   : {
-      [K in keyof T & string]: T[K] extends PlainObj
-        ? T[K] extends readonly unknown[] | Date | Function
+      [K in keyof T & string]: NonNullable<T[K]> extends object
+        ? NonNullable<T[K]> extends NonPlainObj
           ? K
-          : K | `${K}.${FieldPath<T[K], PrevDepth[Depth]>}`
+          : K | `${K}.${FieldPath<NonNullable<T[K]>, PrevDepth[Depth]>}`
         : K;
     }[keyof T & string];
 
 type PathValue<T, P extends string> = P extends `${infer Head}.${infer Rest}`
   ? Head extends keyof T
-    ? PathValue<NonNullable<T[Head]>, Rest>
+    ? undefined extends T[Head]
+      ? PathValue<NonNullable<T[Head]>, Rest> | undefined
+      : PathValue<NonNullable<T[Head]>, Rest>
     : never
   : P extends keyof T
     ? T[P]
     : never;
 
-type DeepPartial<T> = T extends Date | RegExp | Function | readonly unknown[]
+type DeepPartial<T> = T extends NonPlainObj
   ? T
-  : T extends PlainObj
+  : T extends object
     ? { [K in keyof T]?: DeepPartial<T[K]> }
     : T;
 
-class FormController<T extends PlainObj> {
+class FormController<T extends object> {
   private values: T;
   private dirtyFields = new Set<string>();
 
@@ -426,6 +426,7 @@ class FormController<T extends PlainObj> {
     const keys = path.split(".");
     let cur: any = this.values;
     for (let i = 0; i < keys.length - 1; i++) {
+      cur[keys[i]] ??= {};
       cur = cur[keys[i]];
     }
     cur[keys[keys.length - 1]] = value;
@@ -437,7 +438,16 @@ class FormController<T extends PlainObj> {
       for (const [k, v] of Object.entries(src)) {
         if (v === undefined) continue;
         const full = prefix ? `${prefix}.${k}` : k;
-        if (v !== null && typeof v === "object" && !Array.isArray(v) && !(v instanceof Date)) {
+        if (
+          v !== null &&
+          typeof v === "object" &&
+          !Array.isArray(v) &&
+          !(v instanceof Date) &&
+          !(v instanceof RegExp)
+        ) {
+          if (target[k] == null || typeof target[k] !== "object") {
+            target[k] = {};
+          }
           apply(target[k], v, full);
         } else {
           target[k] = v;
@@ -464,8 +474,8 @@ form.patch({ shipping: { city: "Cairo" } }); // ✅ DeepPartial
 ```
 
 **Why it's tricky & edge cases:**
-- **Depth cap (`PrevDepth`):** stops TypeScript from hitting `TS2589: excessively deep` on complex or recursive models.
-- **Skipping `Date`/arrays in `FieldPath` and `DeepPartial`:** prevents `"createdAt.toISOString"` from leaking into valid form field names and keeps arrays cleanly replaceable.
+- **Supporting `interface`s & optional parents:** constraining `T extends object` (excluding `NonPlainObj`) works for both `interface` and `type` models, `PathValue` preserves `| undefined` whenever an intermediate parent is optional, and `patch()` initializes nullish nested targets instead of crashing.
+- **Depth cap (`PrevDepth`) & skipping `Date`/arrays:** stops TypeScript from hitting `TS2589: excessively deep` and prevents `"createdAt.toISOString"` from leaking into valid form field names.
 
 ---
 
@@ -513,53 +523,7 @@ renderButton({ as: "a", label: "Docs", href: "/docs", target: "_blank" }); // �
 
 ---
 
-### 🔴 P8. Mutually exclusive component props (`Button`, `Modal`, `IconButton`)
-
-**Problem:** Enforce three real-world design-system prop constraints at compile time: (1) a link button forbids `onClick`, (2) a confirmation modal requires `onConfirm` whenever `confirmLabel` is provided, and (3) an icon-only button requires `aria-label` for accessibility.
-
-**Answer:**
-```typescript
-// 1. Button: EITHER a navigation link OR an interactive action, never both
-type ActionButtonProps = {
-  label: string;
-  href?: never;
-  external?: never;
-  onClick: () => void;
-};
-type LinkButtonProps = {
-  label: string;
-  href: string;
-  external?: boolean;
-  onClick?: never;
-};
-type SmartButtonProps = ActionButtonProps | LinkButtonProps;
-
-// 2. Modal: `confirmLabel` and `onConfirm` must be provided together (all-or-nothing)
-type ModalConfirmProps =
-  | { confirmLabel: string; onConfirm: () => void }
-  | { confirmLabel?: never; onConfirm?: never };
-
-type ModalProps = { title: string; open: boolean; onClose: () => void } & ModalConfirmProps;
-
-// 3. Accessible IconButton: if there's no visible `label`, `aria-label` becomes mandatory!
-type IconButtonProps = { icon: string; onClick: () => void } & (
-  | { label: string; "aria-label"?: string }
-  | { label?: undefined; "aria-label": string }
-);
-
-const okModal: ModalProps = { title: "Delete?", open: true, onClose: () => {}, confirmLabel: "Delete", onConfirm: () => {} };
-const okIconBtn: IconButtonProps = { icon: "trash", "aria-label": "Delete item", onClick: () => {} };
-// const badModal: ModalProps = { title: "Delete?", open: true, onClose: () => {}, confirmLabel: "Delete" }; // ❌ missing onConfirm!
-// const badIconBtn: IconButtonProps = { icon: "trash", onClick: () => {} }; // ❌ accessibility bug caught at compile time!
-```
-
-**Why it's tricky & edge cases:**
-- **Why `?: never` matters:** omitting `onClick?: never` on `LinkButtonProps` can let callers pass both `href` and `onClick` depending on how props are spread. Explicitly typing forbidden props as `?: never` guarantees mutual exclusion.
-- **Shift-left accessibility:** catching missing `aria-label` on icon-only buttons at compile time beats discovering it later in an audit.
-
----
-
-### 🔴 P9. Multi-step checkout state machine and exhaustive reducer
+### 🔴 P8. Multi-step checkout state machine and exhaustive reducer
 
 **Problem:** Model an e-commerce checkout flow (`cart` → `shipping` → `payment` → `submitting` → `confirmed` | `failed`) so impossible combinations (like showing a confirmation receipt without an `orderId`, or paying without an address) are compile errors — and adding a new step forces every handler to update.
 
@@ -632,7 +596,7 @@ function checkoutReducer(state: CheckoutState, action: CheckoutAction): Checkout
 
 ---
 
-### 🔴 P10. Typed data table column builder (`ColumnDef<Row>`)
+### 🔴 P9. Typed data table column builder (`ColumnDef<Row>`)
 
 **Problem:** Model a real TanStack-Table-style column array (`ColumnDef<Order>[]`) where each column picks an `accessorKey` from `Order` and its `cell(value, row)` renderer automatically infers the **exact type of that single column** (e.g., `number` for `totalCents`, `Date` for `createdAt`) — NOT the union of every field on `Order`!
 
@@ -694,7 +658,7 @@ const orderColumns = defineColumns<OrderRow>([
 
 ---
 
-### 🔴 P11. Typed analytics and event tracker (`track` with optional payloads)
+### 🔴 P10. Typed analytics and event tracker (`track` with optional payloads)
 
 **Problem:** Build a product analytics SDK (`track(event, payload)`) where events with no properties (`"user_logged_out"`) require **1 argument**, while parameterized events (`"purchase_completed"`) strictly enforce their exact property object.
 
@@ -707,11 +671,11 @@ type AnalyticsEvents = {
   session_heartbeat: never;
 };
 
-type TrackArgs<Events, K extends keyof Events> = [Events[K]] extends [never]
-  ? [event: K]
-  : [Events[K]] extends [void]
-    ? [event: K]
-    : [event: K, properties: Events[K]];
+type PayloadArgs<Payload> = [Payload] extends [never]
+  ? []
+  : [Payload] extends [void]
+    ? []
+    : [properties: Payload];
 
 class AnalyticsTracker<Events extends Record<string, unknown>> {
   private subscribers = new Map<keyof Events, Set<Function>>();
@@ -726,8 +690,8 @@ class AnalyticsTracker<Events extends Record<string, unknown>> {
     return () => set.delete(handler);
   }
 
-  track<K extends keyof Events>(...args: TrackArgs<Events, K>): void {
-    const [event, properties] = args;
+  track<K extends keyof Events>(event: K, ...args: PayloadArgs<Events[K]>): void {
+    const [properties] = args;
     for (const fn of [...(this.subscribers.get(event) ?? [])]) {
       fn(properties);
     }
@@ -742,125 +706,14 @@ analytics.track("session_heartbeat"); // ✅
 ```
 
 **Why it's tricky & edge cases:**
-- **Preventing `never` distribution:** `[Events[K]] extends [never]` must be wrapped in tuples — naked `Events[K] extends never` evaluates to `never` instead of `[event: K]`.
-- **Single schema prevents analytics drift:** adding or renaming a property in `AnalyticsEvents` immediately flags every outdated `track(...)` call across the entire codebase.
+- **Keeping `event: K` as the first parameter:** putting `K` inside a conditional rest tuple (`...args: TrackArgs<Events, K>`) blocks TypeScript from inferring `K` cleanly. Separating `event: K` lets TS infer `K` immediately and then resolve `PayloadArgs<Events[K]>`.
+- **Preventing `never` distribution:** `[Payload] extends [never]` must be wrapped in tuples — naked `Payload extends never` evaluates to `never` instead of `[]`.
 
 ---
 
-### 🔴 P12. Domain-safe branded types (`UserId`, `Cents`, `ValidatedEmail`)
+### 🔴 P11. Type-safe fluent plugin and middleware composer
 
-**Problem:** Prevent real-world production bugs — like passing a `ProductId` into `deleteUser(id)` or accidentally adding `Dollars` to `Cents` — using zero-runtime-overhead branded types and validated smart constructors.
-
-**Answer:**
-```typescript
-declare const brand: unique symbol;
-type Brand<T, Tag extends string> = T & { readonly [brand]: Tag };
-
-type UserId = Brand<string, "UserId">;
-type OrderId = Brand<string, "OrderId">;
-type Cents = Brand<number, "Cents">;
-type ValidatedEmail = Brand<string, "ValidatedEmail">;
-
-// Smart constructors validate once at the system boundary
-function parseEmail(raw: string): ValidatedEmail {
-  const normalized = raw.trim().toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized)) {
-    throw new Error(`Invalid email: ${raw}`);
-  }
-  return normalized as ValidatedEmail;
-}
-
-function toCents(dollars: number): Cents {
-  return Math.round(dollars * 100) as Cents;
-}
-
-function addCents(a: Cents, b: Cents): Cents {
-  return (a + b) as Cents;
-}
-
-function sendReceipt(userId: UserId, email: ValidatedEmail, total: Cents): void {
-  console.log({ userId, email, total });
-}
-
-const userId = "usr_101" as UserId;
-const orderId = "ord_999" as OrderId;
-const email = parseEmail("Ada@Example.com");
-const total = addCents(toCents(19.99), toCents(5));
-
-sendReceipt(userId, email, total); // ✅
-// sendReceipt(orderId, email, total); // ❌ Error: OrderId is not assignable to UserId!
-// sendReceipt(userId, "unvalidated", total); // ❌ Error: raw string rejected!
-// sendReceipt(userId, email, 24.99); // ❌ Error: raw dollars number rejected!
-```
-
-**Why it's tricky & edge cases:**
-- **Zero runtime cost:** `unique symbol` brands disappear completely after compilation — at runtime, `Cents` is still a plain `number` and `UserId` is a plain `string`.
-- **Why `unique symbol` beats `{ _brand: "UserId" }`:** string-keyed brands show fake `_brand` properties in IDE autocomplete and can collide with real API fields.
-
----
-
-### 🔴 P13. Immutable store, config merger, and union DTOs
-
-**Problem:** Solve three real architecture tasks using advanced mapped & conditional types: (1) deeply freeze a nested store state without breaking `Date`/functions (`DeepReadonly`), (2) safely merge default + environment config objects (`DeepMerge`), and (3) strip server-generated fields (`id`, `createdAt`) from a discriminated-union `PaymentMethod` without collapsing its variants (`DistributiveOmit`).
-
-**Answer:**
-```typescript
-type Builtin = string | number | boolean | bigint | symbol | undefined | null | Function | Date | RegExp;
-type PlainObj = Record<string, unknown>;
-
-// 1. DeepReadonly preserving functions, Dates, and tuple lengths
-type DeepReadonly<T> = T extends Builtin
-  ? T
-  : { readonly [K in keyof T]: DeepReadonly<T[K]> };
-
-// 2. DeepMerge: recurses ONLY when both A[K] and B[K] are plain objects
-type IsPlainObj<T> = T extends PlainObj
-  ? T extends readonly unknown[] | Function | Date | RegExp
-    ? false
-    : true
-  : false;
-
-type DeepMerge<A, B> = {
-  [K in keyof A | keyof B]: K extends keyof B
-    ? K extends keyof A
-      ? IsPlainObj<A[K]> extends true
-        ? IsPlainObj<B[K]> extends true
-          ? DeepMerge<A[K], B[K]>
-          : B[K]
-        : B[K]
-      : B[K]
-    : K extends keyof A
-      ? A[K]
-      : never;
-};
-
-// 3. DistributiveOmit: built-in Omit destroys discriminated unions!
-type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
-
-type PaymentMethod =
-  | { id: string; createdAt: Date; type: "card"; last4: string }
-  | { id: string; createdAt: Date; type: "bank_transfer"; iban: string };
-
-type CreatePaymentInput = DistributiveOmit<PaymentMethod, "id" | "createdAt">;
-// { type: "card"; last4: string } | { type: "bank_transfer"; iban: string }
-// (Built-in Omit<PaymentMethod, "id" | "createdAt"> would have wiped out `last4` and `iban`!)
-
-type ProdConfig = DeepMerge<
-  { api: { host: string; timeoutMs: number }; features: string[] },
-  { api: { timeoutMs: number; retries: number }; features: string[] }
->;
-// { api: { host: string; timeoutMs: number; retries: number }; features: string[] }
-```
-
-**Why it's tricky & edge cases:**
-- **Why built-in `Omit` breaks `PaymentMethod`:** `keyof (A | B)` only keeps keys common to *every* variant (`id`, `createdAt`, `type`), silently deleting `last4` and `iban`. Wrapping in `T extends unknown ? Omit<T, K> : never` distributes `Omit` across each variant individually.
-- **Homomorphic mapping in `DeepReadonly`:** `{ readonly [K in keyof T]: ... }` automatically preserves tuple shapes (`[string, number]` → `readonly [string, number]`) without needing a separate array branch.
-
----
-
-### 🔴 P14. Type-safe fluent plugin and middleware composer
-
-**Problem:** Build a fluent server/frontend SDK builder (`.use(authPlugin).use(loggerPlugin).handle(ctx => ...)`) where each `.use()` call merges the plugin's contributed properties into `ctx`, catches duplicate key collisions at compile time, and gives `.handle()` full autocomplete.
+**Problem:** Build a fluent server/frontend SDK builder (`.use(authPlugin).use(loggerPlugin).run(ctx => ...)`) where each `.use()` call merges the plugin's contributed properties into `ctx`, catches duplicate key collisions at compile time, and gives `.run()` full autocomplete.
 
 **Answer:**
 ```typescript
@@ -870,16 +723,16 @@ type Plugin<ExistingCtx, AddedCtx extends Record<string, unknown>> = (
   ctx: ExistingCtx,
 ) => AddedCtx;
 
-// Reject any plugin whose keys already exist on ExistingCtx
-type NoKeyCollision<ExistingCtx, AddedCtx> = keyof AddedCtx & keyof ExistingCtx extends never
-  ? AddedCtx
-  : never;
+type CollisionCheck<ExistingCtx, AddedCtx> = [keyof AddedCtx & keyof ExistingCtx] extends [never]
+  ? []
+  : [collision: `Duplicate context key: ${Extract<keyof AddedCtx & keyof ExistingCtx, string>}`];
 
 class AppPipeline<Ctx extends Record<string, unknown> = {}> {
   private plugins: Array<(ctx: any) => Record<string, unknown>> = [];
 
   use<Added extends Record<string, unknown>>(
-    plugin: Plugin<Ctx, NoKeyCollision<Ctx, Added>>,
+    plugin: Plugin<Ctx, Added>,
+    ..._check: CollisionCheck<Ctx, Added>
   ): AppPipeline<Prettify<Ctx & Added>> {
     this.plugins.push(plugin);
     return this as unknown as AppPipeline<Prettify<Ctx & Added>>;
@@ -900,74 +753,11 @@ const response = new AppPipeline()
     // Previous plugin's `ctx.user` is already typed here!
     log: (msg: string) => `[${ctx.user.id}] ${msg}`,
   }))
+  // .use(() => ({ user: "overwrite" })) // ❌ Compile error: Duplicate context key: user
   .run((ctx) => ctx.log(`Logged in as ${ctx.user.role}`));
 // response is inferred as `string`!
 ```
 
 **Why it's tricky & edge cases:**
+- **Keeping `Added` inferable in `.use()`:** wrapping `Added` inside a conditional type on the `plugin` parameter itself (`Plugin<Ctx, NoKeyCollision<Ctx, Added>>`) breaks generic inference. Keeping `plugin: Plugin<Ctx, Added>` clean lets TS infer `Added` and contextually type `ctx`, while the trailing `..._check: CollisionCheck<Ctx, Added>` rest tuple enforces no key collisions.
 - **Context flows step-by-step:** plugin #2 receives `ctx` already typed with plugin #1's `user`, and `.run()` receives the merged `Prettify<Ctx & Added>` of all plugins.
-- **Catching key collisions:** `keyof AddedCtx & keyof ExistingCtx extends never` prevents two plugins from silently overwriting each other's `ctx.user` with incompatible types.
-
----
-
-### 🔴 P15. Parallel dashboard loader and `Object.keys` security trap
-
-**Problem:** Solve three daily senior TypeScript challenges in one dashboard module: (1) preserve exact heterogeneous tuple types in a custom `promiseAll`, (2) write a zero-`any` `pick(user, ["id", "email"])` + `.filter()` type guard, and (3) explain why blindly casting `Object.keys(publicUser)` can leak sensitive fields like `passwordHash` at runtime.
-
-**Answer:**
-```typescript
-// 1. Tuple-preserving promiseAll (uses TS 5.0+ `<const T>` so literals don't widen to array unions)
-function promiseAll<const T extends readonly unknown[]>(
-  values: T,
-): Promise<{ -readonly [K in keyof T]: Awaited<T[K]> }> {
-  return Promise.all(values) as Promise<{ -readonly [K in keyof T]: Awaited<T[K]> }>;
-}
-
-async function loadDashboard(
-  fetchProfile: () => Promise<{ id: string; name: string }>,
-  fetchUnreadCount: () => Promise<number>,
-) {
-  const [profile, unreadCount, defaultTheme] = await promiseAll([
-    fetchProfile(),
-    fetchUnreadCount(),
-    "dark",
-  ]);
-  // profile: { id: string; name: string }, unreadCount: number, defaultTheme: "dark"
-  return { profile, unreadCount, defaultTheme };
-}
-
-// 2. Type-safe runtime `pick` (explicit allow-list prevents leaking extra DB columns!)
-function pick<T extends object, const K extends keyof T>(
-  obj: T,
-  keys: readonly K[],
-): Pick<T, K> {
-  const out = {} as Pick<T, K>;
-  for (const key of keys) {
-    if (key in obj) out[key] = obj[key];
-  }
-  return out;
-}
-
-// 3. Reusable type-guard predicate for .filter()
-function isPresent<T>(value: T): value is NonNullable<T> {
-  return value !== null && value !== undefined;
-}
-const activeEmails = ["ada@example.com", null, "grace@example.com"].filter(isPresent); // string[]
-
-// 4. Why Object.keys(publicUser) returns `string[]` — and the real security risk!
-interface PublicUser {
-  id: string;
-  email: string;
-}
-const dbRow = { id: "u_1", email: "ada@example.com", passwordHash: "$2b$10$secret" };
-const publicUser: PublicUser = dbRow; // ✅ Valid structural subtype in TypeScript!
-
-// ❌ Dangerous: Object.keys(publicUser) returns ["id", "email", "passwordHash"] at runtime!
-// Casting `Object.keys(publicUser) as (keyof PublicUser)[]` hides the extra `passwordHash` key!
-// ✅ Safe: explicitly allow-list with `pick(publicUser, ["id", "email"])` before serializing.
-const safeResponse = pick(publicUser, ["id", "email"]);
-```
-
-**Why it's tricky & edge cases:**
-- **Structural typing + `Object.keys` security leak:** TypeScript intentionally types `Object.keys(obj)` as `string[]` because structural subtypes can carry extra runtime keys (like `passwordHash` or internal DB fields). Using an explicit allow-list (`pick`) is both type-safe and security-safe.
-- **Why `<const T>` + `-readonly` in `promiseAll`:** `<const T>` keeps `[Promise<Profile>, Promise<number>, "dark"]` as a tuple instead of widening to an array union, while `-readonly` returns a normal mutable tuple.

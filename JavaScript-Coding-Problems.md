@@ -25,12 +25,10 @@ Hands-on, senior-level JavaScript coding problems drawn from real production fro
 - [🔴 P10 - Virtual list window calculator (100k variable-height rows)](#-p10-virtual-list-window-calculator-100k-variable-height-rows)
 - [🔴 P11 - Reactive store with derived selectors and microtask batching](#-p11-reactive-store-with-derived-selectors-and-microtask-batching)
 
-### 🔴 Browser, Real-Time & Micro-Frontends (4)
+### 🔴 Browser, Real-Time & Micro-Frontends (2)
 
-- [🔴 P12 - Cross-tab leader election and state sync (`BroadcastChannel`)](#-p12-cross-tab-leader-election-and-state-sync-broadcastchannel)
-- [🔴 P13 - Auto-reconnecting WebSocket client with heartbeat and buffering](#-p13-auto-reconnecting-websocket-client-with-heartbeat-and-buffering)
-- [🔴 P14 - Micro-frontend event bus (error isolation + sticky replay)](#-p14-micro-frontend-event-bus-error-isolation--sticky-replay)
-- [🔴 P15 - Safe nested form/i18n helper (prototype-pollution guard)](#-p15-safe-nested-formi18n-helper-prototype-pollution-guard)
+- [🔴 P12 - Auto-reconnecting WebSocket client with heartbeat and buffering](#-p12-auto-reconnecting-websocket-client-with-heartbeat-and-buffering)
+- [🔴 P13 - Safe nested form/i18n helper (prototype-pollution guard)](#-p13-safe-nested-formi18n-helper-prototype-pollution-guard)
 
 ---
 
@@ -67,12 +65,16 @@ function createAuthFetch({ getToken, refreshToken, onLogout }) {
       return fetch(url, { ...options, headers });
     };
 
-    const res = await send(getToken());
+    const usedToken = getToken();
+    const res = await send(usedToken);
     if (res.status !== 401 || options._retried) {
       return res; // prevent infinite loop if the retried request also returns 401
     }
 
-    const newToken = await ensureFreshToken();
+    // Only refresh if another request hasn't already rotated the token
+    if (getToken() === usedToken) {
+      await ensureFreshToken();
+    }
     return authFetch(url, { ...options, _retried: true, headers: options.headers });
   };
 }
@@ -188,6 +190,7 @@ class SwrCache {
   #maxEntries;
   #cache = new Map(); // key -> { value, staleAt, expiresAt } (Map keeps LRU order)
   #inflight = new Map(); // key -> Promise
+  #versions = new Map(); // key -> number (guards against stale writes after invalidate)
 
   constructor({ maxEntries = 100 } = {}) {
     this.#maxEntries = maxEntries;
@@ -220,14 +223,20 @@ class SwrCache {
   #revalidate(key, fetcher, opts) {
     if (this.#inflight.has(key)) return this.#inflight.get(key);
 
+    const version = this.#versions.get(key) ?? 0;
     const promise = Promise.resolve()
       .then(() => fetcher())
       .then((data) => {
-        this.#setEntry(key, data, opts);
+        // Don't repopulate cache if `invalidate(key)` ran while this request was in flight
+        if ((this.#versions.get(key) ?? 0) === version) {
+          this.#setEntry(key, data, opts);
+        }
         return data;
       })
       .finally(() => {
-        this.#inflight.delete(key); // always clear on both resolve and reject
+        if (this.#inflight.get(key) === promise) {
+          this.#inflight.delete(key); // always clear on both resolve and reject
+        }
       });
 
     this.#inflight.set(key, promise);
@@ -252,7 +261,9 @@ class SwrCache {
   }
 
   invalidate(key) {
+    this.#versions.set(key, (this.#versions.get(key) ?? 0) + 1);
     this.#cache.delete(key);
+    this.#inflight.delete(key);
   }
 }
 
@@ -270,10 +281,28 @@ const loadUser = (id) => store.query(`user:${id}`, () => fetch(`/api/users/${id}
 
 ### 🔴 P4. Bulk file upload manager (concurrency pool + retry + progress)
 
-**Problem:** Upload an array of files with at most `concurrency` uploads active at once, per-file exponential backoff + jitter on transient failures (`429`/`5xx`), live aggregate progress reporting, and individual or cancel-all support.
+**Problem:** Upload an array of files with at most `concurrency` uploads active at once, per-file exponential backoff + jitter on transient failures (`429`/`5xx`), live aggregate progress reporting, and cancel-all support via `AbortSignal`.
 
 **Answer:**
 ```javascript
+function sleep(ms, signal) {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new DOMException("Upload cancelled", "AbortError"));
+      return;
+    }
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(new DOMException("Upload cancelled", "AbortError"));
+    };
+    const timer = setTimeout(() => {
+      signal?.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    signal?.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
 async function uploadFiles(
   files,
   uploadOne,
@@ -286,7 +315,8 @@ async function uploadFiles(
 
   function reportProgress() {
     const loaded = bytesLoaded.reduce((sum, n) => sum + n, 0);
-    onProgress?.({ loaded, total: totalBytes, percent: Math.round((loaded / totalBytes) * 100) });
+    const percent = totalBytes ? Math.round((loaded / totalBytes) * 100) : 100;
+    onProgress?.({ loaded, total: totalBytes, percent });
   }
 
   async function uploadWithRetry(file, idx) {
@@ -306,7 +336,7 @@ async function uploadFiles(
 
         bytesLoaded[idx] = 0; // reset failed attempt's progress before retrying
         const delay = Math.min(8_000, 300 * 2 ** attempt) * (0.5 + Math.random() * 0.5);
-        await new Promise((res) => setTimeout(res, delay));
+        await sleep(delay, signal);
       }
     }
   }
@@ -327,6 +357,17 @@ async function uploadFiles(
 
   const workerCount = Math.min(concurrency, files.length);
   await Promise.all(Array.from({ length: workerCount }, worker));
+
+  // Fill any unclaimed slots after cancellation so `results` has no sparse holes
+  for (let i = 0; i < files.length; i++) {
+    if (!results[i]) {
+      results[i] = {
+        status: "rejected",
+        file: files[i].name,
+        reason: new DOMException("Upload cancelled", "AbortError"),
+      };
+    }
+  }
   return results;
 }
 ```
@@ -389,37 +430,61 @@ class ResilientClient {
     }
   }
 
+  #sleep(ms, signal) {
+    return new Promise((resolve, reject) => {
+      if (signal?.aborted) {
+        reject(signal.reason ?? new DOMException("Aborted", "AbortError"));
+        return;
+      }
+      const onAbort = () => {
+        clearTimeout(timer);
+        reject(signal.reason ?? new DOMException("Aborted", "AbortError"));
+      };
+      const timer = setTimeout(() => {
+        signal?.removeEventListener("abort", onAbort);
+        resolve();
+      }, ms);
+      signal?.addEventListener("abort", onAbort, { once: true });
+    });
+  }
+
   async request(url, options = {}) {
     if (!this.#canExecute()) {
       throw new Error("Circuit breaker is OPEN — failing fast");
     }
+    const isHalfOpenProbe = this.#state === "HALF_OPEN";
 
     let lastErr;
-    for (let attempt = 0; attempt <= this.retries; attempt++) {
-      const timeoutSignal = AbortSignal.timeout(this.timeoutMs);
-      const signal = options.signal
-        ? AbortSignal.any([options.signal, timeoutSignal])
-        : timeoutSignal;
+    try {
+      for (let attempt = 0; attempt <= this.retries; attempt++) {
+        const timeoutSignal = AbortSignal.timeout(this.timeoutMs);
+        const signal = options.signal
+          ? AbortSignal.any([options.signal, timeoutSignal])
+          : timeoutSignal;
 
-      try {
-        const res = await fetch(url, { ...options, signal });
-        if (res.status >= 500 || res.status === 429) {
-          throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
-        }
-        this.#recordSuccess(); // 2xx and 4xx mean the service is reachable
-        return res;
-      } catch (err) {
-        lastErr = err;
-        if (options.signal?.aborted) throw err; // caller cancelled — don't trip breaker
-        if (attempt < this.retries) {
-          const wait = 200 * 2 ** attempt * (0.5 + Math.random() * 0.5);
-          await new Promise((r) => setTimeout(r, wait));
+        try {
+          const res = await fetch(url, { ...options, signal });
+          if (res.status >= 500 || res.status === 429) {
+            throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
+          }
+          this.#recordSuccess(); // 2xx and 4xx mean the service is reachable
+          return res;
+        } catch (err) {
+          lastErr = err;
+          if (options.signal?.aborted) throw err; // caller cancelled — don't trip breaker
+          if (attempt < this.retries) {
+            const wait = 200 * 2 ** attempt * (0.5 + Math.random() * 0.5);
+            await this.#sleep(wait, options.signal);
+          }
         }
       }
-    }
 
-    this.#recordFailure();
-    throw lastErr;
+      this.#recordFailure();
+      throw lastErr;
+    } finally {
+      // Always release HALF_OPEN probe lock (even on caller abort) to prevent deadlock
+      if (isHalfOpenProbe) this.#halfOpenProbeInFlight = false;
+    }
   }
 }
 ```
@@ -437,10 +502,13 @@ class ResilientClient {
 
 **Answer:**
 ```javascript
+const RETRYABLE_4XX = new Set([401, 403, 408, 409, 429]);
+
 class OfflineMutationQueue {
   #storageKey;
   #syncFn;
   #flushing = false;
+  #inFlightId = null;
 
   constructor(storageKey, syncFn) {
     this.#storageKey = storageKey;
@@ -463,9 +531,11 @@ class OfflineMutationQueue {
     const queue = this.#load();
     const idempotencyKey = crypto.randomUUID();
 
-    // Coalesce consecutive UPDATE mutations for the same entity (keep only latest payload)
+    // Coalesce unsent UPDATE mutations for the same entity (never mutate the in-flight item!)
     if (type === "UPDATE") {
-      const existingIdx = queue.findIndex((m) => m.entityId === entityId && m.type === "UPDATE");
+      const existingIdx = queue.findIndex(
+        (m) => m.entityId === entityId && m.type === "UPDATE" && m.idempotencyKey !== this.#inFlightId
+      );
       if (existingIdx !== -1) {
         queue[existingIdx] = {
           ...queue[existingIdx],
@@ -477,11 +547,13 @@ class OfflineMutationQueue {
       }
     }
 
-    // If entity is deleted while its CREATE is still unsent, drop both!
+    // If entity is deleted while its CREATE is still unsent (and not in flight), drop both!
     if (type === "DELETE") {
-      const createIdx = queue.findIndex((m) => m.entityId === entityId && m.type === "CREATE");
+      const createIdx = queue.findIndex(
+        (m) => m.entityId === entityId && m.type === "CREATE" && m.idempotencyKey !== this.#inFlightId
+      );
       if (createIdx !== -1) {
-        const cleaned = queue.filter((m) => m.entityId !== entityId);
+        const cleaned = queue.filter((m) => m.entityId !== entityId || m.idempotencyKey === this.#inFlightId);
         this.#save(cleaned);
         return;
       }
@@ -501,20 +573,22 @@ class OfflineMutationQueue {
         if (queue.length === 0) break;
 
         const next = queue[0];
+        this.#inFlightId = next.idempotencyKey;
         try {
           await this.#syncFn(next); // server uses `next.idempotencyKey` to prevent duplicate writes
-          const latest = this.#load();
-          latest.shift(); // remove ONLY after server confirms success
-          this.#save(latest);
+          // Remove ONLY the confirmed item by idempotencyKey
+          this.#save(this.#load().filter((m) => m.idempotencyKey !== next.idempotencyKey));
         } catch (err) {
-          if (err?.status >= 400 && err?.status < 500 && err?.status !== 409) {
-            // Permanent client error: quarantine/drop so it doesn't poison the head of the queue
-            const latest = this.#load();
-            latest.shift();
-            this.#save(latest);
+          const isPermanentClientError =
+            err?.status >= 400 && err?.status < 500 && !RETRYABLE_4XX.has(err.status);
+          if (isPermanentClientError) {
+            // Permanent validation/bad-request error: quarantine/drop so it doesn't poison the queue
+            this.#save(this.#load().filter((m) => m.idempotencyKey !== next.idempotencyKey));
           } else {
-            break; // network/5xx/conflict: stop to preserve strict FIFO order
+            break; // network/5xx/auth/rate-limit/conflict: stop to preserve strict FIFO order
           }
+        } finally {
+          this.#inFlightId = null;
         }
       }
     } finally {
@@ -541,6 +615,11 @@ function cloneSnapshot(value, seen = new WeakMap()) {
   if (value === null || typeof value !== "object") return value;
   if (seen.has(value)) return seen.get(value);
   if (value instanceof Date) return new Date(value.getTime());
+  if (value instanceof RegExp) {
+    const re = new RegExp(value.source, value.flags);
+    re.lastIndex = value.lastIndex;
+    return re;
+  }
   if (value instanceof Map) {
     const out = new Map();
     seen.set(value, out);
@@ -555,7 +634,14 @@ function cloneSnapshot(value, seen = new WeakMap()) {
   }
   const out = Array.isArray(value) ? [] : Object.create(Object.getPrototypeOf(value));
   seen.set(value, out);
-  for (const key of Reflect.ownKeys(value)) out[key] = cloneSnapshot(value[key], seen);
+  for (const key of Reflect.ownKeys(value)) {
+    const desc = Object.getOwnPropertyDescriptor(value, key);
+    if (desc.get || desc.set) {
+      Object.defineProperty(out, key, desc); // preserve accessors without invoking getters
+    } else {
+      Object.defineProperty(out, key, { ...desc, value: cloneSnapshot(desc.value, seen) });
+    }
+  }
   return out;
 }
 
@@ -628,6 +714,7 @@ function deepEqual(a, b, seen = new Map()) {
   if (Object.is(a, b)) return true; // handles NaN === NaN and identical refs
   if (a === null || b === null || typeof a !== "object" || typeof b !== "object") return false;
   if (Array.isArray(a) !== Array.isArray(b)) return false;
+  if ((a instanceof Date) !== (b instanceof Date)) return false;
   if (a instanceof Date && b instanceof Date) return Object.is(a.getTime(), b.getTime());
 
   if (seen.get(a)?.has(b)) return true;
@@ -641,8 +728,10 @@ function deepEqual(a, b, seen = new Map()) {
   return keysA.every((k) => Object.hasOwn(b, k) && deepEqual(a[k], b[k], seen));
 }
 
-function getPatchDiff(initial, current) {
-  if (deepEqual(initial, current)) return null; // form is clean
+const UNCHANGED = Symbol("UNCHANGED");
+
+function computePatch(initial, current) {
+  if (deepEqual(initial, current)) return UNCHANGED;
 
   // Arrays and built-ins are replaced wholesale in JSON Merge Patch
   if (
@@ -663,12 +752,17 @@ function getPatchDiff(initial, current) {
     } else if (!Object.hasOwn(initial, key)) {
       patch[key] = current[key];
     } else {
-      const childDiff = getPatchDiff(initial[key], current[key]);
-      if (childDiff !== null) patch[key] = childDiff;
+      const childDiff = computePatch(initial[key], current[key]);
+      if (childDiff !== UNCHANGED) patch[key] = childDiff;
     }
   }
 
-  return Object.keys(patch).length > 0 ? patch : null;
+  return Object.keys(patch).length > 0 ? patch : UNCHANGED;
+}
+
+function getPatchDiff(initial, current) {
+  const diff = computePatch(initial, current);
+  return diff === UNCHANGED ? null : diff; // null at top level means form is clean
 }
 
 const saved = { name: "Ada", address: { city: "London", zip: "E1" }, tags: ["vip"] };
@@ -702,6 +796,10 @@ class AnalyticsDispatcher {
   #tokens;
   #lastRefill = Date.now();
 
+  #onVisibilityChange = () => {
+    if (document.visibilityState === "hidden") this.flush({ useBeacon: true });
+  };
+
   constructor(endpoint, { batchSize = 10, flushIntervalMs = 5_000, burst = 20, ratePerSec = 5 } = {}) {
     this.#endpoint = endpoint;
     this.#batchSize = batchSize;
@@ -712,9 +810,7 @@ class AnalyticsDispatcher {
 
     // `visibilitychange` is much more reliable than `unload`/`beforeunload` on mobile & bfcache
     if (typeof document !== "undefined") {
-      document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "hidden") this.flush({ useBeacon: true });
-      });
+      document.addEventListener("visibilitychange", this.#onVisibilityChange);
     }
   }
 
@@ -752,8 +848,8 @@ class AnalyticsDispatcher {
 
     if (useBeacon && typeof navigator !== "undefined" && navigator.sendBeacon) {
       const blob = new Blob([body], { type: "application/json" });
-      navigator.sendBeacon(this.#endpoint, blob);
-      return;
+      if (navigator.sendBeacon(this.#endpoint, blob)) return;
+      // sendBeacon returned false (e.g., payload > 64KB quota) — fall through to keepalive fetch
     }
 
     try {
@@ -768,6 +864,16 @@ class AnalyticsDispatcher {
       // Re-queue failed batch at the front (capped so offline errors don't leak memory)
       this.#queue.unshift(...batch);
       if (this.#queue.length > 500) this.#queue.length = 500;
+    }
+  }
+
+  destroy() {
+    if (this.#timer) {
+      clearTimeout(this.#timer);
+      this.#timer = null;
+    }
+    if (typeof document !== "undefined") {
+      document.removeEventListener("visibilitychange", this.#onVisibilityChange);
     }
   }
 }
@@ -826,12 +932,19 @@ class VirtualListEngine {
   getVisibleRange(scrollTop, viewportHeight, overscan = 3) {
     const count = this.#heights.length;
     if (count === 0) {
-      return { startIndex: 0, endIndex: -1, offsetTop: 0, totalHeight: 0 };
+      return { startIndex: 0, endIndex: -1, offsetTop: 0, bottomSpacerHeight: 0, totalHeight: 0 };
     }
 
-    const clampedScroll = Math.max(0, Math.min(scrollTop, this.#offsets[count]));
+    const totalHeight = this.#offsets[count];
+    const clampedScroll = Math.max(0, Math.min(scrollTop, totalHeight));
+    const viewportBottom = clampedScroll + viewportHeight;
+
     const firstVisible = this.#findIndexAtOffset(clampedScroll);
-    const lastVisible = this.#findIndexAtOffset(clampedScroll + viewportHeight);
+    let lastVisible = this.#findIndexAtOffset(viewportBottom);
+    // Avoid off-by-one when viewportBottom lands exactly on a row's top edge
+    if (lastVisible > firstVisible && this.#offsets[lastVisible] >= viewportBottom) {
+      lastVisible--;
+    }
 
     const startIndex = Math.max(0, firstVisible - overscan);
     const endIndex = Math.min(count - 1, lastVisible + overscan);
@@ -839,8 +952,9 @@ class VirtualListEngine {
     return {
       startIndex,
       endIndex,
-      offsetTop: this.#offsets[startIndex], // apply as transform: translateY(offsetTop)
-      totalHeight: this.#offsets[count],
+      offsetTop: this.#offsets[startIndex], // top spacer height / translateY(offsetTop)
+      bottomSpacerHeight: totalHeight - this.#offsets[endIndex + 1],
+      totalHeight,
     };
   }
 }
@@ -870,6 +984,7 @@ function createStore(initialState) {
   function notifyAll() {
     flushScheduled = false;
     for (const sub of [...listeners]) {
+      if (!listeners.has(sub)) continue; // skip if unsubscribed by an earlier listener
       const nextSlice = sub.selector(state);
       if (!sub.equalityFn(sub.lastSlice, nextSlice)) {
         sub.lastSlice = nextSlice;
@@ -883,9 +998,8 @@ function createStore(initialState) {
 
     setState(updater) {
       const partial = typeof updater === "function" ? updater(state) : updater;
-      const next = { ...state, ...partial };
-      if (Object.is(next, state)) return;
-      state = next;
+      if (partial == null || Object.is(partial, state)) return;
+      state = { ...state, ...partial };
 
       // Batch synchronous updates into a single microtask notification
       if (!flushScheduled) {
@@ -932,110 +1046,7 @@ const unsubscribe = cartStore.subscribe(selectSubtotal, (sub) => console.log("Su
 
 ---
 
-### 🔴 P12. Cross-tab leader election and state sync (`BroadcastChannel`)
-
-**Problem:** Sync critical state (like logout or shopping cart changes) across all open browser tabs, and elect a **single leader tab** to own a shared WebSocket/polling loop — automatically failing over to another tab when the leader closes.
-
-**Answer:**
-```javascript
-class CrossTabCoordinator {
-  #tabId = crypto.randomUUID();
-  #channel;
-  #isLeader = false;
-  #leaderId = null;
-  #lastLeaderPing = 0;
-  #heartbeatTimer = null;
-  #watchdogTimer = null;
-
-  constructor(channelName, { onLeaderChange, onStateSync } = {}) {
-    this.onLeaderChange = onLeaderChange;
-    this.onStateSync = onStateSync;
-    this.#channel = new BroadcastChannel(channelName);
-    this.#channel.onmessage = ({ data }) => this.#handleMessage(data);
-
-    // Release leadership cleanly when tab closes
-    window.addEventListener("pagehide", () => {
-      if (this.#isLeader) this.#channel.postMessage({ type: "LEADER_RESIGN", tabId: this.#tabId });
-      this.destroy();
-    });
-
-    this.#startElection();
-  }
-
-  #setLeader(isLeader, leaderId) {
-    const changed = this.#isLeader !== isLeader;
-    this.#isLeader = isLeader;
-    this.#leaderId = leaderId;
-    if (changed) this.onLeaderChange?.(isLeader);
-  }
-
-  #startElection() {
-    this.#lastLeaderPing = Date.now();
-    this.#channel.postMessage({ type: "ELECTION_CLAIM", tabId: this.#tabId });
-
-    // If no higher-priority leader responds within 300ms, assume leadership
-    setTimeout(() => {
-      if (!this.#leaderId) this.#becomeLeader();
-    }, 300);
-
-    // Watchdog: detect crashed/frozen leader tabs that never fired pagehide
-    this.#watchdogTimer = setInterval(() => {
-      if (!this.#isLeader && Date.now() - this.#lastLeaderPing > 4_000) {
-        this.#leaderId = null;
-        this.#becomeLeader();
-      }
-    }, 1_500);
-  }
-
-  #becomeLeader() {
-    this.#setLeader(true, this.#tabId);
-    this.#channel.postMessage({ type: "LEADER_HEARTBEAT", tabId: this.#tabId });
-    clearInterval(this.#heartbeatTimer);
-    this.#heartbeatTimer = setInterval(() => {
-      this.#channel.postMessage({ type: "LEADER_HEARTBEAT", tabId: this.#tabId });
-    }, 1_500);
-  }
-
-  #handleMessage(msg) {
-    if (msg.type === "STATE_SYNC") {
-      this.onStateSync?.(msg.payload);
-      return;
-    }
-    if (msg.type === "LEADER_HEARTBEAT") {
-      this.#lastLeaderPing = Date.now();
-      // Split-brain tie-breaker: lexicographically smaller tabId wins deterministically
-      if (this.#isLeader && msg.tabId < this.#tabId) {
-        clearInterval(this.#heartbeatTimer);
-        this.#setLeader(false, msg.tabId);
-      } else if (!this.#isLeader) {
-        this.#setLeader(false, msg.tabId);
-      }
-    } else if (msg.type === "LEADER_RESIGN" && msg.tabId === this.#leaderId) {
-      this.#leaderId = null;
-      this.#startElection();
-    }
-  }
-
-  broadcastState(payload) {
-    this.#channel.postMessage({ type: "STATE_SYNC", payload });
-  }
-
-  destroy() {
-    clearInterval(this.#heartbeatTimer);
-    clearInterval(this.#watchdogTimer);
-    this.#channel.close();
-  }
-}
-```
-
-**Why it's tricky & edge cases:**
-- **Split-brain tie-breaking:** if two tabs open simultaneously and both claim leadership, comparing `msg.tabId < this.#tabId` deterministically forces one tab to step down without endless election loops.
-- **Crashed tab detection:** `pagehide` handles normal tab closes, while the heartbeat watchdog catches hard crashes or killed processes.
-- **Modern browser shortcut:** in browsers supporting the **Web Locks API**, `navigator.locks.request("ws-leader", () => new Promise(() => {}))` provides built-in OS-level leader election with instant automatic failover on crash!
-
----
-
-### 🔴 P13. Auto-reconnecting WebSocket client with heartbeat and buffering
+### 🔴 P12. Auto-reconnecting WebSocket client with heartbeat and buffering
 
 **Problem:** Build a resilient WebSocket client for a chat or live trading UI that detects silent half-open disconnects via ping/pong heartbeats, reconnects with jittered exponential backoff, buffers outbound messages while offline, and ignores events from stale sockets.
 
@@ -1051,10 +1062,11 @@ class ResilientSocket {
   #pongTimeout = null;
   #reconnectTimer = null;
 
-  constructor(url, { onMessage, onStatusChange, maxOutbox = 100 } = {}) {
+  constructor(url, { onMessage, onStatusChange, onError, maxOutbox = 100 } = {}) {
     this.#url = url;
     this.onMessage = onMessage;
     this.onStatusChange = onStatusChange;
+    this.onError = onError;
     this.maxOutbox = maxOutbox;
     this.#connect();
   }
@@ -1082,7 +1094,11 @@ class ResilientSocket {
         clearTimeout(this.#pongTimeout);
         return;
       }
-      this.onMessage?.(JSON.parse(event.data));
+      try {
+        this.onMessage?.(JSON.parse(event.data));
+      } catch (err) {
+        this.onError?.(err); // ignore or report malformed frames without crashing socket handler
+      }
     };
 
     ws.onclose = () => {
@@ -1140,92 +1156,7 @@ class ResilientSocket {
 
 ---
 
-### 🔴 P14. Micro-frontend event bus (error isolation + sticky replay)
-
-**Problem:** Build a production event bus connecting independently deployed micro-frontends where: (1) a bug in one widget's listener never crashes other listeners, (2) late-mounting widgets automatically receive the last sticky event (like `"auth:ready"`), and (3) `unsubscribe()` is safe to call repeatedly.
-
-**Answer:**
-```javascript
-class AppEventBus {
-  #listeners = new Map(); // event -> Set<fn>
-  #stickyEvents = new Map(); // event -> lastArgs[]
-  #onListenerError;
-
-  constructor({ onListenerError = (err, event) => console.error(`[EventBus:${event}]`, err) } = {}) {
-    this.#onListenerError = onListenerError;
-  }
-
-  on(event, listener, { replay = false } = {}) {
-    if (!this.#listeners.has(event)) this.#listeners.set(event, new Set());
-    const set = this.#listeners.get(event);
-    set.add(listener);
-
-    // Late-mounted widget receives the last sticky payload immediately
-    if (replay && this.#stickyEvents.has(event)) {
-      this.#invokeSafely(event, listener, this.#stickyEvents.get(event));
-    }
-
-    let active = true;
-    return () => {
-      if (!active) return; // idempotent unsubscribe
-      active = false;
-      set.delete(listener);
-      if (set.size === 0) this.#listeners.delete(event); // prevent empty-key memory leak
-    };
-  }
-
-  once(event, listener, opts = {}) {
-    const unsubscribe = this.on(
-      event,
-      (...args) => {
-        unsubscribe();
-        listener(...args);
-      },
-      opts
-    );
-    return unsubscribe;
-  }
-
-  emit(event, ...args) {
-    this.#dispatch(event, args);
-  }
-
-  emitSticky(event, ...args) {
-    this.#stickyEvents.set(event, args);
-    this.#dispatch(event, args);
-  }
-
-  #dispatch(event, args) {
-    const set = this.#listeners.get(event);
-    if (!set) return;
-    // Snapshot so listeners unsubscribing mid-emit don't disrupt iteration
-    for (const fn of [...set]) {
-      this.#invokeSafely(event, fn, args);
-    }
-  }
-
-  #invokeSafely(event, fn, args) {
-    try {
-      fn(...args);
-    } catch (err) {
-      this.#onListenerError(err, event); // isolate failure so remaining widgets still receive event
-    }
-  }
-}
-
-// Usage: shell emits sticky auth once; lazy-loaded billing widget still receives it on mount!
-const bus = new AppEventBus();
-bus.emitSticky("auth:ready", { userId: "u_42", role: "admin" });
-const off = bus.on("auth:ready", (user) => console.log("Billing widget user:", user.userId), { replay: true });
-```
-
-**Why it's tricky & edge cases:**
-- **Error isolation:** without `try/catch` around each listener, one broken third-party widget throws synchronously inside `emit()` and starves every downstream listener.
-- **Sticky replay for lazy routes:** micro-frontends load asynchronously; `emitSticky` + `{ replay: true }` solves the classic "event fired before my chunk loaded" race condition.
-
----
-
-### 🔴 P15. Safe nested form/i18n helper (prototype-pollution guard)
+### 🔴 P13. Safe nested form/i18n helper (prototype-pollution guard)
 
 **Problem:** Build two production utilities frequently tested for security and edge cases: (1) dynamic `get`/`set` for nested form paths like `"passengers[0].passport.number"` that blocks **prototype pollution**, and (2) `flatten`/`unflatten` for nested i18n JSON bundles.
 
@@ -1246,7 +1177,7 @@ function parsePath(path) {
 function safeGet(obj, path, fallback) {
   let cur = obj;
   for (const key of parsePath(path)) {
-    if (cur == null) return fallback;
+    if (cur == null || BLOCKED_KEYS.has(key) || !Object.hasOwn(cur, key)) return fallback;
     cur = cur[key];
   }
   return cur === undefined ? fallback : cur;
@@ -1285,13 +1216,23 @@ function flattenMessages(obj, prefix = "", out = {}) {
   return out;
 }
 
+function unflattenMessages(flat) {
+  const out = {};
+  for (const [path, value] of Object.entries(flat)) {
+    safeSet(out, path, value);
+  }
+  return out;
+}
+
 const booking = {};
 safeSet(booking, "passengers[0].passport.number", "A123456");
 safeGet(booking, "passengers[0].passport.number"); // "A123456"
 // safeSet(booking, "__proto__.isAdmin", true); // ❌ Throws — blocks prototype pollution!
 
-flattenMessages({ auth: { login: { title: "Sign in", cta: "Continue" } } });
+const flat = flattenMessages({ auth: { login: { title: "Sign in", cta: "Continue" } } });
 // { "auth.login.title": "Sign in", "auth.login.cta": "Continue" }
+unflattenMessages(flat);
+// { auth: { login: { title: "Sign in", cta: "Continue" } } }
 ```
 
 **Why it's tricky & edge cases:**

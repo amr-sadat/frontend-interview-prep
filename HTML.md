@@ -17,40 +17,34 @@
 - [🟢 Q9 - What is the purpose of the `<label>` element?](#-q9-what-is-the-purpose-of-the-label-element)
 - [🟢 Q10 - What are `disabled`, `readonly`, `required`, and `name` used for in forms?](#-q10-what-are-disabled-readonly-required-and-name-used-for-in-forms)
 - [🟢 Q11 - Why is the `alt` attribute important?](#-q11-why-is-the-alt-attribute-important)
-- [🟢 Q12 - What is web accessibility (a11y)?](#-q12-what-is-web-accessibility-a11y)
-- [🟢 Q13 - What do `target="_blank"` and `rel="noopener noreferrer"` do on links?](#-q13-what-do-target_blank-and-relnoopener-noreferrer-do-on-links)
-- [🟢 Q14 - What are `data-*` attributes and how does `dataset` work?](#-q14-what-are-data--attributes-and-how-does-dataset-work)
-- [🟢 Q15 - How do you build an accessible HTML table?](#-q15-how-do-you-build-an-accessible-html-table)
-- [🟢 Q16 - How do `<strong>`/`<b>`, `<em>`/`<i>`, and heading levels work?](#-q16-how-do-strongb-emi-and-heading-levels-work)
-- [🟢 Q17 - What are `<figure>`, `<time>`, `<address>`, `<mark>`, and `<dl>` used for?](#-q17-what-are-figure-time-address-mark-and-dl-used-for)
+- [🟢 Q12 - What do `target="_blank"` and `rel="noopener noreferrer"` do on links?](#-q12-what-do-target_blank-and-relnoopener-noreferrer-do-on-links)
+- [🟢 Q13 - What are `data-*` attributes and how does `dataset` work?](#-q13-what-are-data--attributes-and-how-does-dataset-work)
+- [🟢 Q14 - How do you build an accessible HTML table?](#-q14-how-do-you-build-an-accessible-html-table)
+- [🟢 Q15 - How do `<strong>`/`<b>`, `<em>`/`<i>`, and heading levels work?](#-q15-how-do-strongb-emi-and-heading-levels-work)
 
-- [🟡 Q18 - What are semantic HTML elements and why are they important?](#-q18-what-are-semantic-html-elements-and-why-are-they-important)
-- [🟡 Q19 - What is the difference between `async` and `defer` on script tags?](#-q19-what-is-the-difference-between-async-and-defer-on-script-tags)
-- [🟡 Q20 - What is the difference between `localStorage`, `sessionStorage`, and cookies?](#-q20-what-is-the-difference-between-localstorage-sessionstorage-and-cookies)
-- [🟡 Q21 - How do you optimize image loading in HTML?](#-q21-how-do-you-optimize-image-loading-in-html)
-- [🟡 Q22 - What is progressive enhancement vs graceful degradation?](#-q22-what-is-progressive-enhancement-vs-graceful-degradation)
-- [🟡 Q23 - Why should you use `<button>` instead of a clickable `<div>`?](#-q23-why-should-you-use-button-instead-of-a-clickable-div)
-- [🟡 Q24 - How does HTML form validation work?](#-q24-how-does-html-form-validation-work)
-- [🟡 Q25 - What are the key HTML form attributes for UX and file uploads?](#-q25-what-are-the-key-html-form-attributes-for-ux-and-file-uploads)
-- [🟡 Q26 - What is the difference between Canvas and SVG?](#-q26-what-is-the-difference-between-canvas-and-svg)
-- [🟡 Q27 - What are `<audio>` and `<video>` used for?](#-q27-what-are-audio-and-video-used-for)
-- [🟡 Q28 - What are `<picture>` and `srcset` used for?](#-q28-what-are-picture-and-srcset-used-for)
-- [🟡 Q29 - How do you make an HTML form accessible?](#-q29-how-do-you-make-an-html-form-accessible)
-- [🟡 Q30 - How do you make a website keyboard accessible?](#-q30-how-do-you-make-a-website-keyboard-accessible)
-- [🟡 Q31 - What is the difference between `innerHTML`, `textContent`, and `innerText`?](#-q31-what-is-the-difference-between-innerhtml-textcontent-and-innertext)
-- [🟡 Q32 - What are `<dialog>`, `popover`, `<details>`, and `inert` used for?](#-q32-what-are-dialog-popover-details-and-inert-used-for)
-- [🟡 Q33 - What are HTML resource hints and `fetchpriority`?](#-q33-what-are-html-resource-hints-and-fetchpriority)
-- [🟡 Q34 - What are the key HTML security features?](#-q34-what-are-the-key-html-security-features)
-- [🟡 Q35 - What is the difference between HTML attributes and DOM properties?](#-q35-what-is-the-difference-between-html-attributes-and-dom-properties)
-- [🟡 Q36 - How do you handle internationalization and RTL in HTML?](#-q36-how-do-you-handle-internationalization-and-rtl-in-html)
+- [🟡 Q16 - What are semantic HTML elements and why are they important?](#-q16-what-are-semantic-html-elements-and-why-are-they-important)
+- [🟡 Q17 - What is the difference between `async` and `defer` on script tags?](#-q17-what-is-the-difference-between-async-and-defer-on-script-tags)
+- [🟡 Q18 - What is the difference between `localStorage`, `sessionStorage`, and cookies?](#-q18-what-is-the-difference-between-localstorage-sessionstorage-and-cookies)
+- [🟡 Q19 - How do you optimize image loading in HTML?](#-q19-how-do-you-optimize-image-loading-in-html)
+- [🟡 Q20 - What is progressive enhancement vs graceful degradation?](#-q20-what-is-progressive-enhancement-vs-graceful-degradation)
+- [🟡 Q21 - Why should you use `<button>` instead of a clickable `<div>`?](#-q21-why-should-you-use-button-instead-of-a-clickable-div)
+- [🟡 Q22 - How does HTML form validation work?](#-q22-how-does-html-form-validation-work)
+- [🟡 Q23 - What are the key HTML form attributes for UX and file uploads?](#-q23-what-are-the-key-html-form-attributes-for-ux-and-file-uploads)
+- [🟡 Q24 - What is the difference between Canvas and SVG?](#-q24-what-is-the-difference-between-canvas-and-svg)
+- [🟡 Q25 - How do you make an HTML form accessible?](#-q25-how-do-you-make-an-html-form-accessible)
+- [🟡 Q26 - How do you make a website keyboard accessible?](#-q26-how-do-you-make-a-website-keyboard-accessible)
+- [🟡 Q27 - What is the difference between `innerHTML`, `textContent`, and `innerText`?](#-q27-what-is-the-difference-between-innerhtml-textcontent-and-innertext)
+- [🟡 Q28 - What are `<dialog>`, `popover`, `<details>`, and `inert` used for?](#-q28-what-are-dialog-popover-details-and-inert-used-for)
+- [🟡 Q29 - What are HTML resource hints and `fetchpriority`?](#-q29-what-are-html-resource-hints-and-fetchpriority)
+- [🟡 Q30 - What are the key HTML security features?](#-q30-what-are-the-key-html-security-features)
+- [🟡 Q31 - What is the difference between HTML attributes and DOM properties?](#-q31-what-is-the-difference-between-html-attributes-and-dom-properties)
+- [🟡 Q32 - How do you handle internationalization and RTL in HTML?](#-q32-how-do-you-handle-internationalization-and-rtl-in-html)
 
-- [🔴 Q37 - How does the browser parse and render HTML (Critical Rendering Path)?](#-q37-how-does-the-browser-parse-and-render-html-critical-rendering-path)
-- [🔴 Q38 - What are Web Components?](#-q38-what-are-web-components)
-- [🔴 Q39 - How can you optimize HTML page performance?](#-q39-how-can-you-optimize-html-page-performance)
-- [🔴 Q40 - What is ARIA and when should you use it?](#-q40-what-is-aria-and-when-should-you-use-it)
-- [🔴 Q41 - What is the difference between semantic HTML and ARIA?](#-q41-what-is-the-difference-between-semantic-html-and-aria)
-- [🔴 Q42 - What is the Accessibility Tree and how are accessible names computed?](#-q42-what-is-the-accessibility-tree-and-how-are-accessible-names-computed)
-- [🔴 Q43 - How do SSR, CSR, streaming HTML, and hydration differ?](#-q43-how-do-ssr-csr-streaming-html-and-hydration-differ)
+- [🔴 Q33 - How does the browser parse and render HTML (Critical Rendering Path)?](#-q33-how-does-the-browser-parse-and-render-html-critical-rendering-path)
+- [🔴 Q34 - What are Web Components?](#-q34-what-are-web-components)
+- [🔴 Q35 - What is ARIA and when should you use it?](#-q35-what-is-aria-and-when-should-you-use-it)
+- [🔴 Q36 - What is the Accessibility Tree and how are accessible names computed?](#-q36-what-is-the-accessibility-tree-and-how-are-accessible-names-computed)
+- [🔴 Q37 - How do SSR, CSR, streaming HTML, and hydration differ?](#-q37-how-do-ssr-csr-streaming-html-and-hydration-differ)
 
 ---
 
@@ -110,7 +104,7 @@ An `id` uniquely names a single element on the page, while a `class` is a reusab
 **Answer:**
 Block elements start on a new line and take up the full width, while inline elements sit right inside a line of text and only take up the space their content needs.
 
-HTML5 technically replaced "block-level" and "inline" with **content categories** — mainly **flow content** (structural/block) and **phrasing content** (text-level/inline) — but developers still use "block" and "inline" to describe default layout.
+HTML5 technically replaced "block-level" and "inline" with **content categories** — mainly **flow content** (most elements allowed inside `<body>`) and **phrasing content** (text-level/inline elements, which is a *subset* of flow content, not a separate category) — though developers still use "block" and "inline" to describe default layout.
 
 **Block-level (flow) elements:**
 - Start on a new line and stretch to fill the available width by default.
@@ -134,7 +128,7 @@ Both are plain, non-semantic wrappers used purely for styling or scripting:
 <p>Some text with a <span>highlighted word</span> inside it.</p>
 ```
 
-**Good to know:** Block vs inline layout is just the browser's default stylesheet — CSS `display` (`block`, `inline`, `inline-block`, `flex`, `grid`) can override how an element renders, though it doesn't change HTML nesting rules. Always reach for a semantic tag before `<div>` or `<span>` when one fits (see Q5, Q18).
+**Good to know:** Block vs inline layout is just the browser's default stylesheet — CSS `display` (`block`, `inline`, `inline-block`, `flex`, `grid`) can override how an element renders, though it doesn't change HTML nesting rules. Always reach for a semantic tag before `<div>` or `<span>` when one fits (see Q5, Q16).
 
 ---
 
@@ -153,7 +147,7 @@ Most of them act as **landmarks**, letting screen reader users jump straight to 
 | `<search>` | Search or filtering controls (`search` landmark) | Standardized in 2023 (Baseline). Replaces wrapping a search `<form>` in `<div role="search">`. |
 | `<article>` | Self-contained, independently distributable content | Blog post, news story, comment, product card. Quick test: *"Could this be syndicated via RSS or reused standalone?"* |
 | `<section>` | Thematic grouping of content, typically with a heading | Chapters, tabbed panels, "Reviews" section. Only exposed as a `region` landmark if given an accessible name (`aria-label` / `aria-labelledby`). |
-| `<aside>` | Content tangentially related to surrounding content | Sidebar, pull quote, related links, ads (`complementary` landmark). |
+| `<aside>` | Content tangentially related to surrounding content | Sidebar, pull quote, related links, ads. Exposed as a `complementary` landmark when top-level or given an accessible name; when nested inside `<article>`, `<section>`, `<aside>`, or `<nav>` without an accessible name, it maps to `generic`. |
 | `<footer>` | Closing info (copyright, author, contact, legal links) | Exposed as `contentinfo` landmark **only** when top-level. Can repeat per `<article>`/`<section>`. |
 | `<div>` | Generic, non-semantic block container | Use strictly for layout/styling wrappers when no semantic element fits. |
 
@@ -252,7 +246,7 @@ The `<head>` holds page metadata that tells browsers how to decode and display t
 **Answer:**
 **GET** sends form data right in the URL to fetch information, while **POST** sends it in the request body to create or update data on the server.
 
-Both are HTTP methods used on `<form action="/endpoint" method="GET|POST">`. `action` sets the target URL, `method` defaults to `GET`, and forms inside `<dialog>` also support `method="dialog"` (see Q32).
+Both are HTTP methods used on `<form action="/endpoint" method="GET|POST">`. `action` sets the target URL, `method` defaults to `GET`, and forms inside `<dialog>` also support `method="dialog"` (see Q28).
 
 | | GET | POST |
 |---|---|---|
@@ -354,22 +348,7 @@ They control whether a user can edit a field, whether it must be filled out, and
 
 ---
 
-### 🟢 Q12. What is web accessibility (a11y)?
-
-**Answer:**
-Web accessibility (shortened to **a11y** — "a" + 11 letters + "y") means building websites that everyone can use, including people with visual, hearing, motor, or cognitive disabilities — as well as temporary or situational limits like a broken arm, bright sunlight, or a noisy room.
-
-It's guided by the four **POUR** principles in **WCAG** (Web Content Accessibility Guidelines), which back legal standards like the ADA (US) and EN 301 549 / EAA (EU):
-- **Perceivable** — Alt text for images, captions for videos, strong color contrast.
-- **Operable** — Everything works with a keyboard, no keyboard traps, no seizure-inducing flashing.
-- **Understandable** — Clear language, predictable layouts, helpful error messages.
-- **Robust** — Clean, valid semantic HTML that works reliably with assistive tech.
-
-**Good to know:** In HTML, most accessibility comes from the basics: semantic elements (Q5, Q18), `alt` text (Q11), proper form labels (Q9, Q29), keyboard support (Q30), and ARIA only when native HTML isn't enough (Q40, Q41).
-
----
-
-### 🟢 Q13. What do `target="_blank"` and `rel="noopener noreferrer"` do on links?
+### 🟢 Q12. What do `target="_blank"` and `rel="noopener noreferrer"` do on links?
 
 **Answer:**
 `target="_blank"` opens a link in a new tab, and `rel="noopener noreferrer"` protects your original tab from being hijacked and hides where the user came from.
@@ -391,7 +370,7 @@ It's guided by the four **POUR** principles in **WCAG** (Web Content Accessibili
 
 ---
 
-### 🟢 Q14. What are `data-*` attributes and how does `dataset` work?
+### 🟢 Q13. What are `data-*` attributes and how does `dataset` work?
 
 **Answer:**
 `data-*` attributes let you attach your own custom metadata directly to HTML elements without making up invalid attributes or misusing `class` and `id`.
@@ -419,7 +398,7 @@ You can also style them in CSS with attribute selectors (`[data-in-stock="true"]
 
 ---
 
-### 🟢 Q15. How do you build an accessible HTML table?
+### 🟢 Q14. How do you build an accessible HTML table?
 
 **Answer:**
 Use tables strictly for tabular data — never for page layout (use Flexbox or Grid instead) — and pair `<caption>`, `<thead>`/`<tbody>`/`<tfoot>`, and `<th scope>` so screen readers can announce each cell's row and column headers.
@@ -463,7 +442,7 @@ Use tables strictly for tabular data — never for page layout (use Flexbox or G
 
 ---
 
-### 🟢 Q16. How do `<strong>`/`<b>`, `<em>`/`<i>`, and heading levels work?
+### 🟢 Q15. How do `<strong>`/`<b>`, `<em>`/`<i>`, and heading levels work?
 
 **Answer:**
 `<strong>` and `<em>` add real semantic meaning (importance and vocal stress), while `<b>` and `<i>` are mostly visual — and heading tags (`<h1>`–`<h6>`) build the page's structural outline, not its font sizes.
@@ -480,27 +459,7 @@ Jumping from heading to heading is the #1 way screen reader users scan a page.
 
 ---
 
-### 🟢 Q17. What are `<figure>`, `<time>`, `<address>`, `<mark>`, and `<dl>` used for?
-
-**Answer:**
-They are built-in semantic tags for common content patterns — captioned media, machine-readable dates, contact info, highlighted text, and key-value lists.
-
-- **`<figure>` & `<figcaption>`** — Groups self-contained media (images, diagrams, charts, code blocks) together with its caption.
-- **`<time datetime="2026-12-16">December 16, 2026</time>`** — Shows human-friendly text while giving search engines, calendars, and assistive tech a machine-readable date/time.
-- **`<address>`** — Contact info for the nearest `<article>` or `<body>` (email, author social link, physical address) — not for random street addresses in a paragraph.
-- **`<mark>`** — Highlights text relevant to what the user is doing right now (like matched search terms).
-- **`<dl>`, `<dt>`, `<dd>`** — Description list for term-and-definition or key-value pairs (glossaries, metadata, FAQs), distinct from bulleted (`<ul>`) and numbered (`<ol>`) lists.
-
-```html
-<figure>
-  <img src="architecture.png" alt="Request flow from CDN to origin server">
-  <figcaption>Figure 1: Edge caching flow.</figcaption>
-</figure>
-```
-
----
-
-### 🟡 Q18. What are semantic HTML elements and why are they important?
+### 🟡 Q16. What are semantic HTML elements and why are they important?
 
 **Answer:**
 Semantic HTML elements describe *what* the content means — not just how it looks — so browsers, screen readers, search engines, and teammates can all understand the page structure.
@@ -508,15 +467,15 @@ Semantic HTML elements describe *what* the content means — not just how it loo
 Examples include landmarks (`<header>`, `<nav>`, `<main>`, `<search>`, `<article>`, `<section>`, `<aside>`, `<footer>` — see Q5), interactive controls (`<button>`, `<a>`, `<dialog>`), and content tags (`<figure>`, `<time>`, `<label>`), as opposed to generic `<div>`/`<span>` wrappers.
 
 **Why they matter:**
-1. **Accessibility** — Browsers map semantic tags straight to roles in the Accessibility Tree (see Q42), so screen reader users can jump to `<main>` or `<nav>` and use controls without extra ARIA.
-2. **Built-in behavior** — `<button>`, `<a href>`, and `<details>` already include keyboard focus, Enter/Space activation, and native states out of the box (see Q23).
+1. **Accessibility** — Browsers map semantic tags straight to roles in the Accessibility Tree (see Q36), so screen reader users can jump to `<main>` or `<nav>` and use controls without extra ARIA.
+2. **Built-in behavior** — `<button>`, `<a href>`, and `<details>` already include keyboard focus, Enter/Space activation, and native states out of the box (see Q21).
 3. **SEO & machine readability** — Clear headings, `<main>`, `<time>`, and `<article>` help crawlers parse your structure and pull clean snippets (though tags alone won't outrank weak content).
 4. **Maintainability** — `<nav>` and `<article>` tell you what's going on immediately, unlike nested `<div class="wrapper-2">` soup.
 5. **Separation of concerns** — Keeping meaning in HTML and presentation in CSS makes redesigns and responsive layouts much easier.
 
 ---
 
-### 🟡 Q19. What is the difference between `async` and `defer` on script tags?
+### 🟡 Q17. What is the difference between `async` and `defer` on script tags?
 
 **Answer:**
 Both let the browser download external `<script src="...">` files in the background without stopping HTML parsing — the difference is **when** they run and in **what order**.
@@ -553,7 +512,7 @@ defer:
 
 ---
 
-### 🟡 Q20. What is the difference between `localStorage`, `sessionStorage`, and cookies?
+### 🟡 Q18. What is the difference between `localStorage`, `sessionStorage`, and cookies?
 
 **Answer:**
 All three store key-value data in the browser, but they differ in how long they last, how much they hold, and — most importantly — **cookies are automatically sent to the server on every matching HTTP request**, while Web Storage stays in the browser.
@@ -593,16 +552,33 @@ document.cookie = 'theme=dark; max-age=3600; path=/; SameSite=Lax; Secure';
 
 ---
 
-### 🟡 Q21. How do you optimize image loading in HTML?
+### 🟡 Q19. How do you optimize image loading in HTML?
 
 **Answer:**
 Image optimization comes down to three things: **shipping fewer bytes**, **matching the device's screen size and format**, and **preventing layout shift (CLS)** while images load.
 
-1. **Use modern formats (`<picture>`)** — AVIF and WebP are usually 30–50% smaller than JPEG/PNG at the same quality. List `<source>` tags from smallest/newest (`image/avif`) down to the `<img>` fallback (see Q28 for full syntax).
+1. **Use modern formats & art direction (`<picture>`)** — AVIF and WebP are usually 30–50% smaller than JPEG/PNG at the same quality. The browser reads `<source>` tags **top to bottom**, picks the **first** match, and falls back to `<img>` (add `media` + `width`/`height` on `<source>` when serving different crops per breakpoint to avoid CLS):
 
-2. **Serve the right resolution (`srcset` + `sizes`)** — Don't send a 2000px hero image to a 375px phone. Pair `srcset` width descriptors (`400w`, `800w`) with `sizes` so the browser picks the smallest sharp file before layout runs (see Q28).
+   ```html
+   <picture>
+     <!-- Order matters: put the smallest/newest format (AVIF) first -->
+     <source srcset="photo.avif" type="image/avif">
+     <source srcset="photo.webp" type="image/webp">
+     <img src="photo.jpg" alt="Mountain landscape" width="800" height="500">
+   </picture>
+   ```
 
-3. **Lazy-load below the fold (`loading="lazy"`), prioritize above the fold** — Native lazy loading waits to fetch off-screen `<img>` and `<iframe>` elements until they're near the viewport (browsers adjust that threshold by connection speed — wider on slow 3G, tighter on fast Wi-Fi). **Never** lazy-load your hero/LCP image; instead, give it `fetchpriority="high"` (and optionally `<link rel="preload" as="image">`, see Q33) so it downloads immediately:
+2. **Serve the right resolution (`srcset` + `sizes`)** — Don't send a 2000px hero image to a 375px phone. `srcset` lists each file's real pixel width (`400w`), and `sizes` tells the browser its rendered width *before* layout runs; the browser multiplies by DPR and downloads the smallest sharp file (use `1x`/`2x` for fixed-size icons, or `sizes="auto"` with `loading="lazy"`):
+
+   ```html
+   <img
+     src="photo-800.jpg"
+     srcset="photo-400.jpg 400w, photo-800.jpg 800w, photo-1600.jpg 1600w"
+     sizes="(max-width: 600px) 100vw, 50vw"
+     alt="Mountain landscape" width="800" height="500">
+   ```
+
+3. **Lazy-load below the fold (`loading="lazy"`), prioritize above the fold** — Native lazy loading waits to fetch off-screen `<img>` and `<iframe>` elements until they're near the viewport (browsers adjust that threshold by connection speed — wider on slow 3G, tighter on fast Wi-Fi). **Never** lazy-load your hero/LCP image; instead, give it `fetchpriority="high"` (and optionally `<link rel="preload" as="image">`, see Q29) so it downloads immediately:
 
    ```html
    <!-- Above-the-fold hero (LCP candidate): default eager loading + high priority -->
@@ -630,7 +606,7 @@ Image optimization comes down to three things: **shipping fewer bytes**, **match
 
 ---
 
-### 🟡 Q22. What is progressive enhancement vs graceful degradation?
+### 🟡 Q20. What is progressive enhancement vs graceful degradation?
 
 **Answer:**
 Both deal with supporting different browsers and devices, but from opposite directions: **progressive enhancement** starts with a solid basic version and layers features on top, while **graceful degradation** builds the full version first and adds fallbacks for older browsers.
@@ -656,7 +632,9 @@ form.addEventListener('submit', async (e) => {
   e.preventDefault();
   try {
     const query = encodeURIComponent(input.value);
-    const res = await fetch(`/search?q=${query}`);
+    const res = await fetch(`/search?q=${query}`, {
+      headers: { Accept: 'application/json' },
+    });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const results = await res.json();
     renderResults(results); // if JS never loads, the HTML form still works
@@ -687,7 +665,7 @@ if (document.startViewTransition) {
 
 @supports (anchor-name: --trigger) {
   .trigger { anchor-name: --trigger; }
-  .tooltip { position-anchor: --trigger; top: anchor(bottom); }
+  .tooltip { position: fixed; position-anchor: --trigger; top: anchor(bottom); }
 }
 ```
 
@@ -697,7 +675,7 @@ if (document.startViewTransition) {
 
 ---
 
-### 🟡 Q23. Why should you use `<button>` instead of a clickable `<div>`?
+### 🟡 Q21. Why should you use `<button>` instead of a clickable `<div>`?
 
 **Answer:**
 A `<button>` gives you keyboard support, screen reader semantics, form behavior, and built-in states for free — with a `<div>`, you'd have to rebuild all of that by hand in JavaScript and ARIA.
@@ -713,7 +691,7 @@ A `<button>` gives you keyboard support, screen reader semantics, form behavior,
 
 ---
 
-### 🟡 Q24. How does HTML form validation work?
+### 🟡 Q22. How does HTML form validation work?
 
 **Answer:**
 Browsers have built-in client-side validation powered by HTML attributes and the **Constraint Validation API**, so you can catch common input mistakes without writing any JavaScript.
@@ -739,7 +717,7 @@ Browsers have built-in client-side validation powered by HTML attributes and the
 **How it runs:**
 - When the user submits, the browser checks every field against its attributes.
 - If any field fails, submission stops, focus jumps to the first invalid field, and a native error tooltip pops up.
-- You can hook into this in JS using `checkValidity()`, `reportValidity()`, `setCustomValidity()`, and `element.validity` to build custom error UI (see Q25).
+- You can hook into this in JS using `checkValidity()`, `reportValidity()`, `setCustomValidity()`, and `element.validity` to build custom error UI (see Q23).
 
 **Watch out for:**
 - **Stuck custom errors:** Once you call `input.setCustomValidity('Message')`, you must clear it with `input.setCustomValidity('')` (for example, in an `input` listener), or the field stays invalid forever.
@@ -747,7 +725,7 @@ Browsers have built-in client-side validation powered by HTML attributes and the
 
 ---
 
-### 🟡 Q25. What are the key HTML form attributes for UX and file uploads?
+### 🟡 Q23. What are the key HTML form attributes for UX and file uploads?
 
 **Answer:**
 Attributes like `enctype`, `autocomplete`, `inputmode`, `novalidate`, and the CSS `:user-invalid` pseudo-class handle real-world form headaches — from file uploads and mobile keyboards to custom error styling.
@@ -775,7 +753,7 @@ Attributes like `enctype`, `autocomplete`, `inputmode`, `novalidate`, and the CS
 
 ---
 
-### 🟡 Q26. What is the difference between Canvas and SVG?
+### 🟡 Q24. What is the difference between Canvas and SVG?
 
 **Answer:**
 **Canvas** draws flat pixels onto a single bitmap using JavaScript, while **SVG** draws scalable vector shapes that live as real elements right inside the DOM.
@@ -794,84 +772,7 @@ Attributes like `enctype`, `autocomplete`, `inputmode`, `novalidate`, and the CS
 
 ---
 
-### 🟡 Q27. What are `<audio>` and `<video>` used for?
-
-**Answer:**
-They let you embed native audio and video players right in HTML without needing third-party plugins.
-
-```html
-<video controls width="640" height="360" poster="thumbnail.jpg" preload="metadata" playsinline>
-  <source src="movie.webm" type="video/webm">
-  <source src="movie.mp4" type="video/mp4">
-  <track kind="captions" src="captions-en.vtt" srclang="en" label="English" default>
-  Your browser doesn't support HTML video.
-</video>
-
-<audio controls preload="none">
-  <source src="song.ogg" type="audio/ogg">
-  <source src="song.mp3" type="audio/mpeg">
-</audio>
-```
-
-**Key attributes and child elements:**
-- **`controls`** — Shows the browser's built-in play/pause, timeline, volume, and fullscreen controls.
-- **`autoplay` + `muted`** — Browsers block unmuted autoplay; always add `muted` if you want a background or preview video to autoplay.
-- **`playsinline`** — Keeps inline videos from jumping into fullscreen automatically on iOS Safari.
-- **`preload`** — Controls how much to fetch upfront: `none` (wait until play), `metadata` (fetch duration and dimensions only — good default), or `auto`.
-- **`poster`** (video only) — Preview image shown before the video starts playing.
-- **`<source>`** — Lists format options in order; the browser picks the first one it can play.
-- **`<track>`** — Adds WebVTT captions, subtitles, or audio descriptions (essential for **WCAG** accessibility).
-
-**Good to know:** Both elements share the `HTMLMediaElement` JS API (`play()`, `pause()`, `currentTime`, and events like `timeupdate` and `ended`) when you want to build custom player controls.
-
----
-
-### 🟡 Q28. What are `<picture>` and `srcset` used for?
-
-**Answer:**
-Both let you serve **responsive images** so the browser downloads the best file for the user's screen size, pixel density (DPR), and supported formats instead of one oversized image for everyone.
-
-**1. `srcset` + `sizes` on `<img>` (resolution switching)**
-Use this when you have the *same* image saved at multiple widths:
-
-```html
-<img
-  src="photo-800.jpg"
-  srcset="photo-400.jpg 400w, photo-800.jpg 800w, photo-1600.jpg 1600w"
-  sizes="(max-width: 600px) 100vw, 50vw"
-  alt="Mountain landscape">
-```
-
-**How it works:**
-- `srcset` lists each file's real pixel width (`400w` = 400px wide).
-- `sizes` tells the browser how wide the image will appear at each breakpoint *before* CSS layout finishes.
-- The browser multiplies `sizes` by the device pixel ratio (like 2x Retina) and downloads the smallest file that will still look sharp.
-- **Good to know:** For fixed-size icons or avatars, you can use simple `1x`/`2x` density descriptors instead of `w` + `sizes`. For lazy-loaded images, modern browsers also support `sizes="auto"` with `loading="lazy"`, letting the browser measure the rendered width automatically instead of writing media queries by hand.
-
-**2. `<picture>` (format switching & art direction)**
-Use `<picture>` when you want **modern formats** or **different crops** at different screen sizes. The browser reads `<source>` tags **top to bottom**, picks the **first** match, and falls back to `<img>`:
-
-```html
-<picture>
-  <!-- Order matters: put the smallest/newest format (AVIF) first! -->
-  <source srcset="photo.avif" type="image/avif">
-  <source srcset="photo.webp" type="image/webp">
-  <img src="photo.jpg" alt="Mountain landscape" width="800" height="500">
-</picture>
-```
-
-For **art direction** (like a tall portrait crop on mobile and a wide landscape crop on desktop), add a `media` attribute — and put `width`/`height` on `<source>` too when the aspect ratio changes so you avoid layout shift (CLS):
-
-```html
-<picture>
-  <source media="(max-width: 600px)" srcset="hero-portrait.jpg" width="400" height="600">
-  <img src="hero-landscape.jpg" alt="Product showcase" width="1200" height="600">
-</picture>
-```
-
----
-
-### 🟡 Q29. How do you make an HTML form accessible?
+### 🟡 Q25. How do you make an HTML form accessible?
 
 **Answer:**
 Give every input a real label, group related choices together, link error messages directly to their fields, and make sure the whole form works smoothly with a keyboard and screen reader.
@@ -886,7 +787,7 @@ Give every input a real label, group related choices together, link error messag
      <label><input type="radio" name="contact" value="phone"> Phone</label>
    </fieldset>
    ```
-3. **Use semantic input types and `autocomplete`** — `type="email"`, `type="tel"`, and `autocomplete="email"` improve mobile keyboards, autofill, and cognitive accessibility (see Q25).
+3. **Use semantic input types and `autocomplete`** — `type="email"`, `type="tel"`, and `autocomplete="email"` improve mobile keyboards, autofill, and cognitive accessibility (see Q23).
 4. **Link inline errors programmatically** — Connect each field to its error message with `aria-describedby`, set `aria-invalid="true"`, and never rely on red color alone. Don't put static `role="alert"` on every field (multiple alerts interrupt each other); instead, use one live region or a focusable error summary on submit:
    ```html
    <label for="email">Email</label>
@@ -899,7 +800,7 @@ Give every input a real label, group related choices together, link error messag
 
 ---
 
-### 🟡 Q30. How do you make a website keyboard accessible?
+### 🟡 Q26. How do you make a website keyboard accessible?
 
 **Answer:**
 Make sure a user can reach, see, and operate every interactive control on the page using only the keyboard — no mouse required.
@@ -922,14 +823,14 @@ This is essential for people with motor disabilities, screen reader users, and k
    <a href="#main" class="skip-link">Skip to main content</a>
    <main id="main" tabindex="-1">...</main>
    ```
-6. **Manage focus when the UI changes** — When a modal opens, move focus inside and trap it there (native `<dialog>.showModal()` does this for you — see Q32); when it closes, send focus back to the button that opened it. On SPA route changes, move focus to the new page's main heading or announce the route change.
+6. **Manage focus when the UI changes** — When a modal opens, move focus inside and trap it there (native `<dialog>.showModal()` does this for you — see Q28); when it closes, send focus back to the button that opened it. On SPA route changes, move focus to the new page's main heading or announce the route change.
 7. **Avoid keyboard traps** — Users must always be able to leave any widget with `Tab` or `Escape`.
 
 **Real-world test:** Unplug your mouse and try completing every main user flow using only `Tab`, `Shift+Tab`, `Enter`, `Space`, arrow keys, and `Escape`.
 
 ---
 
-### 🟡 Q31. What is the difference between `innerHTML`, `textContent`, and `innerText`?
+### 🟡 Q27. What is the difference between `innerHTML`, `textContent`, and `innerText`?
 
 **Answer:**
 All three read or update an element's content, but `innerHTML` parses HTML markup (with XSS risk), `textContent` handles raw text super fast, and `innerText` reads only what's visibly rendered on screen (at the cost of a layout reflow).
@@ -961,7 +862,7 @@ All three read or update an element's content, but `innerHTML` parses HTML marku
 
 ---
 
-### 🟡 Q32. What are `<dialog>`, `popover`, `<details>`, and `inert` used for?
+### 🟡 Q28. What are `<dialog>`, `popover`, `<details>`, and `inert` used for?
 
 **Answer:**
 They are modern, built-in HTML features for modals, popovers, accordions, and background disabling — patterns that used to require heavy JavaScript libraries and lots of manual accessibility work.
@@ -1006,7 +907,7 @@ A boolean attribute that turns off an element and everything inside it: users ca
 
 ---
 
-### 🟡 Q33. What are HTML resource hints and `fetchpriority`?
+### 🟡 Q29. What are HTML resource hints and `fetchpriority`?
 
 **Answer:**
 Resource hints give the browser a heads-up about important connections and files before normal HTML/CSS parsing would find them, and `fetchpriority` tells the browser which downloads should jump to the front of the line.
@@ -1034,12 +935,12 @@ Fine-tunes download priority on `<img>`, `<link>`, `<script>`, and `fetch()`:
 
 ---
 
-### 🟡 Q34. What are the key HTML security features?
+### 🟡 Q30. What are the key HTML security features?
 
 **Answer:**
 HTML and HTTP headers give you several built-in layers of defense against script injection, clickjacking, untrusted embeds, and tampered CDN files.
 
-1. **XSS prevention** — Escape untrusted user data before putting it in HTML, default to `textContent` instead of `innerHTML` (see Q31), and sanitize any rich HTML with a trusted library like **DOMPurify**.
+1. **XSS prevention** — Escape untrusted user data before putting it in HTML, default to `textContent` instead of `innerHTML` (see Q27), and sanitize any rich HTML with a trusted library like **DOMPurify**.
 2. **Content Security Policy (CSP)** — Sent via an HTTP header (preferred) or `<meta http-equiv="Content-Security-Policy">`. It restricts which origins can load scripts, styles, images, and frames, and blocks inline scripts unless they carry a matching `nonce` or hash — your strongest backup defense against XSS.
    - **Watch out for:** Directives like `frame-ancestors` and `report-uri` are ignored inside `<meta>` tags and **must** be sent as HTTP response headers.
 3. **`<iframe sandbox>`** — Locks down embedded third-party pages by blocking scripts, forms, and popups and putting the frame in a unique opaque origin. You then opt back in only to what's needed:
@@ -1059,7 +960,7 @@ HTML and HTTP headers give you several built-in layers of defense against script
 
 ---
 
-### 🟡 Q35. What is the difference between HTML attributes and DOM properties?
+### 🟡 Q31. What is the difference between HTML attributes and DOM properties?
 
 **Answer:**
 **HTML attributes** are the string values written in your HTML markup that set an element's initial state, while **DOM properties** are the live values on the JavaScript object in memory.
@@ -1086,7 +987,7 @@ input.defaultValue;           // "Alice" (reflects the attribute)
 
 ---
 
-### 🟡 Q36. How do you handle internationalization and RTL in HTML?
+### 🟡 Q32. How do you handle internationalization and RTL in HTML?
 
 **Answer:**
 HTML gives you built-in attributes — `lang`, `dir`, `<bdi>`, and `hreflang` — so multilingual and right-to-left (RTL) sites like Arabic or Hebrew pronounce text correctly, flip layouts cleanly, and index properly in search engines.
@@ -1098,7 +999,7 @@ HTML gives you built-in attributes — `lang`, `dir`, `<bdi>`, and `hreflang` �
 2. **`dir` attribute (`ltr`, `rtl`, `auto`)** — Sets text and layout direction on `<html>` (like `<html lang="ar" dir="rtl">`) or on individual elements.
    - Use `dir="auto"` on user-generated content (comments, chat messages) so the browser detects direction from the first strong directional character.
    - Wrap mixed-direction inline snippets in `<bdi>` (Bidirectional Isolate) so punctuation or numbers don't get scrambled next to surrounding text.
-   - Pair with CSS logical properties (`margin-inline-start`, `padding-block`) instead of physical `left`/`right` (see [CSS.md](CSS.md) Q28).
+   - Pair with CSS logical properties (`margin-inline-start`, `padding-block`) instead of physical `left`/`right` (see [CSS.md](CSS.md) Q27).
 3. **`hreflang` (SEO)** — Tells search engines which translated URLs are versions of the same page:
    ```html
    <link rel="alternate" hreflang="en" href="https://example.com/en/page">
@@ -1108,7 +1009,7 @@ HTML gives you built-in attributes — `lang`, `dir`, `<bdi>`, and `hreflang` �
 
 ---
 
-### 🔴 Q37. How does the browser parse and render HTML (Critical Rendering Path)?
+### 🔴 Q33. How does the browser parse and render HTML (Critical Rendering Path)?
 
 **Answer:**
 The **Critical Rendering Path (CRP)** is the pipeline the browser runs to turn raw HTML, CSS, and JavaScript bytes from the network into pixels painted on your screen.
@@ -1118,7 +1019,7 @@ The **Critical Rendering Path (CRP)** is the pipeline the browser runs to turn r
 3. **Tokens → Nodes → DOM** — Tokens become nodes in the DOM tree. At the same time, a **preload scanner** looks ahead in the HTML to start downloading `<link>`, `<script>`, and `<img>` assets early — which is why declaring critical resources in HTML (instead of injecting them late with JS) makes pages load faster.
 4. **CSS → CSSOM** — CSS is parsed into the CSS Object Model. CSS is **render-blocking**: the browser waits for the CSSOM before painting so users don't see a flash of unstyled content (**FOUC**).
 5. **JS execution (bidirectional blocking):**
-   - Classic `<script>` tags are **parser-blocking** because JS can change the DOM (`async`/`defer` prevent this — see Q19).
+   - Classic `<script>` tags are **parser-blocking** because JS can change the DOM (`async`/`defer` prevent this — see Q17).
    - Scripts are also **blocked by pending CSSOM**: if a `<script>` comes after a `<link rel="stylesheet">`, the browser waits for the CSSOM first in case the script reads computed styles.
 6. **DOM + CSSOM → Render Tree** — Combines only visible nodes (`display: none`, `<head>`, and `<script>` are left out; `visibility: hidden` *stays* in because it still takes up space).
 7. **Layout (Reflow)** — Calculates exact size and position for every node in the render tree. Reading layout metrics (`offsetHeight`, `getBoundingClientRect()`) right after writing to the DOM in a loop triggers **forced synchronous layout / layout thrashing**.
@@ -1130,11 +1031,11 @@ The **Critical Rendering Path (CRP)** is the pipeline the browser runs to turn r
 - `color` / `background-color` / `box-shadow` → **Paint + Composite**
 - `transform` / `opacity` → **Composite only**
 
-*(See [CSS.md](CSS.md) Q42 for a deeper dive on Layout/Paint/Composite, and Q39 below for how to optimize each CRP bottleneck.)*
+*(See [CSS.md](CSS.md) Q37 for a deeper dive on Layout/Paint/Composite.)*
 
 ---
 
-### 🔴 Q38. What are Web Components?
+### 🔴 Q34. What are Web Components?
 
 **Answer:**
 Web Components are built-in browser APIs that let you create your own reusable HTML tags with isolated DOM and styles — no framework required.
@@ -1172,7 +1073,7 @@ Web Components are built-in browser APIs that let you create your own reusable H
    customElements.define('user-card', UserCard);
    ```
 
-2. **Shadow DOM** — Attaches an encapsulated DOM subtree (`mode: 'open'` is reachable via `el.shadowRoot`; `'closed'` hides it). Component styles don't leak out, and page styles don't leak in (except inherited properties like `color`/`font-family` and CSS custom properties). *(See [CSS.md](CSS.md) Q52 for how Shadow DOM compares to CSS Modules and CSS-in-JS.)*
+2. **Shadow DOM** — Attaches an encapsulated DOM subtree (`mode: 'open'` is reachable via `el.shadowRoot`; `'closed'` hides it). Component styles don't leak out, and page styles don't leak in (except inherited properties like `color`/`font-family` and CSS custom properties). *(See [CSS.md](CSS.md) Q47 for how Shadow DOM compares to CSS Modules and CSS-in-JS.)*
 
 3. **HTML Templates & Slots** — `<template>` holds inert markup (parsed by the browser, not rendered until cloned via `tpl.content.cloneNode(true)`). `<slot>` projects light-DOM children into the shadow tree:
    ```html
@@ -1194,40 +1095,11 @@ Web Components are built-in browser APIs that let you create your own reusable H
   ```
 - **Form-Associated Custom Elements (`ElementInternals`)** — Adding `static formAssociated = true` and calling `this.attachInternals()` lets a custom element work natively with `<form>` submission, validation (`setValidity()`), `FormData`, and default ARIA roles/states.
 
-**Good to know (trade-offs & Angular):**
-- Web Components shine for shared, cross-framework design systems (like Shoelace or Ionic), though they don't include built-in reactive state (many teams use a tiny library like Lit on top).
-- Angular components aren't Web Components by default, but `@angular/elements` (`createCustomElement()`) can wrap an Angular component so it works in any HTML page or framework.
+**Good to know:** Web Components shine for shared, cross-framework design systems (like Shoelace or Ionic), though they don't include built-in reactive state (many teams use a tiny library like Lit on top).
 
 ---
 
-### 🔴 Q39. How can you optimize HTML page performance?
-
-**Answer:**
-Optimizing HTML performance means unblocking the initial render, shrinking media and assets, preventing layout jumps, and keeping the DOM lean — directly targeting the **Core Web Vitals** (**LCP**, **INP**, **CLS**) plus **FCP** and **TTFB**.
-
-**1. Unblock the Critical Rendering Path (LCP & FCP)**
-- Add `defer` or `async` to `<script>` tags so they don't freeze HTML parsing (see Q19).
-- Inline **critical above-the-fold CSS** and defer non-critical stylesheets (see [CSS.md](CSS.md) Q51).
-- Use resource hints (`preconnect`, `preload`, `fetchpriority="high"`) for the LCP hero image and critical fonts (see Q33).
-
-**2. Shrink media and asset weight**
-- Serve AVIF/WebP via `<picture>`, responsive widths via `srcset`/`sizes`, and `loading="lazy"` on below-the-fold images and iframes only (see Q21, Q28).
-- Minify HTML/CSS/JS, turn on Brotli/gzip compression, set long-lived immutable cache headers on hashed files, and serve through a CDN.
-
-**3. Prevent layout shifts (CLS)**
-- Always set `width` and `height` (or CSS `aspect-ratio`) on images, videos, embeds, and ad slots.
-- Don't inject banners or dynamic content above existing content after load, and use `font-display: swap` (with size-adjusted fallback fonts) to avoid invisible text or jarring font jumps.
-
-**4. Keep the DOM lean & main thread fast (INP)**
-- Avoid huge, deeply nested DOM trees (Lighthouse flags >1,400 nodes) — bloated DOMs slow down style recalculation and layout.
-- Use `content-visibility: auto` on off-screen sections so the browser skips rendering them until the user scrolls close.
-- Batch DOM reads and writes to avoid layout thrashing, and animate only `transform` and `opacity` (see Q37).
-
-**Rule of thumb:** Always measure before optimizing — use the Chrome DevTools Performance panel, Lighthouse, and real-user monitoring (RUM / CrUX) to see whether TTFB, LCP, INP, or CLS is the real bottleneck.
-
----
-
-### 🔴 Q40. What is ARIA and when should you use it?
+### 🔴 Q35. What is ARIA and when should you use it?
 
 **Answer:**
 **ARIA** (Accessible Rich Internet Applications) is a set of HTML attributes that tell screen readers and assistive tech what a custom element is and what state it's in when native HTML doesn't have the right tag.
@@ -1248,32 +1120,17 @@ Optimizing HTML performance means unblocking the initial render, shrinking media
 1. **Custom composite widgets** that HTML doesn't have natively (tabs, comboboxes, tree views, custom menus) — following the **WAI-ARIA Authoring Practices Guide (APG)**.
 2. **Enhancing native HTML** where needed:
    - `aria-label` on icon-only buttons (`<button aria-label="Close">×</button>`).
-   - `aria-describedby` to link inputs to error or hint text (see Q29).
+   - `aria-describedby` to link inputs to error or hint text (see Q25).
    - `aria-live="polite"` / `"assertive"` to announce dynamic status updates.
    - `aria-hidden="true"` to hide purely decorative icons from screen readers (**watch out:** never put `aria-hidden="true"` on a focusable element!).
 
-**First Rule of ARIA:** If a native HTML tag or attribute already gives you the semantics and behavior you need, use it instead of bolting ARIA onto a `<div>` (see Q41).
+**Semantic HTML vs ARIA:** Semantic HTML gives you native roles **plus** built-in behavior (Tab focus, `Enter`/`Space`, form submission, disabled state), whereas ARIA only changes what assistive tech announces — `<div role="button">` *sounds* like a button, but won't focus or respond to `Enter`/`Space` unless you wire it up in JS (see Q21).
+
+**First Rule of ARIA:** **"No ARIA is better than bad ARIA."** If a native HTML tag or attribute already gives you the semantics and behavior you need, use it instead of bolting ARIA onto a `<div>`; when you do add an ARIA role, always pair it with the matching keyboard interactions.
 
 ---
 
-### 🔴 Q41. What is the difference between semantic HTML and ARIA?
-
-**Answer:**
-Both feed information into the Accessibility Tree (see Q42), but **semantic HTML gives you meaning *and* built-in behavior**, while **ARIA only changes what assistive tech announces**.
-
-| | Semantic HTML | ARIA |
-|---|---|---|
-| What it provides | Native role + built-in keyboard, focus, and state behavior | Role/state/property metadata exposed to assistive tech only |
-| Behavior included? | **Yes** — Tab focus, Enter/Space, form submission, disabled state | **No** — you must wire up `tabindex`, keyboard handlers, and state updates in JS |
-| Failure mode | Hard to get wrong; universally supported | Easy to misuse — broken ARIA actively harms assistive-tech users |
-
-For example, `<button>` works with keyboards and screen readers right out of the box. `<div role="button">` only *sounds* like a button — it won't focus or respond to `Enter`/`Space` unless you code all of that yourself (see Q23).
-
-**Golden rule:** **"No ARIA is better than bad ARIA."** Start with semantic HTML, reach for ARIA only to fill real gaps (custom widgets, `aria-live` updates, programmatic labels/descriptions), and always pair ARIA roles with the matching keyboard interactions.
-
----
-
-### 🔴 Q42. What is the Accessibility Tree and how are accessible names computed?
+### 🔴 Q36. What is the Accessibility Tree and how are accessible names computed?
 
 **Answer:**
 Alongside the DOM and Render Tree, the browser builds a simplified **Accessibility Tree** containing only meaningful UI nodes — each with a **role**, **name**, **description**, and **states** — which screen readers, voice control, and braille displays read through OS accessibility APIs.
@@ -1281,7 +1138,7 @@ Alongside the DOM and Render Tree, the browser builds a simplified **Accessibili
 **Key details:**
 - Each node exposes a **role** (like `button`, `link`, `heading`), **name** (like `"Submit"`), **description**, and **states** (`expanded`, `disabled`, `checked`).
 - Plain wrappers (`<div>`, `<span>`) map to the **`generic`** role, which browsers usually prune out when they have no attributes or focus.
-- Hidden elements (`display: none`, `visibility: hidden`, `hidden`, `aria-hidden="true"`) are left out of the Accessibility Tree completely.
+- Hidden elements (`display: none`, `hidden`, `aria-hidden="true"`) are excluded from the Accessibility Tree along with their entire subtree; `visibility: hidden` also excludes the element, except descendants with `visibility: visible` *are* still exposed.
 
 **Accessible Name Computation (W3C AccName priority, highest → lowest):**
 When deciding *what* a screen reader announces for an element, the browser checks in this order:
@@ -1295,7 +1152,7 @@ When deciding *what* a screen reader announces for an element, the browser check
 
 ---
 
-### 🔴 Q43. How do SSR, CSR, streaming HTML, and hydration differ?
+### 🔴 Q37. How do SSR, CSR, streaming HTML, and hydration differ?
 
 **Answer:**
 They differ in *where* the HTML is built and *how* it's delivered to the browser — which directly controls TTFB, FCP, LCP, SEO, and how quickly the page becomes interactive.
