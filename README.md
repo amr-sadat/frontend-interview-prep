@@ -37,7 +37,7 @@ Each topic contains:
 | [TypeScript](TypeScript.md) | 🚧 In progress | 35 |
 | [TypeScript Coding Problems](TypeScript-Coding-Problems.md) | 🚧 In progress | 11 (Real-World) |
 | [OOP](OOP.md) | 🚧 In progress | 28 |
-| [Angular](Angular.md) | 🚧 In progress | 42 |
+| [Angular](Angular.md) | 🚧 In progress | 46 |
 
 ## How to Use
 
