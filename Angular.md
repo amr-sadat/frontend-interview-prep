@@ -1,0 +1,1572 @@
+# 🚀 Angular Interview Preparation Guide
+> 🟢 Easy | 🟡 Medium | 🔴 Advanced
+
+Comprehensive Angular interview questions, clear explanations, and modern TypeScript examples — from components, templates, signals, DI, routing, and forms to zoneless change detection, Ivy, SSR/incremental hydration, design patterns, and large-scale architecture.
+
+---
+
+## Table of Contents
+
+### 🟢 Easy (12)
+
+- [🟢 Q1 - What is Angular, and what makes it an opinionated full-featured framework?](#-q1-what-is-angular-and-what-makes-it-an-opinionated-full-featured-framework)
+- [🟢 Q2 - What is a component in Angular, and what are standalone components?](#-q2-what-is-a-component-in-angular-and-what-are-standalone-components)
+- [🟢 Q3 - How do data binding and templates work in Angular?](#-q3-how-do-data-binding-and-templates-work-in-angular)
+- [🟢 Q4 - How do built-in control flow (`@if`, `@for`, `@switch`) and legacy structural directives compare?](#-q4-how-do-built-in-control-flow-if-for-switch-and-legacy-structural-directives-compare)
+- [🟢 Q5 - How do component inputs, outputs, and two-way binding (`input()`, `output()`, `model()`) work?](#-q5-how-do-component-inputs-outputs-and-two-way-binding-input-output-model-work)
+- [🟢 Q6 - What are Angular lifecycle hooks and render callbacks (`afterNextRender`, `afterEveryRender`)?](#-q6-what-are-angular-lifecycle-hooks-and-render-callbacks-afternextrender-aftereveryrender)
+- [🟢 Q7 - What are directives in Angular, and how do `hostDirectives` work?](#-q7-what-are-directives-in-angular-and-how-do-hostdirectives-work)
+- [🟢 Q8 - What are pipes in Angular, and how do pure vs impure pipes differ?](#-q8-what-are-pipes-in-angular-and-how-do-pure-vs-impure-pipes-differ)
+- [🟢 Q9 - How does View Encapsulation work (`Emulated`, `None`, `ShadowDom`)?](#-q9-how-does-view-encapsulation-work-emulated-none-shadowdom)
+- [🟢 Q10 - What is the typical Angular project structure, and how do smart vs dumb components differ?](#-q10-what-is-the-typical-angular-project-structure-and-how-do-smart-vs-dumb-components-differ)
+- [🟢 Q11 - How do services, the Singleton pattern, and `inject()` work in Angular?](#-q11-how-do-services-the-singleton-pattern-and-inject-work-in-angular)
+- [🟢 Q12 - How do Template-Driven Forms, Reactive Forms, and Signal Forms compare?](#-q12-how-do-template-driven-forms-reactive-forms-and-signal-forms-compare)
+
+### 🟡 Medium (14)
+
+- [🟡 Q13 - How does Angular's DI hierarchy (`ElementInjector` vs `EnvironmentInjector`), modifiers, and `providers` vs `viewProviders` work?](#-q13-how-does-angulars-di-hierarchy-elementinjector-vs-environmentinjector-modifiers-and-providers-vs-viewproviders-work)
+- [🟡 Q14 - How do `InjectionToken`, provider recipes (`useClass`, `useValue`, `useFactory`, `useExisting`), and `multi` providers work?](#-q14-how-do-injectiontoken-provider-recipes-useclass-usevalue-usefactory-useexisting-and-multi-providers-work)
+- [🟡 Q15 - What are Angular Signals (`signal`, `computed`, `effect`), and when should you use `linkedSignal`?](#-q15-what-are-angular-signals-signal-computed-effect-and-when-should-you-use-linkedsignal)
+- [🟡 Q16 - How do `toSignal()` and `toObservable()` bridge RxJS and Signals, and how do you prevent memory leaks?](#-q16-how-do-tosignal-and-toobservable-bridge-rxjs-and-signals-and-how-do-you-prevent-memory-leaks)
+- [🟡 Q17 - How does Angular's Change Detection work (`Default` vs `OnPush`), and what triggers a check?](#-q17-how-does-angulars-change-detection-work-default-vs-onpush-and-what-triggers-a-check)
+- [🟡 Q18 - What is the difference between `viewChild` and `contentChild`, and how does content projection (`<ng-content>`) work?](#-q18-what-is-the-difference-between-viewchild-and-contentchild-and-how-does-content-projection-ng-content-work)
+- [🟡 Q19 - How does Angular Router handle lazy loading (`loadComponent`, `loadChildren`), preloading, and input binding?](#-q19-how-does-angular-router-handle-lazy-loading-loadcomponent-loadchildren-preloading-and-input-binding)
+- [🟡 Q20 - How do functional route guards (`CanActivateFn`, `CanMatchFn`, `CanDeactivateFn`) and resolvers (`ResolveFn`) work?](#-q20-how-do-functional-route-guards-canactivatefn-canmatchfn-candeactivatefn-and-resolvers-resolvefn-work)
+- [🟡 Q21 - How do `HttpClient`, functional interceptors, `HttpContextToken`, and `resource` / `httpResource` work?](#-q21-how-do-httpclient-functional-interceptors-httpcontexttoken-and-resource--httpresource-work)
+- [🟡 Q22 - How do typed Reactive Forms, custom/async validators, `FormArray`, and `ControlValueAccessor` work?](#-q22-how-do-typed-reactive-forms-customasync-validators-formarray-and-controlvalueaccessor-work)
+- [🟡 Q23 - What are `@defer` deferrable views, their triggers, and layout-stability best practices?](#-q23-what-are-defer-deferrable-views-their-triggers-and-layout-stability-best-practices)
+- [🟡 Q24 - What is the Facade pattern in Angular, and when should you use it?](#-q24-what-is-the-facade-pattern-in-angular-and-when-should-you-use-it)
+- [🟡 Q25 - How do you implement the Repository and Strategy patterns in Angular with DI?](#-q25-how-do-you-implement-the-repository-and-strategy-patterns-in-angular-with-di)
+- [🟡 Q26 - What is the difference between `CoreModule` and `SharedModule`, and how does standalone Angular replace them?](#-q26-what-is-the-difference-between-coremodule-and-sharedmodule-and-how-does-standalone-angular-replace-them)
+
+### 🔴 Advanced (16)
+
+- [🔴 Q27 - How does Zone.js work under the hood, and how does Zoneless Angular replace it?](#-q27-how-does-zonejs-work-under-the-hood-and-how-does-zoneless-angular-replace-it)
+- [🔴 Q28 - How does Angular's Ivy compiler work (locality, incremental DOM, tree-shaking, AOT vs JIT)?](#-q28-how-does-angulars-ivy-compiler-work-locality-incremental-dom-tree-shaking-aot-vs-jit)
+- [🔴 Q29 - How do SSR, hybrid rendering (`ServerRoute`), non-destructive hydration, and incremental hydration work?](#-q29-how-do-ssr-hybrid-rendering-serverroute-non-destructive-hydration-and-incremental-hydration-work)
+- [🔴 Q30 - How do you write SSR-safe Angular code (browser APIs, request tokens, HTTP transfer cache, `PendingTasks`)?](#-q30-how-do-you-write-ssr-safe-angular-code-browser-apis-request-tokens-http-transfer-cache-pendingtasks)
+- [🔴 Q31 - What causes `ExpressionChangedAfterItHasBeenCheckedError` (`NG0100`), and how do you fix it properly?](#-q31-what-causes-expressionchangedafterithasbeencheckederror-ng0100-and-how-do-you-fix-it-properly)
+- [🔴 Q32 - How do `InjectionContext`, `runInInjectionContext`, and `EnvironmentInjector` work?](#-q32-how-do-injectioncontext-runininjectioncontext-and-environmentinjector-work)
+- [🔴 Q33 - How do `afterRenderEffect` render phases prevent layout thrashing with third-party DOM libraries?](#-q33-how-do-afterrendereffect-render-phases-prevent-layout-thrashing-with-third-party-dom-libraries)
+- [🔴 Q34 - How would you architect a large-scale Angular application with domain layers and an Nx monorepo?](#-q34-how-would-you-architect-a-large-scale-angular-application-with-domain-layers-and-an-nx-monorepo)
+- [🔴 Q35 - How do Micro Frontends work in Angular (Module Federation / Native Federation), and what are the trade-offs?](#-q35-how-do-micro-frontends-work-in-angular-module-federation--native-federation-and-what-are-the-trade-offs)
+- [🔴 Q36 - How would you implement the Command pattern for undo/redo in Angular with Signals?](#-q36-how-would-you-implement-the-command-pattern-for-undoredo-in-angular-with-signals)
+- [🔴 Q37 - How does Angular's Signals reactive graph work under the hood (push-pull, glitch-free, custom `equal`)?](#-q37-how-does-angulars-signals-reactive-graph-work-under-the-hood-push-pull-glitch-free-custom-equal)
+- [🔴 Q38 - How do the Bridge pattern (`InjectionToken` + `useExisting`) and Lightweight Injection Tokens work?](#-q38-how-do-the-bridge-pattern-injectiontoken--useexisting-and-lightweight-injection-tokens-work)
+- [🔴 Q39 - How do you render Dynamic Components at runtime (`createComponent`, `NgComponentOutlet`, bindings)?](#-q39-how-do-you-render-dynamic-components-at-runtime-createcomponent-ngcomponentoutlet-bindings)
+- [🔴 Q40 - How does `RouteReuseStrategy` work for caching detached route views, and what are its memory pitfalls?](#-q40-how-does-routereusestrategy-work-for-caching-detached-route-views-and-what-are-its-memory-pitfalls)
+- [🔴 Q41 - How do you handle global and HTTP errors in modern/zoneless Angular (`ErrorHandler`, global listeners)?](#-q41-how-do-you-handle-global-and-http-errors-in-modernzoneless-angular-errorhandler-global-listeners)
+- [🔴 Q42 - How do you profile and optimize a sluggish enterprise Angular dashboard?](#-q42-how-do-you-profile-and-optimize-a-sluggish-enterprise-angular-dashboard)
+
+---
+
+## Interview Questions
+
+### 🟢 Q1. What is Angular, and what makes it an opinionated full-featured framework?
+
+**Answer:**
+Angular is a TypeScript-first web application framework maintained by Google. Unlike UI libraries that focus mainly on the view layer, Angular ships with an integrated, first-party toolkit for building production web apps:
+
+- **Built-in platform pieces:** Component model, fine-grained reactivity (**Signals**), hierarchical **Dependency Injection (DI)**, **Router**, **Forms**, **HttpClient**, **SSR & Hydration**, **i18n**, and **Angular CLI** (scaffolding, builds, automated code migrations).
+- **TypeScript & AOT compilation:** Templates are type-checked and compiled ahead of time (AOT) into efficient DOM instructions, catching template typos and binding mismatches at build time.
+- **Consistency at scale:** Opinionated conventions make large multi-team codebases predictable to onboard and maintain.
+
+| Dimension | AngularJS (1.x, EOL Dec 2021) | Modern Angular (2+ / v17–v21+) |
+| --- | --- | --- |
+| Language | JavaScript | TypeScript |
+| Architecture | MVC (`$scope`, controllers) | Component-based (standalone by default) |
+| Reactivity / CD | Dirty checking (`$digest` loop) | Signals + Zoneless (or Zone.js + `OnPush`) |
+| Compiler / Rendering | Runtime DOM parsing | Ivy AOT compiler + Incremental DOM |
+| DI | Name-based / string annotations | Hierarchical DI with TypeScript tokens & `inject()` |
+
+---
+
+### 🟢 Q2. What is a component in Angular, and what are standalone components?
+
+**Answer:**
+A **component** is the fundamental UI building block in Angular. It combines a TypeScript class (state and behavior), an HTML template, and scoped CSS styles, bound together by the `@Component` decorator.
+
+**Standalone components** (introduced in Angular 14 and the **default since Angular 19** — no `standalone: true` needed) declare their own template dependencies in `imports: [...]` directly, removing the need for `NgModule` boilerplate.
+
+```typescript
+import { ChangeDetectionStrategy, Component, input, output } from "@angular/core";
+import { DatePipe } from "@angular/common";
+
+export interface User {
+  id: string;
+  name: string;
+  joinedAt: Date;
+}
+
+@Component({
+  selector: "app-user-card",
+  imports: [DatePipe],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <article class="card">
+      <h3>{{ user().name }}</h3>
+      <p>Joined {{ user().joinedAt | date: "mediumDate" }}</p>
+      <button type="button" (click)="selected.emit(user())">Select</button>
+    </article>
+  `,
+})
+export class UserCard {
+  readonly user = input.required<User>();
+  readonly selected = output<User>();
+}
+```
+
+```typescript
+// Bootstrapping a standalone app (main.ts)
+import { bootstrapApplication } from "@angular/platform-browser";
+import { provideRouter } from "@angular/router";
+import { provideHttpClient } from "@angular/common/http";
+import { App } from "./app/app";
+import { routes } from "./app/app.routes";
+
+bootstrapApplication(App, {
+  providers: [provideRouter(routes), provideHttpClient()],
+});
+```
+
+- **Why standalone won:** Less boilerplate, explicit per-component dependencies, better tree-shaking, simpler lazy loading (`loadComponent`), and a requirement for `@defer` code splitting.
+- **Note:** Prefer `host: { ... }` metadata in `@Component` over `@HostBinding`/`@HostListener` for setting host attributes, classes, and events.
+
+---
+
+### 🟢 Q3. How do data binding and templates work in Angular?
+
+**Answer:**
+Data binding connects component state to the DOM in four ways:
+
+1. **Interpolation `{{ expr }}`** — Renders a value as text (one-way: component → DOM). Angular automatically sanitizes values to prevent XSS.
+2. **Property binding `[prop]="expr"`** — Binds a DOM property, component input, or directive input (one-way: component → DOM). Use `[attr.aria-label]`, `[class.active]`, and `[style.width.px]` for attributes, classes, and styles.
+3. **Event binding `(event)="handler($event)"`** — Listens to DOM events or component outputs (one-way: DOM → component). Supports key filters like `(keydown.enter)="submit()"`.
+4. **Two-way binding `[(prop)]="value"`** — "Banana in a box" syntax combining `[prop]="value"` and `(propChange)="value = $event"` (used with `[(ngModel)]` or signal `model()` inputs).
+
+```html
+<!-- Interpolation -->
+<h2>{{ title() }}</h2>
+
+<!-- Property, attribute, class, and style bindings -->
+<button
+  type="button"
+  [disabled]="isSaving()"
+  [attr.aria-busy]="isSaving()"
+  [class.is-loading]="isSaving()"
+  (click)="save($event)"
+>
+  Save
+</button>
+
+<!-- Two-way binding with a model() input -->
+<app-counter [(value)]="count" />
+```
+
+- **Property vs Attribute:** HTML attributes initialize DOM properties; after creation, `[value]` updates the live DOM property while `[attr.colspan]` updates the HTML attribute (needed for attributes with no matching DOM property, such as `aria-*`, `data-*`, or `colspan`).
+
+---
+
+### 🟢 Q4. How do built-in control flow (`@if`, `@for`, `@switch`) and legacy structural directives compare?
+
+**Answer:**
+Angular 17 introduced **built-in template control flow** (`@if`, `@for`, `@switch`), which compiles directly into Ivy instructions without importing `CommonModule` or creating extra `<ng-template>` wrappers.
+
+```html
+@if (user(); as currentUser) {
+  <h2>Welcome, {{ currentUser.name }}</h2>
+} @else {
+  <p>Please sign in.</p>
+}
+
+@for (item of items(); track item.id) {
+  <li>{{ $index + 1 }}. {{ item.name }}</li>
+} @empty {
+  <li>No items found.</li>
+}
+
+@switch (status()) {
+  @case ("loading") {
+    <app-spinner />
+  }
+  @case ("error") {
+    <p>Something went wrong.</p>
+  }
+  @default {
+    <app-results />
+  }
+}
+```
+
+| Feature | Legacy (`*ngIf`, `*ngFor`, `*ngSwitch`) | Built-in (`@if`, `@for`, `@switch`) |
+| --- | --- | --- |
+| Imports needed | `CommonModule` or individual directives | None (built into the template compiler) |
+| `track` in loops | Optional (`trackBy` function) — easy to forget | **Mandatory** (`track item.id` or `track $index`) |
+| Empty list state | Manual `*ngIf="items.length === 0"` | Built-in `@empty` block |
+| Type narrowing | Limited in `*ngSwitchCase` | Full TypeScript narrowing in `@if` and `@switch` |
+| Performance | Extra directive/view overhead | Faster diffing algorithm, smaller runtime footprint |
+
+- **Why `track` matters in `@for`:** It gives each item a stable identity so Angular reuses existing DOM nodes (preserving focus, input state, and animations) instead of destroying and recreating rows on list updates. Use a unique ID (`track item.id`), and only fall back to `track $index` for static lists that never reorder or mutate.
+
+---
+
+### 🟢 Q5. How do component inputs, outputs, and two-way binding (`input()`, `output()`, `model()`) work?
+
+**Answer:**
+Modern Angular provides signal-based component APIs that replace decorator-based `@Input()` and `@Output()` with stronger type safety and native reactivity:
+
+- **`input()` / `input.required<T>()`:** Returns a read-only `InputSignal<T>`. Because it is a signal, you can derive values directly with `computed()` instead of writing `ngOnChanges` boilerplate. Supports `transform` (e.g., `booleanAttribute`, `numberAttribute`) and `alias`.
+- **`output<T>()`:** Emits events to parent components via `.emit(value)`. It is lighter than `EventEmitter` (does not extend RxJS `Subject`) and can still bridge to RxJS via `outputToObservable()` / `outputFromObservable()`.
+- **`model<T>()`:** A writable signal that automatically pairs an input and a `<name>Change` output for two-way binding (`[(value)]="..."`).
+
+```typescript
+import {
+  booleanAttribute,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  input,
+  model,
+  output,
+} from "@angular/core";
+
+@Component({
+  selector: "app-quantity-picker",
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <button type="button" [disabled]="disabled() || quantity() <= 1" (click)="step(-1)">-</button>
+    <span>{{ label() }}</span>
+    <button type="button" [disabled]="disabled()" (click)="step(1)">+</button>
+  `,
+})
+export class QuantityPicker {
+  readonly itemName = input.required<string>();
+  readonly disabled = input(false, { transform: booleanAttribute });
+  readonly quantity = model(1); // supports [(quantity)]="cartQty"
+  readonly limitReached = output<number>();
+
+  protected readonly label = computed(() => `${this.itemName()}: ${this.quantity()}`);
+
+  protected step(delta: number): void {
+    const next = Math.max(1, this.quantity() + delta);
+    this.quantity.set(next);
+    if (next >= 10) this.limitReached.emit(next);
+  }
+}
+```
+
+- **Watch out:** Keep `transform` functions pure, and avoid naming inputs after native DOM properties (`title`, `id`, `hidden`) to prevent attribute/property collisions.
+
+---
+
+### 🟢 Q6. What are Angular lifecycle hooks and render callbacks (`afterNextRender`, `afterEveryRender`)?
+
+**Answer:**
+Lifecycle hooks let you run code at specific moments from component creation to destruction.
+
+**Execution order:**
+1. **`constructor`** — Class instantiation and `inject()` calls. Inputs are not bound yet.
+2. **`ngOnChanges`** — Runs whenever a decorator `@Input()` changes (including once before `ngOnInit`). *With signal `input()`, prefer `computed()` instead.*
+3. **`ngOnInit`** — Runs once after initial inputs are set. Good for one-time initialization.
+4. **`ngDoCheck`** — Runs on every change detection cycle for custom change detection. Avoid heavy work here.
+5. **`ngAfterContentInit`** — Runs once after projected content (`<ng-content>`) is initialized.
+6. **`ngAfterContentChecked`** — Runs after every check of projected content.
+7. **`ngAfterViewInit`** — Runs once after the component's own view and child views are initialized.
+8. **`ngAfterViewChecked`** — Runs after every check of the component's view.
+9. **`ngOnDestroy`** — Runs right before the component is destroyed (cleanup timers, listeners, subscriptions; or use `DestroyRef.onDestroy()`).
+
+**Browser-only render callbacks (Angular 17+):**
+- **`afterNextRender()`** — Runs **once** in the browser after the next DOM render finishes. Ideal for initializing third-party DOM/canvas/chart libraries and SSR-safe because it never runs on the server.
+- **`afterEveryRender()`** — Runs in the browser after **every** render cycle. Supports phased callbacks (`earlyRead`, `write`, `read`) to avoid layout thrashing (see Q33).
+
+```typescript
+import { afterNextRender, Component, ElementRef, viewChild } from "@angular/core";
+
+@Component({
+  selector: "app-search-box",
+  template: `<input #box type="search" />`,
+})
+export class SearchBox {
+  private readonly box = viewChild.required<ElementRef<HTMLInputElement>>("box");
+
+  constructor() {
+    // Runs once on the client after the DOM is painted (SSR-safe)
+    afterNextRender(() => {
+      this.box().nativeElement.focus();
+    });
+  }
+}
+```
+
+---
+
+### 🟢 Q7. What are directives in Angular, and how do `hostDirectives` work?
+
+**Answer:**
+Directives attach reusable behavior or DOM transformations to elements:
+
+1. **Components** — Directives with a template.
+2. **Attribute directives** — Change the appearance or behavior of an existing element (e.g., `RouterLink`, `[ngClass]`, custom `[appTooltip]`).
+3. **Structural directives** — Add, remove, or repeat DOM views via `TemplateRef` and `ViewContainerRef` (e.g., `*appHasPermission="'admin'"`). For standard conditionals/loops, prefer built-in `@if`/`@for`/`@switch`.
+
+**Directive Composition API (`hostDirectives`):**
+Instead of using deep class inheritance to share behavior across components, `hostDirectives` lets you compose standalone directives directly onto a component or directive's host element — and selectively expose their inputs and outputs.
+
+```typescript
+import { Component, Directive, input, output } from "@angular/core";
+
+@Directive({
+  selector: "[appTrackClick]",
+  host: { "(click)": "tracked.emit(eventName())" },
+})
+export class TrackClick {
+  readonly eventName = input.required<string>();
+  readonly tracked = output<string>();
+}
+
+@Component({
+  selector: "app-cta-button",
+  template: `<button type="button"><ng-content /></button>`,
+  hostDirectives: [
+    {
+      directive: TrackClick,
+      inputs: ["eventName: trackEvent"],
+      outputs: ["tracked"],
+    },
+  ],
+})
+export class CtaButton {}
+```
+
+- **Why `hostDirectives` matters:** Composition over inheritance — you can attach tooltip, focus-trap, analytics, or disabled behavior cleanly without polluting the component's class hierarchy.
+
+---
+
+### 🟢 Q8. What are pipes in Angular, and how do pure vs impure pipes differ?
+
+**Answer:**
+A **pipe** transforms values declaratively in a template (`{{ price() | currency: 'USD' }}`). Built-in pipes include `DatePipe`, `CurrencyPipe`, `DecimalPipe`, `PercentPipe`, `UpperCasePipe`, `JsonPipe`, and `AsyncPipe`.
+
+| Aspect | Pure Pipe (`pure: true`, default) | Impure Pipe (`pure: false`) |
+| --- | --- | --- |
+| When `transform()` runs | Only when an input primitive changes or an object **reference** changes | On **every** change detection cycle (mouse move, timer, any event) |
+| Performance | Fast (memoized by Angular) | Expensive if computation is non-trivial |
+| Mutating an array in place | Does **not** re-run (`items.push(x)`) | Re-runs (detects in-place mutation) |
+| Example | `DatePipe`, `CurrencyPipe`, custom formatters | `AsyncPipe` (must react to async emissions) |
+
+```typescript
+import { Pipe, PipeTransform } from "@angular/core";
+
+@Pipe({ name: "truncate", pure: true })
+export class TruncatePipe implements PipeTransform {
+  transform(value: string, maxLength = 80): string {
+    return value.length > maxLength ? `${value.slice(0, maxLength)}…` : value;
+  }
+}
+```
+
+- **Best practices:**
+  - Keep custom pipes **pure** and return new array/object references when data changes (or derive filtered/sorted lists with `computed()` instead of impure pipes).
+  - Avoid calling heavy component methods directly in templates; use a `computed()` signal or a pure pipe instead.
+  - Outside templates, share a plain TypeScript utility function rather than injecting a pipe class to call `.transform()`.
+
+---
+
+### 🟢 Q9. How does View Encapsulation work (`Emulated`, `None`, `ShadowDom`)?
+
+**Answer:**
+View Encapsulation controls how a component's CSS is scoped so styles do not accidentally leak across the app.
+
+| Mode | How it works | Scoping | Trade-offs |
+| --- | --- | --- | --- |
+| `ViewEncapsulation.Emulated` (**default**) | Angular rewrites selectors with unique attributes (`_ngcontent-xxx`) | Component styles stay scoped; global styles still cascade in | Works everywhere, no Shadow DOM quirks |
+| `ViewEncapsulation.ShadowDom` | Attaches a native browser Shadow Root to the host element | Strict two-way isolation (global styles don't leak in either) | Great for Web Components (`@angular/elements`), but global utility CSS (e.g. Tailwind) won't apply inside unless imported |
+| `ViewEncapsulation.None` | Injects styles globally into `<head>` without scoping | None — styles apply app-wide | Easy to cause collisions; use only for global themes or third-party style overrides |
+
+- **`:host` selector:** Targets the component's own host element (e.g., `:host { display: block; }` or `:host(.active) { border-color: blue; }`).
+- **Avoid `::ng-deep`:** It is deprecated because it breaks encapsulation and leaks styles globally unless scoped under `:host`. Prefer CSS custom properties (`--card-bg`) for styling child internals cleanly.
+
+---
+
+### 🟢 Q10. What is the typical Angular project structure, and how do smart vs dumb components differ?
+
+**Answer:**
+A clean Angular app separates app-wide infrastructure, reusable UI primitives, and domain features:
+
+```text
+src/app/
+├── core/                  # App-wide singletons: auth, interceptors, guards, layout shell
+├── shared/                # Stateless reusable UI components, directives, pipes
+├── features/              # Lazy-loaded business domains
+│   ├── orders/
+│   │   ├── data-access/   # API services, stores, models
+│   │   ├── ui/            # Presentational (dumb) components
+│   │   ├── pages/         # Container (smart) route components
+│   │   └── orders.routes.ts
+│   └── users/
+├── app.config.ts          # Root providers (router, HTTP, hydration, zoneless)
+├── app.routes.ts          # Top-level lazy routes
+└── app.ts                 # Root shell component
+```
+
+**Smart (Container) vs Dumb (Presentational) components:**
+
+| Aspect | Smart (Container) Component | Dumb (Presentational) Component |
+| --- | --- | --- |
+| Responsibility | Orchestrates data fetching, state, routing, side effects | Renders UI and emits user intent |
+| Dependencies | Injects facades, services, stores, `Router` | Zero service/store dependencies — only `input()` and `output()` |
+| Reusability | Tied to a specific route or feature | Highly reusable across features |
+| Testing | Needs mocked services/router | Trivial unit tests (pass inputs, assert DOM & outputs) |
+
+```typescript
+// Smart container
+@Component({
+  selector: "app-users-page",
+  imports: [UserList],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `<app-user-list [users]="users()" (selected)="openUser($event)" />`,
+})
+export class UsersPage {
+  private readonly facade = inject(UsersFacade);
+  private readonly router = inject(Router);
+
+  protected readonly users = this.facade.users;
+
+  protected openUser(user: User): void {
+    this.router.navigate(["/users", user.id]);
+  }
+}
+```
+
+---
+
+### 🟢 Q11. How do services, the Singleton pattern, and `inject()` work in Angular?
+
+**Answer:**
+A **service** is a class (marked with `@Injectable`) that encapsulates business logic, data fetching, or shared state outside components.
+
+- **Singleton pattern via `providedIn: 'root'`:** Registers the service with the root `EnvironmentInjector`. Angular creates **one shared instance** for the entire app, and if nothing injects it, the bundler **tree-shakes** it out of the build.
+- **Component-scoped instance:** Listing a service in `@Component({ providers: [FormWizardStore] })` creates a fresh instance per component instance and destroys it when the component is destroyed.
+- **`inject()` function (preferred over constructor injection):**
+  - Works in class field initializers, constructors, functional route guards, functional HTTP interceptors, and factory functions.
+  - Preserves exact TypeScript types (even with `InjectionToken<T>` and `{ optional: true }`).
+  - Eliminates `super(...)` parameter forwarding in class inheritance.
+
+```typescript
+import { inject, Injectable, signal } from "@angular/core";
+import { HttpClient } from "@angular/common/http";
+
+@Injectable({ providedIn: "root" })
+export class AuthService {
+  private readonly http = inject(HttpClient);
+  private readonly _currentUser = signal<User | null>(null);
+
+  readonly currentUser = this._currentUser.asReadonly();
+
+  logout(): void {
+    this._currentUser.set(null);
+  }
+}
+```
+
+---
+
+### 🟢 Q12. How do Template-Driven Forms, Reactive Forms, and Signal Forms compare?
+
+**Answer:**
+Angular supports three form approaches depending on complexity and Angular version:
+
+| Aspect | Template-Driven (`FormsModule`) | Reactive Forms (`ReactiveFormsModule`) | Signal Forms (`@angular/forms/signals`) |
+| --- | --- | --- | --- |
+| Source of truth | Template (`ngModel`, directives) | TypeScript (`FormGroup`, `FormControl`, `FormArray`) | Signal model (`form(modelSignal, schema)`) |
+| Reactivity | Two-way binding, async control creation | RxJS (`valueChanges`, `statusChanges`) | Fine-grained Signals (synchronous reads, `computed()`) |
+| Validation | HTML attributes & validator directives | Pure functions (`Validators.required`, custom fns) | Declarative schema rules (`required`, `email`, cross-field) |
+| Dynamic fields / testing | Harder for complex dynamic rows | Strong, battle-tested, strongly typed | Minimal boilerplate, native zoneless & signal integration |
+| Best for | Very simple forms (login, newsletter) | Complex enterprise forms in existing apps | Modern greenfield Angular apps (v21+ / stable in v22+) |
+
+```typescript
+// Typed Reactive Form example
+import { Component, inject } from "@angular/core";
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
+
+@Component({
+  selector: "app-login-form",
+  imports: [ReactiveFormsModule],
+  template: `
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <input type="email" formControlName="email" />
+      <input type="password" formControlName="password" />
+      <button type="submit" [disabled]="form.invalid">Sign in</button>
+    </form>
+  `,
+})
+export class LoginForm {
+  private readonly fb = inject(NonNullableFormBuilder);
+
+  protected readonly form = this.fb.group({
+    email: ["", [Validators.required, Validators.email]],
+    password: ["", [Validators.required, Validators.minLength(8)]],
+  });
+
+  protected submit(): void {
+    if (this.form.invalid) return;
+    const { email, password } = this.form.getRawValue(); // typed as { email: string; password: string }
+    console.log(email, password.length);
+  }
+}
+```
+
+---
+
+### 🟡 Q13. How does Angular's DI hierarchy (`ElementInjector` vs `EnvironmentInjector`), modifiers, and `providers` vs `viewProviders` work?
+
+**Answer:**
+Angular maintains **two parallel injector hierarchies**:
+
+1. **`ElementInjector` hierarchy:** Mirrors the DOM / component tree. Configured via `providers` or `viewProviders` on `@Component` / `@Directive`.
+2. **`EnvironmentInjector` hierarchy:** Root injector (`providedIn: 'root'`, `appConfig.providers`) plus route-level `providers` on lazy-loaded routes (`{ path: 'admin', providers: [AdminService] }`).
+
+**Resolution order when a component calls `inject(Token)`:**
+1. Walk **up** the `ElementInjector` tree from the requesting element to the root component.
+2. If not found, walk **up** the `EnvironmentInjector` tree (closest route injector → root injector → platform injector → `NullInjector`).
+3. If still not found, throw `NullInjectorError` (unless `{ optional: true }`).
+
+**Resolution modifiers (options object in `inject()`):**
+- `{ optional: true }` — Return `null` instead of throwing if not found.
+- `{ self: true }` — Only check the current element's injector; never walk up.
+- `{ skipSelf: true }` — Skip the current element and start looking at its parent (useful for decorating/wrapping a parent service).
+- `{ host: true }` — Stop searching at the host component's view boundary.
+
+**`providers` vs `viewProviders`:**
+- **`providers`:** Visible to the component, its template children, **and** projected content (`<ng-content>`).
+- **`viewProviders`:** Visible to the component and its template children, **NOT** to projected content. Use this to keep an internal service private so consumer-projected components cannot accidentally inject or override it.
+
+```typescript
+const logger = inject(LoggerService, { optional: true });
+const parentTracker = inject(TrackerService, { skipSelf: true, optional: true });
+```
+
+---
+
+### 🟡 Q14. How do `InjectionToken`, provider recipes (`useClass`, `useValue`, `useFactory`, `useExisting`), and `multi` providers work?
+
+**Answer:**
+Because TypeScript interfaces are erased at runtime, you cannot use an `interface` as a DI token. Instead, use an **`InjectionToken<T>`** for non-class dependencies (config objects, interfaces, feature flags, browser globals).
+
+**Provider recipes:**
+- **`useClass`:** Instantiate a specific class (swap implementations for testing or environments).
+- **`useValue`:** Provide a static value or config object.
+- **`useFactory`:** Compute a dependency dynamically at runtime (use `inject()` inside the factory — no `deps: [...]` array needed).
+- **`useExisting`:** Alias one token to an already-provided token (shares the exact same instance, unlike `useClass` which creates a second instance).
+- **`multi: true`:** Register multiple providers under one token; injecting it returns an array `T[]` (used by `APP_INITIALIZER`, `NG_VALIDATORS`, plugin registries).
+
+```typescript
+import { inject, InjectionToken, Provider } from "@angular/core";
+
+export interface ApiConfig {
+  baseUrl: string;
+  timeoutMs: number;
+}
+
+export const API_CONFIG = new InjectionToken<ApiConfig>("API_CONFIG");
+export const ANALYTICS_SINKS = new InjectionToken<AnalyticsSink[]>("ANALYTICS_SINKS");
+
+export const appProviders: Provider[] = [
+  { provide: API_CONFIG, useValue: { baseUrl: "/api/v2", timeoutMs: 5000 } },
+  {
+    provide: StorageService,
+    useFactory: () => {
+      const cfg = inject(API_CONFIG);
+      return new HttpStorageService(cfg.baseUrl);
+    },
+  },
+  // Multi-provider: injecting ANALYTICS_SINKS returns [ConsoleSink, SentrySink]
+  { provide: ANALYTICS_SINKS, useClass: ConsoleSink, multi: true },
+  { provide: ANALYTICS_SINKS, useClass: SentrySink, multi: true },
+];
+```
+
+---
+
+### 🟡 Q15. What are Angular Signals (`signal`, `computed`, `effect`), and when should you use `linkedSignal`?
+
+**Answer:**
+Signals are Angular's synchronous, fine-grained reactive primitives. A signal holds a value and notifies only the exact consumers (templates, `computed`s, `effect`s) that read it.
+
+- **`signal(initial)`:** Writable state container (`.set()`, `.update()`, `.asReadonly()`).
+- **`computed(() => ...)`:** Read-only derived state. Lazily evaluated, memoized, and automatically tracks every signal read inside it.
+- **`linkedSignal(...)`:** Writable derived state. Resets automatically when its source signal changes, **while still allowing manual `.set()` / `.update()` overrides** in between.
+- **`effect((onCleanup) => ...)`:** Runs a side effect (analytics, `localStorage` sync, imperative APIs) when tracked signals change. **Never use `effect()` to copy/sync state into another signal** — use `computed()` or `linkedSignal()` instead.
+
+```typescript
+import { computed, effect, linkedSignal, signal } from "@angular/core";
+
+interface ShippingOption {
+  id: string;
+  label: string;
+}
+
+const options = signal<ShippingOption[]>([
+  { id: "std", label: "Standard" },
+  { id: "exp", label: "Express" },
+]);
+
+// Writable derived state: preserves previous choice if still valid, else resets to first
+const selectedOption = linkedSignal<ShippingOption[], ShippingOption>({
+  source: options,
+  computation: (nextOptions, previous) =>
+    nextOptions.find((o) => o.id === previous?.value.id) ?? nextOptions[0],
+});
+
+const summary = computed(() => `Shipping: ${selectedOption().label}`);
+
+// Side effect with cleanup
+effect((onCleanup) => {
+  const id = selectedOption().id;
+  const timer = setTimeout(() => console.log("Analytics:", id), 300);
+  onCleanup(() => clearTimeout(timer));
+});
+```
+
+- **Key interview distinction:** `computed()` is strictly read-only; `linkedSignal()` is writable and resets when its source changes (classic examples: resetting `currentPage` to `1` when search filters change, or resetting a selected option when the available list changes).
+- **`untracked(() => sig())`:** Reads a signal inside a `computed` or `effect` without creating a dependency on it.
+
+---
+
+### 🟡 Q16. How do `toSignal()` and `toObservable()` bridge RxJS and Signals, and how do you prevent memory leaks?
+
+**Answer:**
+Signals and RxJS solve different problems and complement each other:
+- **Signals:** Synchronous UI state, derived state (`computed`), template rendering.
+- **RxJS:** Asynchronous event streams, race conditions (`switchMap`, `exhaustMap`), debouncing (`debounceTime`), retries, WebSockets.
+
+**Bridging with `@angular/core/rxjs-interop`:**
+- **`toSignal(obs$, { initialValue })`:** Subscribes to an `Observable` and exposes its latest value as a read-only `Signal`. Automatically unsubscribes when the injection context (component/service) is destroyed.
+  - Without `initialValue` (or `requireSync: true` for synchronous `BehaviorSubject`s), its type is `Signal<T | undefined>`.
+  - Subscribes **eagerly** (unlike `async` pipe, which subscribes when rendered).
+- **`toObservable(sig)`:** Converts a `Signal` into an `Observable` (uses an internal `effect`, so rapid synchronous signal updates are **glitched/coalesced** and only the stabilized value is emitted).
+
+```typescript
+import { Component, inject, signal } from "@angular/core";
+import { toObservable, toSignal } from "@angular/core/rxjs-interop";
+import { debounceTime, distinctUntilChanged, switchMap } from "rxjs";
+
+@Component({ selector: "app-user-search", template: `...` })
+export class UserSearch {
+  private readonly api = inject(UsersApi);
+  readonly query = signal("");
+
+  // Signal → RxJS for debounce + switchMap cancellation → Signal for template
+  readonly results = toSignal(
+    toObservable(this.query).pipe(
+      debounceTime(250),
+      distinctUntilChanged(),
+      switchMap((q) => this.api.search(q)),
+    ),
+    { initialValue: [] },
+  );
+}
+```
+
+**Preventing memory leaks:**
+1. Prefer `toSignal()`, `httpResource()`, or the `async` pipe so you rarely call `.subscribe()` manually.
+2. When manual subscription is required, pipe **`takeUntilDestroyed()`** (inside an injection context, or pass `this.destroyRef = inject(DestroyRef)` outside one).
+3. Use `DestroyRef.onDestroy(() => ...)` for cleaning up non-RxJS resources (event listeners, `ResizeObserver`, timers).
+
+---
+
+### 🟡 Q17. How does Angular's Change Detection work (`Default` vs `OnPush`), and what triggers a check?
+
+**Answer:**
+Change detection synchronizes component state with the DOM.
+
+- **`ChangeDetectionStrategy.Default`:** On every CD cycle, Angular traverses the entire component tree top-down and re-evaluates bindings in every component (unless skipped by an `OnPush` ancestor).
+- **`ChangeDetectionStrategy.OnPush`:** Angular skips checking the component subtree unless one of these happens:
+  1. An **input reference** changes (`@Input()` or signal `input()`).
+  2. A **template event** originates from the component or one of its descendants.
+  3. An **`async` pipe** inside the template emits a new value.
+  4. A **Signal read in the template** notifies a change (in Angular 17+, this enables **local change detection** — Angular marks only the affected view and walks the path to it without checking dirty siblings!).
+  5. `ChangeDetectorRef.markForCheck()` is called manually.
+
+**`markForCheck()` vs `detectChanges()`:**
+- `markForCheck()` marks the component and its ancestors as dirty so they are checked on the **next** scheduled CD cycle (safe and idiomatic).
+- `detectChanges()` runs synchronous CD immediately on this component and its children (useful for detached views or tests, but can hurt performance if abused).
+
+- **Best practice:** Use `ChangeDetectionStrategy.OnPush` on every component, treat inputs as immutable, and use Signals so your app is ready for **Zoneless** mode (see Q27).
+
+---
+
+### 🟡 Q18. What is the difference between `viewChild` and `contentChild`, and how does content projection (`<ng-content>`) work?
+
+**Answer:**
+- **View queries (`viewChild`, `viewChildren`):** Search elements, directives, or components defined inside the component's **own template**.
+- **Content queries (`contentChild`, `contentChildren`):** Search elements, directives, or components **projected into** the component by its parent via `<ng-content>`.
+
+Modern Angular provides signal-based queries (`viewChild()`, `contentChildren()`) that return readonly `Signal`s, eliminating `@ViewChild` + `ngAfterViewInit` boilerplate.
+
+```typescript
+import { Component, computed, contentChildren, ElementRef, viewChild } from "@angular/core";
+
+@Component({
+  selector: "app-card",
+  template: `
+    <section #container class="card">
+      <header>
+        <ng-content select="[card-title]">Untitled Card</ng-content>
+      </header>
+      <div class="body">
+        <ng-content />
+      </div>
+    </section>
+  `,
+})
+export class Card {
+  // Own template query (required throws NG0951 if read before view exists or inside false @if)
+  readonly container = viewChild.required<ElementRef<HTMLElement>>("container");
+
+  // Projected content query (pass { descendants: true } to match nested projected items)
+  readonly actions = contentChildren(CardAction, { descendants: true });
+  readonly hasActions = computed(() => this.actions().length > 0);
+}
+```
+
+**Content projection gotchas interviewers love:**
+- **Multi-slot projection:** Use `select="[card-title]"` (prefer attribute selectors over unknown element tags).
+- **Fallback content (Angular 18+):** Content inside `<ng-content select="[card-title]">Default</ng-content>` renders automatically when the parent provides no match.
+- **Conditional/repeated projection:** Never wrap `<ng-content>` in `@if` or `@for` expecting lazy instantiation — Angular always creates projected content in the parent. Instead, accept an `<ng-template>`, query it with `contentChild(TemplateRef)`, and render it conditionally with `NgTemplateOutlet`.
+
+---
+
+### 🟡 Q19. How does Angular Router handle lazy loading (`loadComponent`, `loadChildren`), preloading, and input binding?
+
+**Answer:**
+The Angular Router maps URLs to components, manages nested `<router-outlet>` views, and supports route-level code splitting so users only download JavaScript for routes they visit.
+
+```typescript
+// app.routes.ts
+import { Routes } from "@angular/router";
+
+export const routes: Routes = [
+  { path: "", loadComponent: () => import("./home/home").then((m) => m.Home) },
+  {
+    path: "orders",
+    loadChildren: () => import("./orders/orders.routes").then((m) => m.orderRoutes),
+    providers: [OrdersStore], // Route-scoped EnvironmentInjector!
+  },
+  {
+    path: "users/:id",
+    loadComponent: () => import("./users/user-detail").then((m) => m.UserDetail),
+  },
+  { path: "**", redirectTo: "" },
+];
+```
+
+```typescript
+// app.config.ts
+import { provideRouter, withComponentInputBinding, withPreloading, PreloadAllModules } from "@angular/router";
+
+export const appConfig = {
+  providers: [
+    provideRouter(
+      routes,
+      withComponentInputBinding(),       // Binds :id, query params, route data directly to input()
+      withPreloading(PreloadAllModules), // Downloads lazy chunks in the background after initial load
+    ),
+  ],
+};
+```
+
+- **`loadComponent` vs `loadChildren`:** `loadComponent` lazy-loads a single standalone component; `loadChildren` lazy-loads an entire child `Routes` array (or legacy `NgModule`).
+- **Component input binding (`withComponentInputBinding()`):** Route params (`:id`), query params, and resolver data bind directly to `input()` signals (`readonly id = input.required<string>()`), removing `ActivatedRoute.paramMap` subscription boilerplate.
+- **Route-level `providers`:** Services provided on a route live in a child `EnvironmentInjector` created for that route subtree and its children.
+- **Custom preloading:** Implement `PreloadingStrategy` (e.g., check `route.data['preload']` or network quality via `navigator.connection`) to preload high-probability routes without hurting mobile bandwidth.
+
+---
+
+### 🟡 Q20. How do functional route guards (`CanActivateFn`, `CanMatchFn`, `CanDeactivateFn`) and resolvers (`ResolveFn`) work?
+
+**Answer:**
+Modern Angular uses **functional guards and resolvers** (plain functions that use `inject()`), replacing deprecated class-based guard interfaces. Guards return `boolean | UrlTree | RedirectCommand` (synchronously or via `Promise`/`Observable`).
+
+| Hook | Purpose | Common Use Case |
+| --- | --- | --- |
+| `canMatch` (`CanMatchFn`) | Decides whether a route **matches at all** (before downloading lazy chunk) | Feature flags, role-based alternative dashboards on the same path |
+| `canActivate` (`CanActivateFn`) | Decides whether a matched route can be entered | Authentication check, redirecting to `/login` via `router.createUrlTree()` |
+| `canActivateChild` (`CanActivateChildFn`) | Guards all child routes under a parent | Protecting an entire `/admin/*` section |
+| `canDeactivate` (`CanDeactivateFn`) | Decides whether the user can leave the current route | Unsaved form changes confirmation |
+| `resolve` (`ResolveFn`) | Prefetches data before activating the route | Ensuring critical metadata is ready before rendering |
+
+```typescript
+import { inject } from "@angular/core";
+import { CanActivateFn, CanMatchFn, ResolveFn, Router } from "@angular/router";
+
+export const authGuard: CanActivateFn = (_route, state) => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  return auth.isAuthenticated()
+    ? true
+    : router.createUrlTree(["/login"], { queryParams: { returnUrl: state.url } });
+};
+
+export const betaFeatureGuard: CanMatchFn = () => inject(FeatureFlags).isEnabled("new-checkout");
+
+export const userResolver: ResolveFn<User> = (route) =>
+  inject(UsersApi).getById(route.paramMap.get("id")!);
+```
+
+- **Key distinction (`canMatch` vs `canActivate`):** `canMatch` prevents a lazy chunk from even being fetched and lets the router continue checking subsequent routes with the same path; `canActivate` runs after a route is matched and blocks or redirects navigation.
+- **Resolver trade-off:** Resolvers delay navigation until data arrives (making navigation feel sluggish if slow). Prefer rendering the route immediately with skeleton states + `httpResource` unless the page genuinely cannot render without the resolved data.
+
+---
+
+### 🟡 Q21. How do `HttpClient`, functional interceptors, `HttpContextToken`, and `resource` / `httpResource` work?
+
+**Answer:**
+Angular's HTTP layer integrates with DI, interceptors, XSRF protection, and SSR transfer caching.
+
+**1. `HttpClient` + Functional Interceptors + `HttpContextToken`:**
+- `HttpClient` returns **cold `Observable`s** (no request is sent until subscribed; each subscription triggers a new request).
+- Functional interceptors (`HttpInterceptorFn`) run in registration order via `provideHttpClient(withInterceptors([...]))`. Requests are immutable — always call `req.clone(...)`.
+- **`HttpContextToken`:** Passes per-request metadata to interceptors (e.g., `SKIP_AUTH`) without leaking custom HTTP headers to the backend.
+
+```typescript
+import { HttpContext, HttpContextToken, HttpInterceptorFn } from "@angular/common/http";
+import { inject } from "@angular/core";
+
+export const SKIP_AUTH = new HttpContextToken<boolean>(() => false);
+
+export const authInterceptor: HttpInterceptorFn = (req, next) => {
+  if (req.context.get(SKIP_AUTH)) return next(req);
+  const token = inject(AuthService).token();
+  return next(token ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : req);
+};
+
+// Usage: http.get('/api/public', { context: new HttpContext().set(SKIP_AUTH, true) })
+```
+
+**2. Async Reactivity with `resource()` and `httpResource()`:**
+- **`resource({ params, loader })`:** Runs an async loader (e.g., `fetch` with `abortSignal`) whenever signals inside `params` change, automatically aborting stale in-flight requests and exposing `value()`, `hasValue()`, `isLoading()`, `error()`, `status()`, and `.reload()`.
+- **`httpResource()`:** Specialized wrapper over `HttpClient` (so it participates in interceptors and transfer cache). Eagerly fetches on reactive dependency changes and cancels superseded requests.
+
+```typescript
+import { Component, computed, input } from "@angular/core";
+import { httpResource } from "@angular/common/http";
+
+@Component({ selector: "app-user-profile", template: `...` })
+export class UserProfile {
+  readonly userId = input.required<string>();
+
+  // Automatically re-fetches and cancels in-flight requests when userId() changes
+  // Return undefined from the function to skip fetching (status becomes 'idle')
+  protected readonly user = httpResource<User>(() =>
+    this.userId() ? `/api/users/${this.userId()}` : undefined,
+  );
+
+  // IMPORTANT: guard value() with hasValue(), because value() throws when status() === 'error'
+  protected readonly displayName = computed(() =>
+    this.user.hasValue() ? this.user.value().name : "Loading...",
+  );
+}
+```
+
+- **Rule of thumb:** Use `httpResource` for reactive **reads** (`GET`), and use `HttpClient` directly for **mutations** (`POST`, `PUT`, `PATCH`, `DELETE`).
+
+---
+
+### 🟡 Q22. How do typed Reactive Forms, custom/async validators, `FormArray`, and `ControlValueAccessor` work?
+
+**Answer:**
+Senior Angular interviews frequently test complex form patterns beyond basic inputs:
+
+1. **Strictly Typed Forms & `NonNullableFormBuilder`:** Since Angular 14, `FormControl<string>` is typed. By default, calling `.reset()` sets controls to `null`; injecting `NonNullableFormBuilder` ensures `.reset()` restores the initial non-null value.
+2. **Custom & Cross-Field Validators:** Plain functions returning `ValidationErrors | null`. Attach cross-field validators (like password confirmation) to the parent `FormGroup`.
+3. **Async Validators:** Return `Observable<ValidationErrors | null>` (e.g., checking username availability). Only run after synchronous validators pass; debounce and complete the stream (e.g., `first()`).
+4. **`FormArray`:** Manages dynamic lists of controls or groups (e.g., line items, tags).
+5. **`ControlValueAccessor` (CVA):** Bridges a custom Angular component to `formControlName` / `ngModel` by implementing `writeValue`, `registerOnChange`, `registerOnTouched`, and optional `setDisabledState`, registered under `NG_VALUE_ACCESSOR` (`multi: true`).
+
+```typescript
+import { AbstractControl, ValidationErrors, ValidatorFn } from "@angular/forms";
+
+// Cross-field validator attached to a FormGroup
+export const passwordsMatch: ValidatorFn = (group: AbstractControl): ValidationErrors | null => {
+  const password = group.get("password")?.value;
+  const confirm = group.get("confirmPassword")?.value;
+  return password && confirm && password !== confirm ? { passwordMismatch: true } : null;
+};
+```
+
+- **Tip:** For reactive form state in signal-based components, convert `form.valueChanges` or `form.statusChanges` with `toSignal(..., { initialValue: form.getRawValue() })` — or use **Signal Forms** in newer Angular projects (see Q12).
+
+---
+
+### 🟡 Q23. What are `@defer` deferrable views, their triggers, and layout-stability best practices?
+
+**Answer:**
+`@defer` lets you **lazy-load a chunk of a template** (and its standalone component/directive/pipe dependencies) at the view level without needing a route boundary.
+
+```html
+@defer (on viewport; prefetch on idle) {
+  <app-revenue-chart [data]="metrics()" />
+} @placeholder (minimum 200ms) {
+  <div class="chart-skeleton" aria-hidden="true"></div>
+} @loading (after 100ms; minimum 200ms) {
+  <p role="status">Loading chart...</p>
+} @error {
+  <p role="alert">Could not load chart.</p>
+}
+```
+
+**Built-in triggers:**
+- `on idle` (default) — When the browser is idle (`requestIdleCallback`).
+- `on viewport` — When the placeholder (or referenced element) enters the viewport (`IntersectionObserver`).
+- `on interaction` / `on hover` — When the user clicks/focuses/hovers the placeholder.
+- `on immediate` / `on timer(500ms)` — Immediately or after a delay.
+- `when condition` — Imperative boolean expression (one-way: once loaded, it stays loaded even if `condition` later turns false).
+- `prefetch on ...` — Downloads the JS bundle ahead of time before the main trigger renders it.
+
+**Requirements & pitfalls:**
+- Deferred components/directives/pipes **must be standalone** and **must not** be referenced eagerly elsewhere in the same file (including via `viewChild` or barrel re-exports that pull them in).
+- Dependencies used inside `@placeholder`, `@loading`, and `@error` are loaded **eagerly** — keep them lightweight.
+- **Layout stability (CLS):** Never defer above-the-fold LCP content, give `@placeholder` the same height/aspect ratio as the loaded component, and use `after`/`minimum` on `@loading` to prevent spinner flicker on fast connections.
+
+---
+
+### 🟡 Q24. What is the Facade pattern in Angular, and when should you use it?
+
+**Answer:**
+A **Facade** is a service that sits between smart components and complex underlying subsystems (NgRx store, multiple HTTP services, caching, local signal state), exposing a clean, domain-oriented API.
+
+```typescript
+import { inject, Injectable } from "@angular/core";
+import { Store } from "@ngrx/store";
+import { UsersActions, selectAllUsers, selectUsersLoading } from "./users.store";
+
+@Injectable({ providedIn: "root" })
+export class UsersFacade {
+  private readonly store = inject(Store);
+
+  // Components read clean signals — unaware whether state lives in NgRx, SignalStore, or a service
+  readonly users = this.store.selectSignal(selectAllUsers);
+  readonly loading = this.store.selectSignal(selectUsersLoading);
+
+  load(): void {
+    this.store.dispatch(UsersActions.load());
+  }
+
+  remove(id: string): void {
+    this.store.dispatch(UsersActions.remove({ id }));
+  }
+}
+```
+
+**Benefits:**
+- Decouples UI components from state-management mechanics (you can migrate from NgRx to `@ngrx/signals` or plain signal services without touching component code).
+- Simplifies component unit tests (mock one facade instead of `Store`, `HttpClient`, and 3 services).
+
+**When NOT to use it:** Avoid writing thin pass-through facades around a single CRUD service with no orchestration — that just adds boilerplate.
+
+---
+
+### 🟡 Q25. How do you implement the Repository and Strategy patterns in Angular with DI?
+
+**Answer:**
+Angular's DI + `InjectionToken` makes both patterns first-class and effortless to swap at the environment, route, or test level.
+
+**1. Repository Pattern (abstracting the data layer):**
+Separates domain logic from HTTP/GraphQL/IndexedDB storage details.
+
+```typescript
+import { inject, Injectable, InjectionToken } from "@angular/core";
+import { HttpClient } from "@angular/common/http";
+import { Observable } from "rxjs";
+
+export interface UserRepository {
+  findAll(): Observable<User[]>;
+  save(user: User): Observable<User>;
+}
+
+export const USER_REPOSITORY = new InjectionToken<UserRepository>("USER_REPOSITORY");
+
+@Injectable()
+export class HttpUserRepository implements UserRepository {
+  private readonly http = inject(HttpClient);
+  findAll(): Observable<User[]> {
+    return this.http.get<User[]>("/api/users");
+  }
+  save(user: User): Observable<User> {
+    return user.id
+      ? this.http.put<User>(`/api/users/${user.id}`, user)
+      : this.http.post<User>("/api/users", user);
+  }
+}
+
+// Swap in app.config.ts or TestBed:
+// { provide: USER_REPOSITORY, useClass: HttpUserRepository }
+```
+
+**2. Strategy Pattern (interchangeable algorithms via DI or runtime selection):**
+Useful for export formats (CSV/PDF/Excel), sorting/pricing rules, payment gateways, or auth flows.
+
+```typescript
+export interface ExportStrategy {
+  readonly format: "csv" | "json";
+  export(rows: readonly Record<string, unknown>[]): Blob;
+}
+
+export const EXPORT_STRATEGIES = new InjectionToken<ExportStrategy[]>("EXPORT_STRATEGIES");
+
+@Injectable({ providedIn: "root" })
+export class ExportService {
+  private readonly strategies = inject(EXPORT_STRATEGIES);
+
+  download(format: ExportStrategy["format"], rows: readonly Record<string, unknown>[]): Blob {
+    const strategy = this.strategies.find((s) => s.format === format);
+    if (!strategy) throw new Error(`Unsupported format: ${format}`);
+    return strategy.export(rows);
+  }
+}
+```
+
+- Using a `multi: true` `InjectionToken` follows the **Open/Closed Principle**: adding a new export format only requires registering another provider, with zero changes to `ExportService`.
+
+---
+
+### 🟡 Q26. What is the difference between `CoreModule` and `SharedModule`, and how does standalone Angular replace them?
+
+**Answer:**
+In legacy `NgModule`-based Angular apps, `CoreModule` and `SharedModule` were conventions to prevent accidental duplicate service instances:
+
+- **`CoreModule`:** Held app-wide singleton services, layout shell, and HTTP interceptors. Imported **once** in `AppModule` (often guarded with `@Optional() @SkipSelf() parent: CoreModule` to throw if imported in a lazy module).
+- **`SharedModule`:** Held reusable components, pipes, and directives imported by many feature modules. **Never** put `providers: [...]` in `SharedModule`, because importing it into a lazy-loaded module created a separate duplicate instance of that service.
+
+**How standalone Angular replaces them:**
+- **`CoreModule` → `app.config.ts` + `providedIn: 'root'`:** Register global features with `provideRouter(...)`, `provideHttpClient(...)`, and `providedIn: 'root'` services. Duplicate module imports are no longer possible.
+- **`SharedModule` → Direct standalone imports:** Each component imports only the exact standalone UI components/pipes/directives it uses (`imports: [Button, CurrencyPipe]`), improving tree-shaking and eliminating giant barrel modules.
+
+---
+
+### 🔴 Q27. How does Zone.js work under the hood, and how does Zoneless Angular replace it?
+
+**Answer:**
+**How Zone.js works:**
+Zone.js monkey-patches asynchronous browser APIs (`setTimeout`, `Promise`, `addEventListener`, `fetch`, `XMLHttpRequest`, `requestAnimationFrame`). Whenever any patched async task finishes, Zone.js notifies Angular (`NgZone.onMicrotaskEmpty`), which triggers a **top-down change detection pass** across the app — even if the async event didn't change any state or only affected one leaf component.
+
+- **Legacy optimization:** Wrap high-frequency or non-UI async work (scroll listeners, canvas loops, WebSocket heartbeats) in `ngZone.runOutsideAngular(() => ...)` and re-enter with `ngZone.run(() => ...)` only when UI state actually changes.
+
+**How Zoneless Angular works:**
+Zoneless removes `zone.js` completely (enabled via `provideZonelessChangeDetection()` in Angular 18–20, and the **default for new apps in Angular 21+**). Instead of guessing when state *might* have changed, Angular schedules change detection **only** on explicit notifications:
+1. A **Signal** read in a template changes.
+2. A **template event listener** fires.
+3. An **`AsyncPipe`** emits or **`ChangeDetectorRef.markForCheck()`** is called.
+4. A component is attached/detached or an input changes via `ComponentRef.setInput()`.
+
+```typescript
+// app.config.ts (Angular 18–20; built-in default in v21+)
+import { ApplicationConfig, provideZonelessChangeDetection } from "@angular/core";
+
+export const appConfig: ApplicationConfig = {
+  providers: [provideZonelessChangeDetection()],
+};
+```
+
+**Benefits & migration trade-off:**
+- **Benefits:** Smaller bundle (~15 KB gzipped saved), faster startup, native `async`/`await` (Zone.js couldn't patch native async/await without downleveling), cleaner stack traces, and zero wasted CD cycles from third-party timers/analytics.
+- **Gotcha:** Mutating a plain class property inside `setTimeout` or a third-party callback will **not** update the DOM in zoneless mode — state must live in Signals (or explicitly call `markForCheck()`).
+
+---
+
+### 🔴 Q28. How does Angular's Ivy compiler work (locality, incremental DOM, tree-shaking, AOT vs JIT)?
+
+**Answer:**
+**Ivy** (Angular's rendering and compilation engine since Angular 9) compiles every component's template and metadata into compact, self-contained TypeScript/JavaScript instructions.
+
+1. **Locality:** Each component is compiled using only its own decorator metadata and class — without needing global metadata across the entire app. This enables faster incremental rebuilds and standalone components.
+2. **Incremental DOM (vs Virtual DOM):** Instead of allocating a new Virtual DOM tree on every render and diffing it in memory, Ivy compiles templates into a pair of instruction phases (`rf & 1` **Create** phase, `rf & 2` **Update** phase) that mutate the real DOM in place. This lowers memory pressure and garbage collection pauses.
+3. **Tree-shakability:** Ivy instructions (`ɵɵelementStart`, `ɵɵtextInterpolate`, etc.) are modular functions. Features your app doesn't use (e.g., i18n, animations, unused directives) are dropped by the bundler.
+4. **AOT vs JIT:**
+   - **AOT (Ahead-of-Time, default):** Compiles templates during the build (`ng build`). Ships no compiler to the browser, gives full template type-checking, faster startup, and prevents template injection attacks.
+   - **JIT (Just-in-Time):** Compiles templates in the browser at runtime — larger bundle, slower startup, rarely used in production.
+
+```typescript
+// Conceptual Ivy compiled output for `<p>{{ name() }}</p>`
+ɵɵdefineComponent({
+  selectors: [["app-greeting"]],
+  template: (rf, ctx) => {
+    if (rf & 1) { // Create phase (runs once)
+      ɵɵelementStart(0, "p");
+      ɵɵtext(1);
+      ɵɵelementEnd();
+    }
+    if (rf & 2) { // Update phase (runs on change detection)
+      ɵɵadvance(1);
+      ɵɵtextInterpolate(ctx.name());
+    }
+  },
+});
+```
+
+---
+
+### 🔴 Q29. How do SSR, hybrid rendering (`ServerRoute`), non-destructive hydration, and incremental hydration work?
+
+**Answer:**
+Modern Angular supports **hybrid rendering**, letting you pick **CSR**, **SSG (prerendering)**, or **SSR** per route using `ServerRoute`:
+
+```typescript
+import { inject } from "@angular/core";
+import { PrerenderFallback, RenderMode, ServerRoute } from "@angular/ssr";
+
+export const serverRoutes: ServerRoute[] = [
+  { path: "dashboard/**", renderMode: RenderMode.Client }, // Authenticated CSR
+  {
+    path: "products/:id",
+    renderMode: RenderMode.Prerender, // Build-time SSG
+    fallback: PrerenderFallback.Server, // SSR for IDs not prerendered at build time
+    async getPrerenderParams() {
+      const catalog = inject(ProductCatalog);
+      const ids = await catalog.getTopProductIds();
+      return ids.map((id) => ({ id }));
+    },
+  },
+  { path: "**", renderMode: RenderMode.Server }, // Dynamic SSR
+];
+```
+
+**Evolution of Hydration:**
+1. **Destructive (legacy Angular Universal):** Browser threw away the server-rendered DOM and re-rendered the app from scratch — causing visible flicker and poor CLS.
+2. **Non-Destructive Hydration (`provideClientHydration()`):** Angular maps the existing server-rendered DOM nodes directly, attaches event listeners, and replays early user clicks (**Event Replay**) that occurred before JS finished booting.
+3. **Incremental Hydration (`@defer (hydrate on ...)`):** The server renders the full HTML for SEO and instant paint, but the browser **delays downloading and hydrating** heavy subtrees until a trigger fires (`hydrate on viewport`, `hydrate on interaction`, `hydrate on hover`, `hydrate on idle`, `hydrate never`).
+
+```html
+@defer (on viewport; hydrate on interaction) {
+  <app-product-reviews />
+} @placeholder {
+  <div class="reviews-placeholder"></div>
+}
+```
+
+- **Why incremental hydration is huge:** It slashes initial main-thread JS execution and dramatically improves **INP (Interaction to Next Paint)** and **TTI** on large content-rich pages.
+
+---
+
+### 🔴 Q30. How do you write SSR-safe Angular code (browser APIs, request tokens, HTTP transfer cache, `PendingTasks`)?
+
+**Answer:**
+During SSR, Angular executes your components on the server (Node.js/Edge), where `window`, `document`, `localStorage`, and layout APIs do not exist.
+
+**Key SSR production rules:**
+1. **Browser-only work:** Put DOM/storage/third-party widget code inside **`afterNextRender()`** or **`afterRenderEffect()`** (guaranteed to run only in the browser). Avoid conditionally rendering *different* template markup with `isPlatformBrowser()`, because DOM mismatches break hydration!
+2. **Use `DOCUMENT` token:** Inject `DOCUMENT` from `@angular/common` instead of touching global `document`.
+3. **Request & Response tokens (`@angular/core`):** Inject `REQUEST`, `RESPONSE_INIT`, and `REQUEST_CONTEXT` (all nullable — they are `null` during CSR/SSG). Never store per-request data in module-level variables or top-level `useValue` providers, or you will **leak one user's data into another user's SSR response**.
+4. **HTTP Transfer Cache:** Angular caches `GET`/`HEAD` responses made on the server and serializes them into the HTML so the browser doesn't duplicate API calls on hydration. Exclude sensitive/user-specific endpoints with `transferCache: false` or `withHttpTransferCacheOptions({ filter })`.
+5. **Custom async stability (`PendingTasks`):** Angular waits for `HttpClient` and `resource()` before serializing SSR HTML. For custom async work (e.g., a WebSocket or third-party SDK), register it with `inject(PendingTasks).run(() => ...)` so SSR doesn't serialize an incomplete page.
+
+```typescript
+import { Component, inject, PendingTasks, REQUEST, signal } from "@angular/core";
+
+@Component({ selector: "app-locale-banner", template: `<p>Locale: {{ locale() }}</p>` })
+export class LocaleBanner {
+  private readonly req = inject(REQUEST, { optional: true });
+  protected readonly locale = signal(
+    this.req?.headers.get("accept-language")?.split(",")[0] ?? "en-US",
+  );
+}
+```
+
+---
+
+### 🔴 Q31. What causes `ExpressionChangedAfterItHasBeenCheckedError` (`NG0100`), and how do you fix it properly?
+
+**Answer:**
+In **development mode**, Angular runs a second verification pass immediately after every change detection cycle to enforce **unidirectional data flow** (parent → child). If a template binding evaluates to a different value during the verification pass than during the first pass, Angular throws `NG0100`.
+
+**Common causes:**
+1. A child component (or `ngAfterViewInit`) synchronously mutates a **parent's** bound property during the same CD cycle.
+2. Calling a non-idempotent function in a template (`{{ Math.random() }}` or `{{ new Date() }}`).
+3. Using `effect()` to write back to another signal read higher in the tree.
+
+**Proper fixes (in order of preference):**
+1. **Derive state declaratively with `computed()` or `linkedSignal()`** instead of mutating state inside `ngAfterViewInit` or `effect()`.
+2. **Lift state up** or compute initial state during `constructor` / `ngOnInit` rather than `ngAfterViewInit`.
+3. **Never call non-pure functions in templates** — store the value in a signal or property.
+4. For genuinely DOM-dependent measurements (e.g., reading element width after render), use **`afterNextRender()`** or **`afterRenderEffect()`** instead of `ngAfterViewInit` + `setTimeout(..., 0)` hacks.
+
+- **Why `setTimeout(..., 0)` is a code smell:** It masks the architectural flaw by scheduling a second full CD cycle, causing extra renders and visible UI jumps.
+
+---
+
+### 🔴 Q32. How do `InjectionContext`, `runInInjectionContext`, and `EnvironmentInjector` work?
+
+**Answer:**
+`inject()` can only be called inside an active **Injection Context**:
+- A class `constructor` or field initializer of an Angular-instantiated class (component, directive, pipe, service).
+- Factory functions (`useFactory`), functional guards, resolvers, and HTTP interceptors.
+- Inside `runInInjectionContext(injector, fn)`.
+
+Calling `inject()` inside a click handler, `ngOnInit`, or after an `await` throws **`NG0203: inject() must be called from an injection context`**.
+
+**Practical use cases:**
+1. **Reusable composable functions (Angular "hooks"):** Call `assertInInjectionContext(useWindowWidth)` so callers get a clear error if misused.
+2. **Deferred DI outside constructors:** Capture `private readonly injector = inject(Injector)` (or `EnvironmentInjector`), then call `runInInjectionContext(this.injector, () => ...)` when initializing something lazily (e.g., creating an `effect()` or `toSignal()` on demand).
+3. **Dynamic component creation:** Pass `environmentInjector` to `createComponent()` or `ViewContainerRef.createComponent()` so dynamically created components resolve route/environment providers properly.
+
+```typescript
+import { assertInInjectionContext, DestroyRef, inject, signal, Signal } from "@angular/core";
+
+export function useOnlineStatus(): Signal<boolean> {
+  assertInInjectionContext(useOnlineStatus);
+  const destroyRef = inject(DestroyRef);
+  const online = signal(typeof navigator !== "undefined" ? navigator.onLine : true);
+
+  if (typeof window !== "undefined") {
+    const update = () => online.set(navigator.onLine);
+    window.addEventListener("online", update);
+    window.addEventListener("offline", update);
+    destroyRef.onDestroy(() => {
+      window.removeEventListener("online", update);
+      window.removeEventListener("offline", update);
+    });
+  }
+
+  return online.asReadonly();
+}
+```
+
+---
+
+### 🔴 Q33. How do `afterRenderEffect` render phases prevent layout thrashing with third-party DOM libraries?
+
+**Answer:**
+Interleaving DOM reads (`getBoundingClientRect()`, `offsetWidth`) and DOM writes (`style.width = ...`) across multiple components forces the browser to recalculate layout repeatedly (**forced synchronous layout / layout thrashing**).
+
+Standard `effect()` runs **before** Angular finishes updating the DOM. **`afterRenderEffect()`** runs **after** Angular renders the DOM (client-only, SSR-safe) and splits work into ordered phases across all components in a single frame:
+
+1. **`earlyRead`** — Read DOM geometry before any writes happen.
+2. **`write`** — Mutate the DOM (never read layout here). Receives the previous phase's result as a `Signal`.
+3. **`mixedReadWrite`** — Escape hatch for third-party libraries that mix reads and writes (avoid when possible).
+4. **`read`** — Read final layout after all writes complete (never write here).
+
+```typescript
+import { afterRenderEffect, Component, ElementRef, input, viewChild } from "@angular/core";
+
+@Component({
+  selector: "app-sparkline",
+  template: `<canvas #canvas></canvas>`,
+})
+export class Sparkline {
+  readonly points = input.required<number[]>();
+  private readonly canvas = viewChild.required<ElementRef<HTMLCanvasElement>>("canvas");
+
+  constructor() {
+    afterRenderEffect({
+      earlyRead: () => this.canvas().nativeElement.parentElement?.clientWidth ?? 300,
+      write: (width) => {
+        const el = this.canvas().nativeElement;
+        el.width = width();
+        drawSparkline(el, this.points());
+      },
+    });
+  }
+}
+```
+
+- Because Angular batches every component's `earlyRead` before any component's `write`, even 50 chart components on a page trigger only **one** browser layout pass instead of 50.
+
+---
+
+### 🔴 Q34. How would you architect a large-scale Angular application with domain layers and an Nx monorepo?
+
+**Answer:**
+Large enterprise Angular apps scale cleanly using **Domain-Driven Design (DDD)** slices combined with **enforced module boundaries** in an **Nx monorepo**:
+
+```text
+apps/
+  customer-portal/
+  admin-portal/
+libs/
+  shared/
+    ui/                 # Design system (dumb components, zero business logic)
+    util-format/        # Pure utilities & types
+  orders/
+    domain/             # Entities, interfaces, pure business rules
+    data-access/        # API repositories, SignalStore/NgRx state, facades
+    ui/                 # Order-specific dumb components
+    feature-list/       # Smart container pages & lazy routes
+    feature-detail/
+```
+
+**Architectural rules enforced via ESLint (`@nx/enforce-module-boundaries`):**
+- **Layer direction:** `feature` → `ui`, `data-access`, `domain`; `ui` → `domain` only (never `data-access`); `domain` → zero external dependencies.
+- **Domain isolation:** `orders/*` cannot directly import from `billing/data-access` — cross-domain communication goes through an explicit public `api` library or shared domain events.
+- **Nx scaling benefits:**
+  - **Project graph & affected commands:** `nx affected -t test,build` only runs CI on projects impacted by a PR.
+  - **Computation caching (local & remote):** Reuses build/test artifacts across developers and CI runners.
+  - **Generators:** Standardize library creation, lint rules, and folder structure across teams.
+
+---
+
+### 🔴 Q35. How do Micro Frontends work in Angular (Module Federation / Native Federation), and what are the trade-offs?
+
+**Answer:**
+**Micro Frontends (MFEs)** split a large app into independently built and deployed verticals (e.g., `orders`, `billing`, `catalog`) composed at runtime inside a **Host (Shell)** app.
+
+- **Module Federation (Webpack 5)** / **Native Federation (`@angular-architects/native-federation` for esbuild/Vite):** The shell dynamically loads remote routes at runtime while sharing singleton dependencies (`@angular/core`, `@angular/router`, `rxjs`) so Angular isn't bundled multiple times.
+
+```typescript
+// Shell route loading a remote MFE lazily
+export const routes: Routes = [
+  {
+    path: "orders",
+    loadChildren: () =>
+      loadRemoteModule("mfe-orders", "./Routes").then((m) => m.ORDER_ROUTES),
+  },
+];
+```
+
+**Production trade-offs & senior considerations:**
+- **Singleton version skew:** `@angular/core` and `@angular/router` must be shared singletons. Major Angular version mismatches across MFEs can break runtime compatibility unless carefully coordinated (or isolated via Web Components / `@angular/elements`).
+- **Cross-MFE communication:** Keep coupling minimal — prefer URL state, a thin shared shell contract/event bus, or `CustomEvent` / `BroadcastChannel` rather than sharing a giant global store.
+- **Operational overhead:** Independent CI/CD pipelines, versioning, observability, and extra runtime network requests.
+- **When NOT to use MFEs:** If one team or a small org owns the app, a **well-structured Nx monorepo with lazy-loaded libraries** gives almost all the modularity benefits without runtime federation complexity.
+
+---
+
+### 🔴 Q36. How would you implement the Command pattern for undo/redo in Angular with Signals?
+
+**Answer:**
+The **Command pattern** encapsulates each user action as an object with `execute()` and `undo()` methods. Storing the undo/redo stacks in **Signals** (not plain mutable arrays) guarantees that `canUndo` and `canRedo` update reactively in zoneless and `OnPush` templates.
+
+```typescript
+import { computed, Injectable, signal } from "@angular/core";
+
+export interface Command {
+  readonly label: string;
+  execute(): void;
+  undo(): void;
+}
+
+@Injectable() // Provide at feature/editor component level so each editor has its own history
+export class CommandHistory {
+  private readonly undoStack = signal<readonly Command[]>([]);
+  private readonly redoStack = signal<readonly Command[]>([]);
+
+  readonly canUndo = computed(() => this.undoStack().length > 0);
+  readonly canRedo = computed(() => this.redoStack().length > 0);
+  readonly lastAction = computed(() => this.undoStack().at(-1)?.label ?? null);
+
+  execute(command: Command): void {
+    command.execute();
+    this.undoStack.update((stack) => [...stack, command]);
+    this.redoStack.set([]); // New branch invalidates redo history
+  }
+
+  undo(): void {
+    const stack = this.undoStack();
+    const command = stack.at(-1);
+    if (!command) return;
+
+    command.undo();
+    this.undoStack.set(stack.slice(0, -1));
+    this.redoStack.update((redo) => [...redo, command]);
+  }
+
+  redo(): void {
+    const redo = this.redoStack();
+    const command = redo.at(-1);
+    if (!command) return;
+
+    command.execute();
+    this.redoStack.set(redo.slice(0, -1));
+    this.undoStack.update((stack) => [...stack, command]);
+  }
+}
+```
+
+- **Important detail:** Notice `undoStack` and `redoStack` are updated **immutably** (`[...stack, command]`, `stack.slice(0, -1)`). Mutating a plain array with `.push()` / `.pop()` would not notify `computed()` signals!
+- **Production enhancement:** Cap stack depth (e.g., max 100 entries) to bound memory, and coalesce rapid keystrokes into a single command (e.g., within 300 ms).
+
+---
+
+### 🔴 Q37. How does Angular's Signals reactive graph work under the hood (push-pull, glitch-free, custom `equal`)?
+
+**Answer:**
+Angular Signals use a **push-pull hybrid reactive graph** made of **Producer** nodes (`signal`, `computed`) and **Consumer** nodes (`computed`, `effect`, template views):
+
+1. **Push phase (dirty marking):** When a writable `signal` changes, it increments its internal **version counter** and pushes a "possibly dirty" notification to its live consumers — **without** immediately recalculating any `computed` values.
+2. **Pull phase (lazy memoized evaluation):** A `computed` signal only recomputes when someone actually reads it (`total()`). Before recomputing, it checks its producers' version counters. If none changed, it returns the cached value in $O(1)$ time.
+3. **Glitch-free diamond dependencies:** Suppose `b = computed(() => a() * 2)`, `c = computed(() => a() + 1)`, and `d = computed(() => b() + c())`. When `a` changes, `d` never observes an inconsistent intermediate state where `b` is new and `c` is stale — both `b` and `c` are validated before `d` computes once.
+4. **Dynamic dependency tracking:** Dependencies are tracked per execution. Inside `computed(() => show() ? expensiveA() : expensiveB())`, when `show()` is `false`, `expensiveA()` is no longer tracked, so updates to `expensiveA` won't even mark the computed dirty.
+5. **Custom equality (`equal`):** By default, Signals compare values with `Object.is`. For objects/arrays where a new reference may carry the same logical data, pass a custom `equal` function to prevent downstream recomputations:
+
+```typescript
+const filters = signal(
+  { page: 1, query: "" },
+  { equal: (a, b) => a.page === b.page && a.query === b.query },
+);
+```
+
+---
+
+### 🔴 Q38. How do the Bridge pattern (`InjectionToken` + `useExisting`) and Lightweight Injection Tokens work?
+
+**Answer:**
+Both patterns are staples of senior Angular architecture and reusable component libraries:
+
+**1. Polymorphic DI / Bridge Pattern (`InjectionToken` + `useExisting`):**
+Decouples a container component (like a dashboard or tab group) from concrete child widget classes. Each widget provides itself under a shared `WIDGET` token using `useExisting`, so the container queries `contentChildren(WIDGET)` without importing any concrete widget class.
+
+```typescript
+import { Component, contentChildren, forwardRef, InjectionToken } from "@angular/core";
+
+export interface DashboardWidget {
+  refresh(): void;
+}
+
+export const WIDGET = new InjectionToken<DashboardWidget>("WIDGET");
+
+@Component({
+  selector: "app-sales-widget",
+  template: `<p>Sales</p>`,
+  providers: [{ provide: WIDGET, useExisting: forwardRef(() => SalesWidget) }],
+})
+export class SalesWidget implements DashboardWidget {
+  refresh(): void {
+    console.log("Refreshing sales...");
+  }
+}
+
+@Component({
+  selector: "app-dashboard-shell",
+  template: `<button (click)="refreshAll()">Refresh</button><ng-content />`,
+})
+export class DashboardShell {
+  private readonly widgets = contentChildren(WIDGET);
+  refreshAll(): void {
+    this.widgets().forEach((w) => w.refresh());
+  }
+}
+```
+
+**2. Lightweight Injection Tokens (tree-shaking optimization for libraries):**
+If a parent library component queries an optional child component class directly (`contentChild(HeavyCardHeader)`), the bundler **cannot tree-shake** `HeavyCardHeader` even if the consumer never uses it — because the parent holds a runtime reference to that class.
+
+- **Fix:** Create a tiny `abstract class CardHeaderToken {}`, have `HeavyCardHeader` extend it and provide `{ provide: CardHeaderToken, useExisting: HeavyCardHeader }`, and have the parent query `contentChild(CardHeaderToken)`. Now `HeavyCardHeader` is **100% tree-shaken** whenever the consumer omits it.
+
+---
+
+### 🔴 Q39. How do you render Dynamic Components at runtime (`createComponent`, `NgComponentOutlet`, bindings)?
+
+**Answer:**
+When the component type isn't known at compile time (modals, toast notifications, CMS page blocks, plugin dashboards), Angular offers two main APIs:
+
+1. **Declarative (`NgComponentOutlet`):** Best when rendering a single dynamic component directly inside a template with optional `inputs` and `injector`.
+2. **Imperative (`ViewContainerRef.createComponent`):** Best for overlays, dialogs, or programmatic lifecycle control. Use `componentRef.setInput('name', val)` (which triggers `OnPush` and signal `input()` updates) — **never** mutate `componentRef.instance.prop = val` directly.
+3. **Signal bindings (Angular 20+):** `createComponent` accepts a `bindings` array (`inputBinding`, `outputBinding`, `twoWayBinding`) so dynamic components stay reactively wired to signals and outputs.
+
+```typescript
+import {
+  Component,
+  ComponentRef,
+  inject,
+  inputBinding,
+  outputBinding,
+  signal,
+  Type,
+  ViewContainerRef,
+} from "@angular/core";
+
+@Component({ selector: "app-modal-host", template: `` })
+export class ModalHost {
+  private readonly vcr = inject(ViewContainerRef);
+  private activeRef?: ComponentRef<unknown>;
+  private readonly title = signal("Confirm Action");
+
+  open(component: Type<unknown>): void {
+    this.close();
+    this.activeRef = this.vcr.createComponent(component, {
+      bindings: [
+        inputBinding("title", this.title),
+        outputBinding("closed", () => this.close()),
+      ],
+    });
+  }
+
+  close(): void {
+    this.activeRef?.destroy();
+    this.activeRef = undefined;
+  }
+}
+```
+
+- Always call `componentRef.destroy()` (or `vcr.clear()`) when dismissing dynamic views to avoid leaking DOM nodes, subscriptions, and injectors.
+
+---
+
+### 🔴 Q40. How does `RouteReuseStrategy` work for caching detached route views, and what are its memory pitfalls?
+
+**Answer:**
+By default, Angular destroys a routed component when you navigate away and recreates it when you return. Extending **`RouteReuseStrategy`** lets you detach, cache, and reattach live `DetachedRouteHandle`s — ideal for multi-tab enterprise workspaces or preserving heavy search results and scroll position.
+
+**The 5 hooks:**
+1. `shouldDetach(route)` — Return `true` to cache this route when leaving.
+2. `store(route, handle)` — Save the `DetachedRouteHandle` (e.g., in a `Map<string, DetachedRouteHandle>`).
+3. `shouldAttach(route)` — Return `true` if a cached handle exists for the incoming route.
+4. `retrieve(route)` — Return the cached `DetachedRouteHandle` to reattach.
+5. `shouldReuseRoute(future, curr)` — Controls whether navigating between params on the same route reuses the active component instance.
+
+**Critical memory & lifecycle pitfalls:**
+- **Memory leaks:** Detached components stay alive in memory along with their DOM, RxJS subscriptions, and route injectors. Always cap cache size (LRU eviction) and call `(handle as { componentRef?: ComponentRef<unknown> }).componentRef?.destroy()` when evicting or on user logout!
+- **Active subscriptions keep running:** A detached component's timers or WebSocket subscriptions continue firing in the background unless paused/resumed explicitly.
+- **Route injector cleanup:** Implement `shouldDestroyInjector(route)` (or configure router injector cleanup) so abandoned lazy route `EnvironmentInjector`s are destroyed when no longer needed.
+
+---
+
+### 🔴 Q41. How do you handle global and HTTP errors in modern/zoneless Angular (`ErrorHandler`, global listeners)?
+
+**Answer:**
+Production Angular apps need layered error handling so unhandled exceptions are captured, logged, and turned into recoverable UI states:
+
+1. **Global `ErrorHandler`:** Override Angular's default `ErrorHandler` to report runtime exceptions to Sentry/Datadog and show a user-friendly notification.
+2. **`provideBrowserGlobalErrorListeners()` (essential in Zoneless apps):** Without Zone.js intercepting errors, unhandled `window` `'error'` events and `'unhandledrejection'` promises bypass Angular unless you register `provideBrowserGlobalErrorListeners()` in `app.config.ts`, which forwards them to your `ErrorHandler`.
+3. **Centralized HTTP Error Interceptor:** Handle `HttpErrorResponse` consistently — map status `0` (offline/CORS), refresh expired tokens on `401`, redirect on `403`, and normalize error payloads for UI components.
+4. **Local error states:** Handle expected feature failures locally with `resource.error()` / `httpResource.error()` or `@defer ... @error` blocks rather than letting every API failure hit the global handler.
+
+```typescript
+import { ApplicationConfig, ErrorHandler, Injectable, provideBrowserGlobalErrorListeners } from "@angular/core";
+
+@Injectable()
+export class GlobalErrorHandler implements ErrorHandler {
+  handleError(error: unknown): void {
+    // Forward to telemetry (Sentry / OpenTelemetry) without crashing the app
+    console.error("[GlobalErrorHandler]", error);
+  }
+}
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    { provide: ErrorHandler, useClass: GlobalErrorHandler },
+  ],
+};
+```
+
+---
+
+### 🔴 Q42. How do you profile and optimize a sluggish enterprise Angular dashboard?
+
+**Answer:**
+Always **measure first, then optimize** using a structured workflow:
+
+1. **Profile before touching code:**
+   - **Angular DevTools Profiler:** Record a flamegraph to see which components re-rendered, how many milliseconds each CD cycle took, and what triggered it (timer, scroll, click, signal).
+   - **Chrome DevTools Performance tab:** Spot long tasks (>50 ms), forced reflows (layout thrashing), and GC spikes.
+2. **Eliminate unnecessary Change Detection:**
+   - Enforce `ChangeDetectionStrategy.OnPush` across all components and move template state to **Signals** (enabling local CD and **Zoneless** mode).
+   - Replace expensive template method calls with `computed()` signals or pure pipes.
+   - If still on Zone.js, move high-frequency listeners (scroll, mousemove, WebSocket streams) into `ngZone.runOutsideAngular()`.
+3. **Control DOM size & diffing:**
+   - Use **`@angular/cdk/scrolling`** (`cdk-virtual-scroll-viewport`) for tables/lists with hundreds or thousands of rows so only visible rows exist in the DOM.
+   - Always use a stable unique ID in `@for (row of rows(); track row.id)`.
+4. **Optimize initial load & interactivity:**
+   - Lazy-load routes (`loadComponent` / `loadChildren`) and defer below-the-fold heavy widgets/charts with **`@defer (on viewport)`** (and `hydrate on interaction` in SSR).
+   - Use `NgOptimizedImage` (`ngSrc` + `priority` for LCP images) and enforce `budgets` in `angular.json` to catch bundle regressions in CI.
