@@ -1,5 +1,6 @@
 # 🚀 Angular Interview Preparation Guide
 > 🟢 Easy | 🟡 Medium | 🔴 Advanced
+> ⬜ Not Reviewed | ✅ Reviewed
 
 Angular interview questions with plain-English explanations and modern TypeScript examples — covering components, templates, signals, DI, routing, forms, zoneless change detection, Ivy, SSR/incremental hydration, design patterns, and large-scale architecture.
 
@@ -68,6 +69,8 @@ Angular interview questions with plain-English explanations and modern TypeScrip
 
 ### 🟢 Q1. What is Angular, and what makes it an opinionated full-featured framework?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Angular is a TypeScript-first web framework maintained by Google. Unlike UI libraries that focus mostly on rendering views, Angular ships with a built-in, first-party toolkit for building full production apps:
 
@@ -86,6 +89,8 @@ Angular is a TypeScript-first web framework maintained by Google. Unlike UI libr
 ---
 
 ### 🟢 Q2. What is a component in Angular, and what are standalone components?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 A **component** is the core UI building block in Angular. It pairs a TypeScript class (state and logic) with an HTML template and scoped CSS styles, wired together by the `@Component` decorator.
@@ -140,6 +145,8 @@ bootstrapApplication(App, {
 
 ### 🟢 Q3. How do data binding and templates work in Angular?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Data binding connects component state to the DOM in four ways:
 
@@ -172,6 +179,8 @@ Data binding connects component state to the DOM in four ways:
 ---
 
 ### 🟢 Q4. How do built-in control flow (`@if`, `@for`, `@switch`) and legacy structural directives compare?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Angular 17 introduced **built-in template control flow** (`@if`, `@for`, `@switch`), which compiles directly into Ivy instructions without importing `CommonModule` or creating extra `<ng-template>` wrappers.
@@ -215,6 +224,8 @@ Angular 17 introduced **built-in template control flow** (`@if`, `@for`, `@switc
 ---
 
 ### 🟢 Q5. How do component inputs, outputs, and two-way binding (`input()`, `output()`, `model()`) work?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Modern Angular gives you signal-based component APIs that replace `@Input()` and `@Output()` decorators with better type safety and built-in reactivity:
@@ -264,6 +275,8 @@ export class QuantityPicker {
 ---
 
 ### 🟢 Q6. What are Angular lifecycle hooks and render callbacks (`afterNextRender`, `afterEveryRender`)?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Lifecycle hooks let you run code at specific moments from component creation to destruction.
@@ -318,6 +331,8 @@ export class SearchBox {
 
 ### 🟢 Q7. What are directives in Angular, and how do `hostDirectives` work?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Directives attach reusable behavior or DOM transformations to elements:
 
@@ -360,6 +375,8 @@ export class CtaButton {}
 
 ### 🟢 Q8. What are pipes in Angular, and how do pure vs impure pipes differ?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 A **pipe** formats or transforms values right in a template (`{{ price() | currency: 'USD' }}`). Built-in pipes include `DatePipe`, `CurrencyPipe`, `DecimalPipe`, `PercentPipe`, `UpperCasePipe`, `JsonPipe`, and `AsyncPipe`.
 
@@ -390,6 +407,8 @@ export class TruncatePipe implements PipeTransform {
 
 ### 🟢 Q9. How does View Encapsulation work (`Emulated`, `None`, `ShadowDom`)?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 View Encapsulation controls how a component's CSS is scoped so styles don't accidentally leak across the app.
 
@@ -405,6 +424,8 @@ View Encapsulation controls how a component's CSS is scoped so styles don't acci
 ---
 
 ### 🟢 Q10. What is the typical Angular project structure, and how do smart vs dumb components differ?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 A clean Angular app separates app-wide infrastructure, reusable UI primitives, and domain features:
@@ -458,6 +479,8 @@ export class UsersPage {
 
 ### 🟢 Q11. How do services, the Singleton pattern, and `inject()` work in Angular?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 A **service** is a class (marked with `@Injectable`) that holds business logic, data fetching, or shared state outside your components.
 
@@ -489,6 +512,8 @@ export class AuthService {
 ---
 
 ### 🟢 Q12. How do Template-Driven Forms, Reactive Forms, and Signal Forms compare?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Angular supports three form approaches depending on complexity and Angular version:
@@ -529,6 +554,8 @@ export class LoginForm {
 ---
 
 ### 🟡 Q13. How does Angular's DI hierarchy (`ElementInjector` vs `EnvironmentInjector`), modifiers, and `providers` vs `viewProviders` work?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Angular uses **two parallel injector hierarchies**:
@@ -572,6 +599,8 @@ const parentTracker = inject(TrackerService, { skipSelf: true, optional: true })
 
 ### 🟡 Q14. How do `InjectionToken`, provider recipes (`useClass`, `useValue`, `useFactory`, `useExisting`), and `multi` providers work?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Because TypeScript interfaces are erased at runtime, you can't use an `interface` as a DI token. Instead, use an **`InjectionToken<T>`** for non-class dependencies (config objects, interfaces, feature flags, browser globals).
 
@@ -611,6 +640,8 @@ export const appProviders: Provider[] = [
 ---
 
 ### 🟡 Q15. What are Angular Signals (`signal`, `computed`, `effect`), and when should you use `linkedSignal`?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Signals are Angular's synchronous, fine-grained reactive primitives. A signal holds a value and notifies only the exact consumers (templates, `computed`s, `effect`s) that read it.
@@ -657,6 +688,8 @@ effect((onCleanup) => {
 
 ### 🟡 Q16. How do `toSignal()` and `toObservable()` bridge RxJS and Signals, and how do you prevent memory leaks?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Signals and RxJS solve different problems and complement each other:
 - **Signals:** Synchronous UI state, derived state (`computed`), template rendering.
@@ -699,6 +732,8 @@ export class UserSearch {
 
 ### 🟡 Q17. How does Angular's Change Detection work (`Default` vs `OnPush`), and what triggers a check?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Change detection keeps the DOM in sync with your component state.
 
@@ -730,6 +765,8 @@ Default (checks all)    OnPush (checks path)     Signal Local CD (v17+)
 ---
 
 ### 🟡 Q18. What is the difference between `viewChild` and `contentChild`, and how does content projection (`<ng-content>`) work?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 - **View queries (`viewChild`, `viewChildren`):** Search elements, directives, or components defined inside the component's **own template**.
@@ -771,6 +808,8 @@ export class Card {
 ---
 
 ### 🟡 Q19. How does Angular Router handle lazy loading (`loadComponent`, `loadChildren`), preloading, and input binding?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 The Angular Router maps URLs to components, manages nested `<router-outlet>` views, and supports route-level code splitting so users only download JavaScript for routes they visit.
@@ -818,6 +857,8 @@ export const appConfig = {
 
 ### 🟡 Q20. How do functional route guards (`CanActivateFn`, `CanMatchFn`, `CanDeactivateFn`) and resolvers (`ResolveFn`) work?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Modern Angular uses **functional guards and resolvers** (plain functions that use `inject()`), replacing deprecated class-based guard interfaces. Guards return `boolean | UrlTree | RedirectCommand` (synchronously or via `Promise`/`Observable`).
 
@@ -853,6 +894,8 @@ export const userResolver: ResolveFn<User> = (route) =>
 ---
 
 ### 🟡 Q21. How do `HttpClient`, functional interceptors, `HttpContextToken`, and `resource` / `httpResource` work?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Angular's HTTP layer integrates with DI, interceptors, XSRF protection, and SSR transfer caching.
@@ -899,6 +942,8 @@ protected readonly displayName = computed(() =>
 
 ### 🟡 Q22. How do typed Reactive Forms, custom/async validators, `FormArray`, and `ControlValueAccessor` work?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Beyond basic inputs, interviews often test how you handle real-world form complexity:
 
@@ -924,6 +969,8 @@ export const passwordsMatch: ValidatorFn = (group: AbstractControl): ValidationE
 ---
 
 ### 🟡 Q23. What are `@defer` deferrable views, their triggers, and layout-stability best practices?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 `@defer` lets you **lazy-load a chunk of a template** (and its standalone component/directive/pipe dependencies) at the view level without needing a route boundary.
@@ -956,6 +1003,8 @@ export const passwordsMatch: ValidatorFn = (group: AbstractControl): ValidationE
 ---
 
 ### 🟡 Q24. What is the Facade pattern in Angular, and when should you use it?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 A **Facade** is a service that sits between smart components and complex state or data layers (like an NgRx store, multiple HTTP services, or caching), giving components a clean, simple API.
@@ -992,6 +1041,8 @@ export class UsersFacade {
 ---
 
 ### 🟡 Q25. How do you implement the Repository and Strategy patterns in Angular with DI?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Angular's DI and `InjectionToken` make both patterns easy to wire up and swap per environment, route, or test.
@@ -1057,6 +1108,8 @@ export class ExportService {
 
 ### 🟡 Q26. What is the difference between `CoreModule` and `SharedModule`, and how does standalone Angular replace them?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 In legacy `NgModule`-based Angular apps, `CoreModule` and `SharedModule` were conventions to prevent accidental duplicate service instances:
 
@@ -1070,6 +1123,8 @@ In legacy `NgModule`-based Angular apps, `CoreModule` and `SharedModule` were co
 ---
 
 ### 🔴 Q27. How does Zone.js work under the hood, and how does Zoneless Angular replace it?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 ```text
@@ -1106,6 +1161,8 @@ export const appConfig: ApplicationConfig = {
 
 ### 🔴 Q28. How does Angular's Ivy compiler work (locality, incremental DOM, tree-shaking, AOT vs JIT)?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **Ivy** (Angular's rendering and compilation engine since Angular 9) compiles every component's template and metadata into compact, self-contained TypeScript/JavaScript instructions.
 
@@ -1137,6 +1194,8 @@ export const appConfig: ApplicationConfig = {
 ---
 
 ### 🔴 Q29. How do SSR, hybrid rendering (`ServerRoute`), non-destructive hydration, and incremental hydration work?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Modern Angular supports **hybrid rendering**, letting you pick **CSR**, **SSG (prerendering)**, or **SSR** per route using `ServerRoute`:
@@ -1187,6 +1246,8 @@ Incremental:     SSR HTML ──▶ Reuse DOM ──▶ @defer (hydrate on trigg
 
 ### 🔴 Q30. How do you write SSR-safe Angular code (browser APIs, request tokens, HTTP transfer cache, `PendingTasks`)?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 During SSR, Angular runs your components on the server (Node.js or Edge), where `window`, `document`, `localStorage`, and layout APIs don't exist.
 
@@ -1213,6 +1274,8 @@ export class LocaleBanner {
 
 ### 🔴 Q31. What causes `ExpressionChangedAfterItHasBeenCheckedError` (`NG0100`), and how do you fix it properly?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 In **development mode**, Angular runs a second check right after every change detection cycle to enforce **unidirectional data flow** (parent → child). If a template binding evaluates to a different value during the verification pass than during the first pass, Angular throws `NG0100`.
 
@@ -1232,6 +1295,8 @@ In **development mode**, Angular runs a second check right after every change de
 ---
 
 ### 🔴 Q32. How do `InjectionContext`, `runInInjectionContext`, and `EnvironmentInjector` work?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 `inject()` can only be called inside an active **Injection Context**:
@@ -1271,6 +1336,8 @@ export function useOnlineStatus(): Signal<boolean> {
 ---
 
 ### 🔴 Q33. How do `afterRenderEffect` render phases prevent layout thrashing with third-party DOM libraries?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Mixing DOM reads (`getBoundingClientRect()`, `offsetWidth`) and DOM writes (`style.width = ...`) back and forth across components forces the browser to recalculate layout over and over (**forced synchronous layout / layout thrashing**).
@@ -1318,6 +1385,8 @@ export class Sparkline {
 
 ### 🔴 Q34. How would you architect a large-scale Angular application with domain layers and an Nx monorepo?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Large Angular apps stay manageable when you split them into **Domain-Driven Design (DDD)** slices and enforce import boundaries in an **Nx monorepo**:
 
@@ -1349,6 +1418,8 @@ libs/
 
 ### 🔴 Q35. How do Micro Frontends work in Angular (Module Federation / Native Federation), and what are the trade-offs?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **Micro Frontends (MFEs)** split a large app into independently built and deployed verticals (e.g., `orders`, `billing`, `catalog`) composed at runtime inside a **Host (Shell)** app.
 
@@ -1374,6 +1445,8 @@ export const routes: Routes = [
 ---
 
 ### 🔴 Q36. How would you implement the Command pattern for undo/redo in Angular with Signals?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 The **Command pattern** wraps each user action in an object with `execute()` and `undo()` methods. Keeping the undo/redo stacks in **Signals** (instead of plain mutable arrays) makes sure `canUndo` and `canRedo` update automatically in zoneless and `OnPush` templates.
@@ -1424,6 +1497,8 @@ export class CommandHistory {
 
 ### 🔴 Q37. How does Angular's Signals reactive graph work under the hood (push-pull, glitch-free, custom `equal`)?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Angular Signals use a **push-pull hybrid reactive graph** made of **Producer** nodes (`signal`, `computed`) and **Consumer** nodes (`computed`, `effect`, template views):
 
@@ -1453,6 +1528,8 @@ const filters = signal(
 ---
 
 ### 🔴 Q38. How do the Bridge pattern (`InjectionToken` + `useExisting`) and Lightweight Injection Tokens work?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Both patterns show up all the time in component libraries and large Angular apps:
@@ -1500,6 +1577,8 @@ If a parent library component queries an optional child component class directly
 ---
 
 ### 🔴 Q39. How do you render Dynamic Components at runtime (`createComponent`, `NgComponentOutlet`, bindings)?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 When the component type isn't known at compile time (modals, toast notifications, CMS page blocks, plugin dashboards), Angular offers two main APIs:
@@ -1549,6 +1628,8 @@ export class ModalHost {
 
 ### 🔴 Q40. How does `RouteReuseStrategy` work for caching detached route views, and what are its memory pitfalls?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 By default, Angular destroys a routed component when you navigate away and recreates it when you return. Extending **`RouteReuseStrategy`** lets you detach, cache, and reattach live `DetachedRouteHandle`s — great for multi-tab workspaces or keeping heavy search results and scroll position intact.
 
@@ -1567,6 +1648,8 @@ By default, Angular destroys a routed component when you navigate away and recre
 ---
 
 ### 🔴 Q41. How do template `@boundary`/`@error` boundaries, `ErrorHandler`, and zoneless global error listeners work?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Production Angular apps combine **template-scoped**, **HTTP-level**, and **app-wide** error handling:
@@ -1611,6 +1694,8 @@ export const appConfig: ApplicationConfig = {
 
 ### 🔴 Q42. How do you profile and optimize a sluggish enterprise Angular dashboard?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Always **measure first, then optimize**:
 
@@ -1631,6 +1716,8 @@ Always **measure first, then optimize**:
 ---
 
 ### 🔴 Q43. How do Signal Forms (`@angular/forms/signals`) work in depth (`FormField` vs `FieldState`, schemas, `validateAsync`)?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 **Signal Forms** (experimental in v21, **stable in Angular v22+**) are Angular's signal-native, model-driven form system that replaces `FormGroup`/`FormControl`/`FormArray` and `ControlValueAccessor` boilerplate.
@@ -1682,6 +1769,8 @@ export class SignupForm {
 
 ### 🔴 Q44. What is Angular Aria (`@angular/aria`), and how do headless accessible directives work with CSS and Signal Forms?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **Angular Aria (`@angular/aria`)** (preview in v21, **stable in Angular v22**) is Google's first-party library of **headless, WAI-ARIA-compliant directives** for complex interactive widgets: **Accordion, Listbox, Combobox, Menu/Menubar, Tabs, Toolbar, Tree, and Grid**.
 
@@ -1709,6 +1798,8 @@ export class SignupForm {
 ---
 
 ### 🔴 Q45. How does modern zoneless unit testing work (Vitest, `fixture.whenStable()`, Component Harnesses, `RouterTestingHarness`)?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Starting in **Angular v21+**, **Vitest** replaced Karma as the default unit test runner, and tests run **zoneless** by default — which changes how you write component tests:
@@ -1738,6 +1829,8 @@ describe("Counter", () => {
 ---
 
 ### 🔴 Q46. What are the biggest shifts across Angular v17–v22, and how do you migrate a legacy app incrementally?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Angular went through a major modernization from v17 to v22. Knowing what changed — and how to migrate a real app without a risky rewrite — comes up often in senior interviews:

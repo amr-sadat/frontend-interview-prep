@@ -1,5 +1,6 @@
 # 🚀 State Management Interview Preparation Guide
 > 🟢 Easy | 🟡 Medium | 🔴 Advanced
+> ⬜ Not Reviewed | ✅ Reviewed
 
 A practical frontend & Angular state management interview guide — covering core principles, native Angular Signals, **NgRx SignalStore** (`@ngrx/signals`, `rxMethod`, `withLinkedState`, `withEntities`, `signalStoreFeature`, Events plugin), classic **NgRx Store** & `@ngrx/entity`, server vs. client state, optimistic updates, SSR hydration, and enterprise monorepo architecture.
 
@@ -48,6 +49,8 @@ A practical frontend & Angular state management interview guide — covering cor
 
 ### 🟢 Q1. What is state management in frontend applications, and what are the main categories of state?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **State** is any data that changes over time and affects what the UI shows or how the app behaves. **State management** is how you store, update, derive, and sync that data predictably.
 
@@ -67,6 +70,8 @@ Before picking a tool, sort your state by **who owns it and how long it lives**:
 ---
 
 ### 🟢 Q2. What is Unidirectional Data Flow (Flux/Redux pattern), and why does immutability matter?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 **Unidirectional Data Flow** means data always moves in one predictable loop:
@@ -93,6 +98,8 @@ const nextItems = [...state.items, newItem];
 ---
 
 ### 🟢 Q3. What are the core concepts of NgRx Store (Actions, Reducers, Selectors, Effects, Store)?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Classic **NgRx Store** implements the Redux pattern on top of RxJS and Angular DI:
@@ -155,6 +162,8 @@ reload = () => this.store.dispatch(UsersActions.loadUsers());
 
 ### 🟢 Q4. What is the difference between local component state, feature state, and global application state?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 The main difference is **who can see the state and how long it lives**:
 
@@ -182,6 +191,8 @@ The main difference is **who can see the state and how long it lives**:
 
 ### 🟢 Q5. What is derived state, and why should you compute it instead of storing it?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **Derived state** is any value you can calculate from existing state — like `filteredUsers`, `cartTotal`, `selectedCount`, or `hasError`.
 
@@ -208,6 +219,8 @@ Because `computed()` (and NgRx `createSelector`) is **lazy and memoized**, deriv
 ---
 
 ### 🟢 Q6. How do you manage simple shared state in Angular using a Signal-based service (without external libraries)?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 For small-to-medium apps or isolated global concerns (like theme, auth session, or toast notifications), an injectable service with **private writable signals** and **public read-only signals** (`asReadonly()`) is often all you need:
@@ -261,6 +274,8 @@ export class CartService {
 
 ### 🟢 Q7. What is NgRx SignalStore (`@ngrx/signals`), and what are its core building blocks?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **NgRx SignalStore** (`@ngrx/signals`) is a modern, lightweight, signal-native state management library from the NgRx team. It replaces Redux boilerplate with a **composable, functional builder** (`signalStore(...)`) that generates an injectable Angular service with fine-grained signals.
 
@@ -297,6 +312,8 @@ export const BooksStore = signalStore(
 
 ### 🟢 Q8. How does `patchState` work in NgRx SignalStore, and what is `protectedState`?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 `patchState(store, ...updaters)` updates one or more slices of a SignalStore **immutably and atomically** — notifying only the signals whose values actually changed.
 
@@ -329,6 +346,8 @@ export const OpenStore = signalStore(
 
 ### 🟡 Q9. What are the alternatives to classic NgRx Store, and how do you choose the right one?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 You don't need classic NgRx Store for most Angular apps anymore — pick the lightest tool that fits your state's scope and complexity:
 
@@ -353,6 +372,8 @@ You don't need classic NgRx Store for most Angular apps anymore — pick the lig
 
 ### 🟡 Q10. How do NgRx Store, NgRx ComponentStore, and NgRx SignalStore compare?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 All three come from the NgRx team, but they differ in scope, primitives, and how much boilerplate they require:
 
@@ -372,6 +393,8 @@ All three come from the NgRx team, but they differ in scope, primitives, and how
 ---
 
 ### 🟡 Q11. How do you handle asynchronous side effects in NgRx SignalStore with `rxMethod` and `tapResponse`?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 For simple one-shot calls, `async/await` inside `withMethods` works fine. But `async/await` **can't cancel in-flight requests**, debounce keystrokes, or queue requests in order.
@@ -425,6 +448,8 @@ export const SearchStore = signalStore(
 ---
 
 ### 🟡 Q12. How do `withProps`, `withLinkedState`, and `withHooks` work in NgRx SignalStore?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 These three features handle sharing dependencies, resettable state, and store lifecycle:
@@ -488,6 +513,8 @@ export const CategoryProductsStore = signalStore(
 
 ### 🟡 Q13. How do you build reusable, composable store features with `signalStoreFeature`?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 One of SignalStore's biggest advantages over class-based stores is **composition via `signalStoreFeature`**. Instead of duplicating `loading / error / loaded` state or pagination logic across 20 stores, you extract it into a typed, reusable feature.
 
@@ -529,6 +556,8 @@ Notice `{ state: type<{ items: T[] }>() }`: TypeScript enforces at **compile tim
 
 ### 🟡 Q14. How do memoized selectors (`createSelector`, `createFeature`) work in NgRx Store vs `withComputed` in SignalStore?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Both avoid unnecessary recalculations, but they track dependencies differently:
 
@@ -562,6 +591,8 @@ withComputed(({ users, query, showAll }) => ({
 
 ### 🟡 Q15. What is Server State vs Client State, and why shouldn't everything live in a global store?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 They have completely different owners and lifecycles, which is why you shouldn't manage them the same way:
 
@@ -588,6 +619,8 @@ readonly userResource = httpResource<User>(() => `/api/users/${this.userId()}`);
 
 ### 🟡 Q16. What is Action Hygiene in NgRx, and why should actions model events rather than setters?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **Action Hygiene** (coined by Mike Ryan) means treating actions as **unique historical events** describing *what happened* in the application — **never** as generic imperative setters or commands.
 
@@ -607,6 +640,8 @@ readonly userResource = httpResource<User>(() => `/api/users/${this.userId()}`);
 ---
 
 ### 🟡 Q17. How do you manage normalized collections in NgRx SignalStore using `@ngrx/signals/entities`?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 `@ngrx/signals/entities` brings normalized entity management directly into SignalStore with zero adapter boilerplate. `withEntities<T>()` adds `entityMap`, `ids`, and `entities` signals automatically, and provides pure updater functions (`setAllEntities`, `addEntity`, `updateEntity`, `removeEntity`, `upsertEntities`) that plug straight into `patchState`.
@@ -637,6 +672,8 @@ export const TeamStore = signalStore(withEntities(userConfig));
 ---
 
 ### 🟡 Q18. How do you test NgRx Store (reducers, selectors, effects) and NgRx SignalStore?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Classic NgRx splits testing across pure functions and mock providers, while SignalStore tests just like any regular Angular service.
@@ -687,6 +724,8 @@ describe('BooksStore', () => {
 ---
 
 ### 🔴 Q19. How do you implement normalized state with `@ngrx/entity` (and when should you normalize)?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 **Normalized state** stores collections like a relational database table — a flat dictionary keyed by ID plus an ordered `ids` array (`{ ids: string[], entities: Record<string, T> }`) — instead of deeply nested arrays.
@@ -747,6 +786,8 @@ export const usersFeature = createFeature({
 
 ### 🔴 Q20. How does the NgRx SignalStore Events plugin (`@ngrx/signals/events`) enable decoupled, event-driven architecture?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Standard SignalStore uses **direct method calls** (`store.loadBooks()`). That's great for local or feature stores, but in large apps it can create **tight coupling**: one component ends up injecting 3 stores and calling 3 methods, or Store A injects Store B (risking circular dependencies).
 
@@ -803,6 +844,8 @@ export const UsersStore = signalStore(
 ---
 
 ### 🔴 Q21. How do you implement optimistic updates with rollback and prevent race conditions?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 An **optimistic update** updates the UI immediately *before* the server responds (making toggles, likes, and drag-and-drop feel instant), then **rolls back** cleanly if the HTTP request fails.
@@ -868,6 +911,8 @@ export const TasksStore = signalStore(
 
 ### 🔴 Q22. How do you choose between `switchMap`, `concatMap`, `exhaustMap`, and `mergeMap` in Effects and `rxMethod`?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Choosing the wrong flattening operator in an Effect or `rxMethod` is one of the most common sources of production bugs (dropped writes, duplicate payments, stale UI).
 
@@ -893,6 +938,8 @@ mergeMap:    ──[1───]            (runs all in parallel)
 ---
 
 ### 🔴 Q23. How do you handle state persistence, SSR hydration (`TransferState`), and cross-tab synchronization?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 All three come down to keeping client state in sync across page reloads, server-to-browser handoffs, and multiple open tabs:
@@ -936,6 +983,8 @@ When a user logs out or updates their cart in Tab A, Tab B should react immediat
 
 ### 🔴 Q24. How do you design state architecture for a large enterprise / Nx monorepo (Facades, feature boundaries, cross-feature communication)?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 In a multi-team Nx monorepo (e.g., `libs/orders/feature`, `libs/orders/data-access`, `libs/orders/ui`), state architecture is about **boundaries and ownership**:
 
@@ -963,6 +1012,8 @@ libs/
 ---
 
 ### 🔴 Q25. What are Meta-Reducers, Runtime Checks, and DevTools integration in NgRx Store vs SignalStore?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Classic NgRx gives you built-in middleware, dev-mode safety checks, and Redux DevTools out of the box, while SignalStore stays minimal and relies on plugins plus Angular DevTools.
@@ -994,6 +1045,8 @@ export function clearStateOnLogout(reducer: ActionReducer<AppState>): ActionRedu
 ---
 
 ### 🔴 Q26. What are the most common state management anti-patterns and performance pitfalls in Angular apps?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Most state bugs and slowdowns in Angular apps come from putting state in the wrong scope, mutating it in place, or misusing RxJS operators:

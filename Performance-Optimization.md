@@ -1,5 +1,6 @@
 # 🚀 Performance Optimization Interview Preparation Guide
 > 🟢 Easy | 🟡 Medium | 🔴 Advanced
+> ⬜ Not Reviewed | ✅ Reviewed
 
 Practical frontend and Angular performance questions — covering Core Web Vitals (LCP, INP, CLS, TTFB), loading and asset optimization, rendering and layout stability, bundle size, Angular Signals/Zoneless/`@defer`, profiling, memory leaks, and real-world monitoring.
 
@@ -46,6 +47,8 @@ Practical frontend and Angular performance questions — covering Core Web Vital
 
 ### 🟢 Q1. What are Core Web Vitals (LCP, INP, CLS) and TTFB, and what are their target scores?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **Core Web Vitals** are Google's three user-facing metrics for loading speed, responsiveness, and visual stability. **TTFB** isn't one of the three Core Web Vitals, but it's a key supporting metric because slow server responses delay everything after them.
 
@@ -61,6 +64,8 @@ Practical frontend and Angular performance questions — covering Core Web Vital
 ---
 
 ### 🟢 Q2. What is the Critical Rendering Path, and what blocks first paint?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 The **Critical Rendering Path** is the sequence of steps the browser takes to turn HTML, CSS, and JavaScript into actual pixels on the screen:
@@ -79,6 +84,8 @@ CSS  ──▶ CSSOM ┘
 ---
 
 ### 🟢 Q3. How do you optimize images and fonts for faster loading and zero layout shift?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Images and fonts are usually the heaviest assets on a page and the #1 cause of slow LCP and layout jumps.
@@ -107,6 +114,8 @@ Images and fonts are usually the heaviest assets on a page and the #1 cause of s
 
 ### 🟢 Q4. What is lazy loading (routes, components, images), and when should you avoid it?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **Lazy loading** means holding off on downloading code or media until the user actually needs it, which shrinks the initial page load.
 
@@ -123,6 +132,8 @@ Images and fonts are usually the heaviest assets on a page and the #1 cause of s
 ---
 
 ### 🟢 Q5. What is tree-shaking and code splitting, and how do they shrink your JS bundle?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 **Tree-shaking** deletes unused code from your bundle at build time, while **code splitting** breaks your bundle into smaller chunks that load on demand.
@@ -147,6 +158,8 @@ async function exportToExcel(rows: Row[]): Promise<void> {
 
 ### 🟢 Q6. What is `track` in `@for` (formerly `trackBy`), and why does it matter for list rendering?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 `track` tells Angular how to identify each item in a list by a unique key. Without a stable key, replacing the array forces Angular to destroy and recreate every DOM node in the list instead of just updating the items that changed.
 
@@ -167,6 +180,8 @@ async function exportToExcel(rows: Row[]): Promise<void> {
 ---
 
 ### 🟢 Q7. How do debounce and throttle help frontend performance, and when do you use each?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Both limit how often a function runs in response to high-frequency events (typing, scrolling, resizing), saving CPU work and network calls — they just differ in *when* they fire:
@@ -197,6 +212,8 @@ searchControl.valueChanges.pipe(
 
 ### 🟢 Q8. How does HTTP caching (`Cache-Control`, `ETag`, content hashing) speed up repeat visits?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 HTTP caching lets the browser (and CDNs) reuse files it already downloaded instead of fetching them over the network again.
 
@@ -221,6 +238,8 @@ index.html (no-cache)      ──▶ Server If-None-Match: ETag
 
 ### 🟡 Q9. How do you optimize LCP (Largest Contentful Paint) in a real frontend or Angular app?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 LCP breaks down into four phases — **TTFB → Resource load delay → Resource load duration → Element render delay** — so you fix whichever phase is the bottleneck:
 
@@ -240,6 +259,8 @@ LCP breaks down into four phases — **TTFB → Resource load delay → Resource
 ---
 
 ### 🟡 Q10. How do you optimize INP (Interaction to Next Paint) and eliminate Long Tasks (> 50ms)?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 **INP** measures the full time from when a user clicks, taps, or presses a key until the browser paints the updated frame. Anything blocking the main thread for more than **50ms** (a **Long Task**) delays that response.
@@ -264,6 +285,8 @@ Click/Key                                                    Next Paint
 
 ### 🟡 Q11. How do you prevent CLS (Cumulative Layout Shift) across images, fonts, ads, and dynamic UI?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Layout shifts happen when visible elements move unexpectedly after the user has already started looking at or clicking the page. The fix is almost always **reserving space up front**.
 
@@ -279,6 +302,8 @@ Layout shifts happen when visible elements move unexpectedly after the user has 
 ---
 
 ### 🟡 Q12. What are `@defer` deferrable views in Angular, and how do triggers and `prefetch` cut initial bundle size?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 `@defer` lets you lazy-load a part of a template — and all standalone components, directives, and pipes inside it — into a separate JS chunk that only downloads when a trigger fires.
@@ -310,6 +335,8 @@ Layout shifts happen when visible elements move unexpectedly after the user has 
 ---
 
 ### 🟡 Q13. How do `OnPush`, Signals, and Zoneless Angular reduce change detection work?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Default Zone.js change detection checks the **entire component tree** from top to bottom on every async event (clicks, timers, HTTP, mousemove). `OnPush`, Signals, and Zoneless narrow that down to only the components whose data actually changed.
@@ -343,6 +370,8 @@ readonly activeUsers = computed(() =>
 
 ### 🟡 Q14. What is layout thrashing (forced synchronous layout), and how do you avoid it?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **Layout thrashing** happens when JavaScript reads a geometric layout property (like `offsetHeight` or `getBoundingClientRect()`) right after changing a style, inside a loop. That forces the browser to pause JS and recalculate layout immediately — over and over in the same frame.
 
@@ -370,6 +399,8 @@ cards.forEach((card, i) => {
 
 ### 🟡 Q15. How does virtual scrolling (`@angular/cdk/scrolling`) work, and when should you use it?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **Virtual scrolling** renders only the rows currently visible in the viewport (plus a small buffer), recycling DOM nodes as the user scrolls. A 10,000-row table might only keep ~25 DOM elements alive instead of 10,000.
 
@@ -393,6 +424,8 @@ cards.forEach((card, i) => {
 
 ### 🟡 Q16. What are resource hints (`preconnect`, `preload`, `prefetch`, `fetchpriority`) and compression (Brotli, Gzip, HTTP/2 & HTTP/3)?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Resource hints tell the browser what to fetch early (or later), and modern compression/protocols shrink what travels over the wire.
 
@@ -410,6 +443,8 @@ Resource hints tell the browser what to fetch early (or later), and modern compr
 ---
 
 ### 🟡 Q17. How do you prevent redundant network requests (request deduplication, `shareReplay`, client caching)?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 When multiple components mount at once and each asks for the same data (like `/api/me` or `/api/config`), you can easily fire duplicate HTTP calls unless you deduplicate and cache them.
@@ -436,6 +471,8 @@ export class ConfigService {
 
 ### 🔴 Q18. How do you profile and fix a performance regression step by step (DevTools, Lighthouse, Angular DevTools)?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Always **measure first, change one thing at a time, and re-measure** — guessing wastes time and often adds complexity without fixing the real bottleneck.
 
@@ -460,6 +497,8 @@ Always **measure first, change one thing at a time, and re-measure** — guessin
 
 ### 🔴 Q19. How do you find and fix memory leaks in JavaScript and Angular apps?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 A memory leak happens when objects you no longer need stay reachable in memory, so the garbage collector can't free them. In long-lived SPAs, leaks slowly bloat RAM and trigger frequent GC pauses that make the UI stutter.
 
@@ -478,6 +517,8 @@ A memory leak happens when objects you no longer need stay reachable in memory, 
 ---
 
 ### 🔴 Q20. How do you break up heavy main-thread work (`scheduler.yield()`, `requestAnimationFrame`, Web Workers)?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 The browser's main thread handles JS execution, user input, layout, and painting all in one queue. If a JS function runs for 300ms straight, clicks and animations freeze for 300ms. You have three main tools to keep the UI responsive:
@@ -513,6 +554,8 @@ async function processItems(items: Item[]): Promise<void> {
 
 ### 🔴 Q21. How do SSR, prerendering (SSG), streaming, and incremental hydration affect TTFB, LCP, and INP?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Rendering strategy directly trades off server cost, freshness, and Core Web Vitals:
 
@@ -538,6 +581,8 @@ Incr. Hydr: [==Server==][TTFB][LCP][Core Ready]  ...hydrate on demand
 ---
 
 ### 🔴 Q22. How do you analyze and enforce bundle budgets in CI (esbuild metafile, `source-map-explorer`, `angular.json` budgets)?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Performance degrades quietly one PR at a time (someone imports `moment.js` or a full icon pack and adds 200 KB). The fix is making bundle size visible and failing CI when it regresses.
@@ -569,6 +614,8 @@ Performance degrades quietly one PR at a time (someone imports `moment.js` or a 
 
 ### 🔴 Q23. What is the difference between lab data (Lighthouse) and field data (RUM / CrUX), and why do they disagree?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 **Lab data** is a controlled test run on one simulated device/network (like Lighthouse or WebPageTest). **Field data** (RUM — Real User Monitoring, or Google's **CrUX** dataset) measures what actual users experience across real devices, networks, and caches.
 
@@ -586,6 +633,8 @@ Performance degrades quietly one PR at a time (someone imports `moment.js` or a 
 ---
 
 ### 🔴 Q24. How do you optimize a sluggish data-heavy enterprise dashboard end to end?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Tackle it in order of impact — **measure → rendering → DOM → network → bundle**:

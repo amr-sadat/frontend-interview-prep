@@ -1,5 +1,6 @@
 # 🚀 JavaScript Interview Preparation Guide
 > 🟢 Easy | 🟡 Medium | 🔴 Advanced
+> ⬜ Not Reviewed | ✅ Reviewed
 
 Concept questions — from core language fundamentals to ES2026 features, runtime internals, and performance. Real-world advanced production coding problems (401 auth refresh queue, search autocomplete race conditions, SWR/LRU cache, bulk uploader, offline sync, virtual list, reactive store, WebSockets, …) live in [JavaScript-Coding-Problems.md](JavaScript-Coding-Problems.md).
 
@@ -62,6 +63,8 @@ Concept questions — from core language fundamentals to ES2026 features, runtim
 
 ### 🟢 Q1. What is the difference between `var`, `let`, and `const`?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 `var` is the old function-scoped way to declare variables, while `let` and `const` are block-scoped — with `const` stopping you from reassigning the variable to a new value.
 
@@ -87,6 +90,8 @@ user = {};          // ❌ TypeError: Assignment to constant variable
 ---
 
 ### 🟢 Q2. What are hoisting, the Temporal Dead Zone (TDZ), and the scope chain?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Before JavaScript runs a block or function, it scans ahead and sets up all of its variables in memory (**hoisting**), locks `let`/`const`/`class` variables until their line runs (the **TDZ**), and looks up variables by walking outward from where a function was written (the **scope chain**).
@@ -143,6 +148,8 @@ let x = "outer";
 
 ### 🟢 Q3. What is the difference between `==`, `===`, and `Object.is()`?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 `===` checks value and type without converting anything, `==` tries to convert both sides to a matching type first, and `Object.is()` is like `===` except it handles `NaN` and `-0` more accurately.
 
@@ -167,6 +174,8 @@ Object.is(0, -0);    // false
 ---
 
 ### 🟢 Q4. What is the difference between `null` and `undefined`?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 `undefined` means JavaScript hasn't been given a value yet, while `null` means a developer intentionally set a value to "empty".
@@ -197,6 +206,8 @@ Number(null);      // 0
 ---
 
 ### 🟢 Q5. What are truthy/falsy values, and how does type coercion work?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Whenever JavaScript needs a boolean, string, or number, it automatically converts values behind the scenes — which is called type coercion, and it relies on a small list of eight falsy values.
@@ -236,6 +247,8 @@ const price = { [Symbol.toPrimitive]: (hint) => (hint === "number" ? 42 : "$42")
 
 ### 🟢 Q6. How do you reliably check a value's type in JavaScript?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 No single JavaScript operator handles every type cleanly, so you combine `typeof` for primitives, dedicated helpers like `Array.isArray()` and `Error.isError()` for built-ins, and `Object.prototype.toString.call()` as a fallback.
 
@@ -274,6 +287,8 @@ Number.isInteger(5.0); // true
 ---
 
 ### 🟢 Q7. What are closures?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 A closure is a function that remembers and can still use the variables from the outer scope where it was created, even after that outer function has already finished running.
@@ -319,6 +334,8 @@ for (var i = 0; i < 3; i++) {
 
 ### 🟢 Q8. How do arrow functions differ from regular functions?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Arrow functions are shorter to write and permanently inherit `this` from the surrounding scope instead of getting their own `this` when called.
 
@@ -351,6 +368,8 @@ class Timer {
 ---
 
 ### 🟢 Q9. How is `this` determined in JavaScript?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 For regular functions, `this` is decided by **how the function is called**, not where it's written — following four clear rules in priority order.
@@ -408,6 +427,8 @@ detached(); // TypeError: Cannot read properties of undefined (strict mode)
 
 ### 🟢 Q10. What are destructuring and the spread/rest operators?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Destructuring pulls values out of arrays or objects into variables in one line, while `...` either **spreads** items out or **gathers** leftover items depending on where you write it.
 
@@ -446,6 +467,8 @@ const { id, ...otherFields } = user;   // omit `id` immutably
 ---
 
 ### 🟢 Q11. How do optional chaining, nullish coalescing, and logical assignment work?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 These operators cut out repetitive `if` checks: `?.` safely stops when a value is missing, `??` provides a fallback only for `null`/`undefined`, and logical assignments (`??=`, `||=`, `&&=`) only assign when needed.
@@ -487,6 +510,8 @@ const displayName = user?.profile?.name ?? "Anonymous"; // the common combo
 
 ### 🟢 Q12. When should you use `Map` and `Set` instead of plain objects and arrays?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Use plain objects for fixed-shape data and JSON, `Map` for dynamic key-value lookups (especially with non-string keys or frequent adds/deletes), and `Set` when you need unique values and fast membership checks.
 
@@ -523,6 +548,8 @@ new Set([1, 2, 3]).intersection(new Set([2, 3, 4])); // Set {2, 3}
 ---
 
 ### 🟡 Q13. How does the JavaScript Event Loop work?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 JavaScript runs your code on a single main thread, while the browser or Node.js handles slow work (timers, network, clicks) in the background and uses the **Event Loop** to decide which callback runs next.
@@ -570,6 +597,8 @@ console.log("2: sync");
 ---
 
 ### 🟡 Q14. How do you solve classic Event Loop and Promise output puzzles?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 To trace these puzzles reliably, run all synchronous code first (including `new Promise` executors and `async` functions up to their first `await`), then drain every microtask in FIFO order, and only then run macrotasks like `setTimeout`.
@@ -620,6 +649,8 @@ Promise.resolve(1)
 ---
 
 ### 🟡 Q15. How do Promises and `async/await` work?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 A `Promise` is a placeholder for a future result that settles once (either fulfilled or rejected), and `async/await` is cleaner syntax on top of Promises that lets you write async code like synchronous code.
@@ -679,6 +710,8 @@ const [user2, posts2] = await Promise.all([fetchUser(), fetchPosts()]);
 
 ### 🟡 Q16. How do `Promise.all`, `race`, `allSettled`, `any`, and `withResolvers` differ?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 The four Promise combinators let you coordinate multiple async operations in parallel with different success/failure rules, while `Promise.withResolvers()` gives you a Promise and its `resolve`/`reject` handles upfront.
 
@@ -720,6 +753,8 @@ const { promise, resolve, reject } = Promise.withResolvers();
 
 ### 🟡 Q17. How does error handling work in synchronous and asynchronous JavaScript?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 `try/catch` only catches errors thrown while the current call stack is still active — for async work, you either chain `.catch()` on a Promise or `await` it inside an `async` function's `try/catch`.
 
@@ -760,6 +795,8 @@ class HttpError extends Error {
 ---
 
 ### 🟡 Q18. How do you cancel async operations and prevent race conditions in UI fetching?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 To stop slow, outdated responses from overwriting newer UI data, cancel previous requests with `AbortController` — or track a request ID and ignore stale responses when an API doesn't support cancellation.
@@ -806,6 +843,8 @@ async function loadTab(tabId) {
 
 ### 🟡 Q19. What is prototypal inheritance?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 In JavaScript, objects inherit directly from other objects: if you look up a property that isn't on an object, the engine follows its hidden `[[Prototype]]` link up the chain until it finds the property or hits `null`.
 
@@ -838,6 +877,8 @@ Object.getPrototypeOf(Object.prototype); // null (end of chain)
 ---
 
 ### 🟡 Q20. How do `prototype`, `__proto__`, and ES6 classes work under the hood?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Every object has a hidden internal `[[Prototype]]` link to its parent (exposed on normal objects via the legacy `Object.prototype.__proto__` accessor), `.prototype` is the blueprint object on a constructor or class that new instances inherit from, and ES6 `class` builds on prototypes while adding stricter rules.
@@ -886,6 +927,8 @@ Dog ─▶ Animal ─▶ Function.prototype ────────────
 
 ### 🟡 Q21. What is the difference between `call`, `apply`, and `bind`?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 All three let you manually set `this` for a regular function: `call` and `apply` run the function right away (with comma-separated args vs an array), while `bind` returns a new permanently bound function to call later.
 
@@ -910,6 +953,8 @@ boundGreet("!");                      // 'Hello, Alice!'
 ---
 
 ### 🟡 Q22. What are property descriptors, getters/setters, and `Symbol`?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Property descriptors control *how* a property behaves (read-only, hidden, getter/setter), while `Symbol` creates guaranteed-unique property keys that won't collide with normal string keys or show up in standard loops.
@@ -952,6 +997,8 @@ A primitive type that's always unique — even with the same label (`Symbol("id"
 
 ### 🟡 Q23. What's the difference between `map`, `filter`, `reduce`, and `forEach`?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 `forEach` just runs side effects and returns `undefined`, `map` transforms every item into a new array of the same length, `filter` keeps matching items in a new array, and `reduce` folds the array down into a single value of any type.
 
@@ -979,6 +1026,8 @@ const sum = nums.reduce((acc, n) => acc + n, 0);  // 15
 ---
 
 ### 🟡 Q24. What are the modern immutable array methods and `groupBy` helpers?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 ES2023 added non-mutating versions of `sort`, `reverse`, `splice`, and index assignment so you don't accidentally mutate state, and ES2024 added `Object.groupBy()` and `Map.groupBy()` to group collections in one line.
@@ -1024,6 +1073,8 @@ const byActive = Map.groupBy(users, (u) => u.role === "admin"); // Map with bool
 
 ### 🟡 Q25. Why does `0.1 + 0.2 !== 0.3`, and how do `BigInt` and `Math.sumPrecise` help?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 JavaScript numbers use 64-bit binary floating-point math where decimals like `0.1` and `0.2` can't be stored exactly — `BigInt` solves exact huge integers, and ES2026's `Math.sumPrecise()` avoids accumulated rounding error when summing numbers.
 
@@ -1058,6 +1109,8 @@ Math.sumPrecise([1e20, 0.1, -1e20]);           // 0.1 ✅ accurate
 ---
 
 ### 🟡 Q26. What's the difference between shallow copy and deep copy?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 A shallow copy only duplicates the top layer of an object or array (so nested objects are still shared), while a deep copy duplicates every nested level so changes never leak back to the original.
@@ -1096,6 +1149,8 @@ deep.address.city = "Boston"; // original.address.city is unaffected
 ---
 
 ### 🟡 Q27. What is event delegation, and how does event bubbling/capturing work?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 DOM events travel down to the target element (**capturing**) and back up (**bubbling**), which lets you attach **one** listener to a parent container (**event delegation**) instead of separate listeners on every child.
@@ -1155,6 +1210,8 @@ list.addEventListener(
 
 ### 🟡 Q28. What's the difference between ES Modules (ESM) and CommonJS (CJS)?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 ES Modules (`import`/`export`) are the modern, static, async-capable standard used by both browsers and Node.js, while CommonJS (`require`/`module.exports`) is Node's older, synchronous, runtime-loaded format.
 
@@ -1187,6 +1244,8 @@ console.log(count); // 1 (in CJS, destructuring `const { count } = require(...)`
 
 ### 🟡 Q29. What are `WeakMap`, `WeakSet`, `WeakRef`, and `FinalizationRegistry`?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 These tools hold **weak references** to objects — meaning they let you attach metadata, track instances, or watch for cleanup **without** stopping the garbage collector from freeing those objects when nothing else uses them.
 
@@ -1212,6 +1271,8 @@ function getMetrics(element) {
 ---
 
 ### 🟡 Q30. What are iterators, generators, and async iteration?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Iterators and generators let you produce values **one at a time on demand** instead of building a full array in memory, and async generators (`async function*`) do the same for data that arrives asynchronously like paginated APIs or streams.
@@ -1279,6 +1340,8 @@ const combined = Iterator.concat([1, 2], new Set([3, 4])).toArray(); // [1, 2, 3
 
 ### 🟡 Q31. How do private class fields (`#field`) work?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Private class fields and methods (`#field`, ES2022) give you **true runtime privacy enforced by the JS engine**, unlike `_field` naming conventions (just a hint) or TypeScript's `private` keyword (erased at compile time).
 
@@ -1320,6 +1383,8 @@ acc["#balance"]; // undefined — bracket notation cannot access private slots
 
 ### 🔴 Q32. How do dynamic `import()`, top-level `await`, and code splitting work?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Dynamic `import()` loads a module on demand as a Promise so bundlers can split heavy code into separate chunks, while top-level `await` lets an ES module wait for async setup before exporting — though it blocks any module that imports it.
 
@@ -1347,6 +1412,8 @@ export const config = await res.json();
 ---
 
 ### 🔴 Q33. What is the difference between debounce and throttle?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Both tame rapid-fire events, but **debounce** waits until the events stop for a quiet window before running once, while **throttle** runs at a steady maximum rate (at most once per interval) while events keep firing.
@@ -1378,6 +1445,8 @@ Throttle: ─▲───────▲───────▲─────�
 
 ### 🔴 Q34. What is memoization, and what are its production trade-offs?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Memoization caches the output of an expensive **pure** function by its inputs so repeated calls with the same arguments return instantly — but in production you have to manage purity, cache keys, and memory bounds.
 
@@ -1397,6 +1466,8 @@ Memoization caches the output of an expensive **pure** function by its inputs so
 ---
 
 ### 🔴 Q35. How does garbage collection work, and how do you debug memory leaks?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 V8 frees any object that can no longer be reached from active roots (globals, call stack, closures, active DOM) using a two-generation collector — and you track down SPA memory leaks in Chrome DevTools using the 3-snapshot heap technique.
@@ -1422,6 +1493,8 @@ V8 uses **reachability** (starting from GC roots: global object, active call sta
 ---
 
 ### 🔴 Q36. How does the V8 engine execute and optimize JavaScript?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 To get both fast page startup and high peak speed, V8 runs JavaScript through a 4-tier pipeline — starting with quick bytecode interpretation and progressively compiling hot functions to faster native machine code using Hidden Classes and Inline Caches.
@@ -1456,6 +1529,8 @@ Initialize object properties in a consistent order (in constructors or factories
 
 ### 🔴 Q37. What are `Proxy` and `Reflect` objects?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 A `Proxy` wraps an object so you can intercept operations like reading or writing properties via **trap** functions, and `Reflect` provides matching default operations that forward `receiver` properly so getters and inheritance keep working.
 
@@ -1486,6 +1561,8 @@ state.count++; // logs: count -> 1
 
 ### 🔴 Q38. How does tree-shaking work at the JS module level, and what breaks it?
 
+> **Status:** ⬜ Not Reviewed
+
 **Answer:**
 Tree-shaking is build-time dead-code elimination where bundlers (Rollup/Vite, webpack, esbuild, Parcel) trace static ES Module imports and strip out any unused exports from the final bundle.
 
@@ -1502,6 +1579,8 @@ Tree-shaking is build-time dead-code elimination where bundlers (Rollup/Vite, we
 ---
 
 ### 🔴 Q39. How do you keep the JavaScript main thread responsive?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 Because JS, DOM updates, layout, and user input all share one main thread, any task over 50ms blocks clicks and hurts **INP** — so you keep the UI responsive by breaking up work with `scheduler.yield()`, deferring low-priority work, or moving heavy compute to Web Workers.
@@ -1534,6 +1613,8 @@ Runs non-urgent jobs (analytics, prefetching, background indexing) only when the
 ---
 
 ### 🔴 Q40. What is the `Temporal` API, and what problems with legacy `Date` does it solve?
+
+> **Status:** ⬜ Not Reviewed
 
 **Answer:**
 `Temporal` is the modern, immutable replacement for JavaScript's broken `Date` object — giving you 1-indexed months, proper timezone and DST handling, and distinct types for instants, calendar dates, wall-clock times, and durations.

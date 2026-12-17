@@ -12,6 +12,15 @@ Each question is tagged with a difficulty level to help you pace your preparatio
 - 🟡 **Medium** — Deeper concepts, trade-offs, and practical scenarios.
 - 🔴 **Advanced** — Hard system design, performance, and architecture questions.
 
+## Review Status
+
+> ⬜ Not Reviewed | ✅ Reviewed
+
+Each question includes a status tag right below its heading so you can track your progress as you study:
+
+- ⬜ **Not Reviewed** — Not yet reviewed.
+- ✅ **Reviewed** — Reviewed and understood.
+
 ## Goal
 
 Build a practical, well-organized frontend interview prep guide that scales from junior to tech lead level.
@@ -47,8 +56,9 @@ Each topic contains:
 
 1. Pick a topic from the [Topics](#topics) table.
 2. Answer each question out loud before reading the answer.
-3. Write down the questions you struggled with and revisit them later.
-4. Follow up on any answer with "why?" — interviewers will.
+3. Once you feel confident with a question, update its status from `⬜ Not Reviewed` to `✅ Reviewed`.
+4. Write down the questions you struggled with and revisit them later.
+5. Follow up on any answer with "why?" — interviewers will.
 
 ## Contributing
 

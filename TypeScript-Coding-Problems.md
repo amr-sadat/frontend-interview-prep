@@ -1,6 +1,7 @@
 # 🚀 TypeScript Coding Interview Problems
 
 > 🔴 Advanced & Tricky Only — Real-World Production Problems
+> ⬜ Not Reviewed | ✅ Reviewed
 
 Hands-on, senior-level TypeScript coding and type-design problems drawn from real production frontend applications — typed REST clients, typed routers, typed i18n engines, form controllers, design-system components, TanStack-style table columns, fluent plugin composers, and runtime schema validation. For conceptual TypeScript questions, see [TypeScript.md](TypeScript.md).
 
@@ -33,6 +34,8 @@ Hands-on, senior-level TypeScript coding and type-design problems drawn from rea
 ## Coding Problems
 
 ### 🔴 P1. Typed REST API client from an endpoint contract map
+
+> **Status:** ⬜ Not Reviewed
 
 **Problem:** Define your backend API endpoints once (`"GET /orgs/:orgId/users/:userId"`, `"POST /orders"`), then build an `apiRequest` helper that automatically enforces URL path params, request body, return type, and runtime response validation (no unsafe `as` casts).
 
@@ -105,6 +108,8 @@ async function apiRequest<K extends keyof ApiEndpoints & string>(
 
 ### 🔴 P2. Typed URL router and link builder (`buildUrl`)
 
+> **Status:** ⬜ Not Reviewed
+
 **Problem:** Build a `buildUrl(pattern, params)` helper for an app router that parses required (`:orgId`) and optional (`:tab?`) route parameters from the URL string, requiring `params` only when the route has at least one required param.
 
 **Answer:**
@@ -166,6 +171,8 @@ const u3 = buildUrl("/orgs/:orgId/users/:userId/:tab?", { orgId: "acme", userId:
 ---
 
 ### 🔴 P3. Typed i18n engine (`t("checkout.greeting", { name, count })`)
+
+> **Status:** ⬜ Not Reviewed
 
 **Problem:** Build a real-world localization helper `t(key, vars)` that autocompletes valid dot-notation keys from a nested translation object, extracts `{{placeholder}}` variable names from the matched string, and requires `{ ...vars }` **only** when the translation contains placeholders.
 
@@ -241,6 +248,8 @@ t("checkout.greeting", { name: "Ada", count: 3 }); // ✅ exact vars enforced!
 
 ### 🔴 P4. Backend `snake_case` to frontend `camelCase` API mapper
 
+> **Status:** ⬜ Not Reviewed
+
 **Problem:** Convert raw backend `snake_case` JSON responses (with nested objects and arrays) into `camelCase` frontend models at **both** the type level and runtime without losing `Date`s or array element types.
 
 **Answer:**
@@ -297,6 +306,8 @@ const order = camelizeKeys(rawOrder);
 ---
 
 ### 🔴 P5. Mini Zod runtime schema validator with `Infer<S>`
+
+> **Status:** ⬜ Not Reviewed
 
 **Problem:** Build a runtime boundary validator (`s.object`, `s.string`, `s.number`, `s.array`, `s.optional`) for API responses and form submissions that validates untrusted `unknown` data at runtime **and** derives exact TypeScript types (with true `?` optional properties).
 
@@ -377,6 +388,8 @@ const validated = CheckoutSchema.parse({ email: "ada@example.com", items: [{ sku
 ---
 
 ### 🔴 P6. Typed nested form controller (`getValue`, `setValue`, `patch`)
+
+> **Status:** ⬜ Not Reviewed
 
 **Problem:** Build a form controller (like React Hook Form / Angular Reactive Forms) where `getValue("shipping.address.city")` returns `string`, `setValue("shipping.zip", 123)` fails because `zip` is a `string`, and `patch(...)` accepts a deep partial update.
 
@@ -471,6 +484,8 @@ form.patch({ shipping: { city: "Cairo" } }); // ✅ DeepPartial
 
 ### 🔴 P7. Polymorphic design-system component (`<Button as="a">`)
 
+> **Status:** ⬜ Not Reviewed
+
 **Problem:** Type a reusable design-system component (`Button` / `Box`) that defaults to `"button"`, switches its allowed native HTML props when given `as="a"` or `as="div"`, and lets custom design-system props (like `size` or `color`) cleanly override colliding HTML attributes.
 
 **Answer:**
@@ -514,6 +529,8 @@ renderButton({ as: "a", label: "Docs", href: "/docs", target: "_blank" }); // �
 ---
 
 ### 🔴 P8. Multi-step checkout state machine and exhaustive reducer
+
+> **Status:** ⬜ Not Reviewed
 
 **Problem:** Model an e-commerce checkout flow (`cart` → `shipping` → `payment` → `submitting` → `confirmed` | `failed`) so impossible combinations (like showing a confirmation receipt without an `orderId`, or paying without an address) are compile errors — and adding a new step forces every handler to update.
 
@@ -594,6 +611,8 @@ function checkoutReducer(state: CheckoutState, action: CheckoutAction): Checkout
 
 ### 🔴 P9. Typed data table column builder (`ColumnDef<Row>`)
 
+> **Status:** ⬜ Not Reviewed
+
 **Problem:** Model a real TanStack-Table-style column array (`ColumnDef<Order>[]`) where each column picks an `accessorKey` from `Order` and its `cell(value, row)` renderer automatically infers the **exact type of that single column** (e.g., `number` for `totalCents`, `Date` for `createdAt`) — NOT the union of every field on `Order`!
 
 **Answer:**
@@ -656,6 +675,8 @@ const orderColumns = defineColumns<OrderRow>([
 
 ### 🔴 P10. Typed analytics and event tracker (`track` with optional payloads)
 
+> **Status:** ⬜ Not Reviewed
+
 **Problem:** Build a product analytics SDK (`track(event, payload)`) where events with no properties (`"user_logged_out"`) require **1 argument**, while parameterized events (`"purchase_completed"`) strictly enforce their exact property object.
 
 **Answer:**
@@ -708,6 +729,8 @@ analytics.track("session_heartbeat"); // ✅
 ---
 
 ### 🔴 P11. Type-safe fluent plugin and middleware composer
+
+> **Status:** ⬜ Not Reviewed
 
 **Problem:** Build a fluent server/frontend SDK builder (`.use(authPlugin).use(loggerPlugin).run(ctx => ...)`) where each `.use()` call merges the plugin's new properties into `ctx`, catches duplicate key collisions at compile time, and gives `.run()` full autocomplete.
 
