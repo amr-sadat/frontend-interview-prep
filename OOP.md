@@ -1,6 +1,5 @@
 # 🚀 Object-Oriented Programming (OOP) Interview Preparation Guide
 > 🟢 Easy | 🟡 Medium | 🔴 Advanced
-> ⬜ Not Reviewed | ✅ Reviewed
 
 Concept, design, and practical OOP questions for frontend engineers — from the four pillars, access modifiers, and prototypes to SOLID, classic design patterns, TypeScript class pitfalls, and combining OOP with modern reactive frontend architecture.
 

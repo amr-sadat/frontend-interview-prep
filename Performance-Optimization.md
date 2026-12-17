@@ -1,6 +1,5 @@
 # 🚀 Performance Optimization Interview Preparation Guide
 > 🟢 Easy | 🟡 Medium | 🔴 Advanced
-> ⬜ Not Reviewed | ✅ Reviewed
 
 Practical frontend and Angular performance questions — covering Core Web Vitals (LCP, INP, CLS, TTFB), loading and asset optimization, rendering and layout stability, bundle size, Angular Signals/Zoneless/`@defer`, profiling, memory leaks, and real-world monitoring.
 

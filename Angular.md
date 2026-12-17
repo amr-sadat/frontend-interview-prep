@@ -1,6 +1,5 @@
 # 🚀 Angular Interview Preparation Guide
 > 🟢 Easy | 🟡 Medium | 🔴 Advanced
-> ⬜ Not Reviewed | ✅ Reviewed
 
 Angular interview questions with plain-English explanations and modern TypeScript examples — covering components, templates, signals, DI, routing, forms, zoneless change detection, Ivy, SSR/incremental hydration, design patterns, and large-scale architecture.
 

@@ -1,6 +1,5 @@
 # 🚀 Frontend Architecture Interview Preparation Guide
 > 🟢 Easy | 🟡 Medium | 🔴 Advanced
-> ⬜ Not Reviewed | ✅ Reviewed
 
 Practical frontend and Angular architecture questions — covering codebase organization, Smart/Dumb components, Facades, rendering patterns (CSR, SSR, SSG, ISR, Islands), monorepos & module boundaries (Nx, Feature-Sliced Design), Micro-Frontends (Module Federation & Native Federation), BFF & API layers, Design Systems, security, resilience, real-time & offline-first apps, observability, legacy migrations, and system design.
 

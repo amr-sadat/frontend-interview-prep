@@ -1,7 +1,6 @@
 # 🚀 TypeScript Coding Interview Problems
 
 > 🔴 Advanced & Tricky Only — Real-World Production Problems
-> ⬜ Not Reviewed | ✅ Reviewed
 
 Hands-on, senior-level TypeScript coding and type-design problems drawn from real production frontend applications — typed REST clients, typed routers, typed i18n engines, form controllers, design-system components, TanStack-style table columns, fluent plugin composers, and runtime schema validation. For conceptual TypeScript questions, see [TypeScript.md](TypeScript.md).
 

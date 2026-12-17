@@ -1,7 +1,6 @@
 # 🚀 JavaScript Coding Interview Problems
 
 > 🔴 Advanced & Tricky Only — Real-World Production Problems
-> ⬜ Not Reviewed | ✅ Reviewed
 
 Hands-on, senior-level JavaScript coding problems drawn from real production frontend systems — auth refresh queues, search race conditions, SWR caching, bulk uploaders, offline sync, virtual lists, reactive stores, and WebSockets. For conceptual and modern ECMAScript questions, see [JavaScript.md](JavaScript.md).
 
