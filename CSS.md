@@ -29,39 +29,32 @@
 - [🟡 Q20 - How do `inherit`, `initial`, `unset`, `revert`, and `revert-layer` differ?](#-q20-how-do-inherit-initial-unset-revert-and-revert-layer-differ)
 - [🟡 Q21 - How do CSS custom properties and `@property` work?](#-q21-how-do-css-custom-properties-and-property-work)
 - [🟡 Q22 - How do BEM, Tailwind, and modern native CSS compare?](#-q22-how-do-bem-tailwind-and-modern-native-css-compare)
-- [🟡 Q23 - What is the difference between CSS animations and JS animations?](#-q23-what-is-the-difference-between-css-animations-and-js-animations)
-- [🟡 Q24 - What is the difference between CSS transitions and `@keyframes` animations?](#-q24-what-is-the-difference-between-css-transitions-and-keyframes-animations)
-- [🟡 Q25 - How do media queries work, and what is mobile-first vs desktop-first CSS?](#-q25-how-do-media-queries-work-and-what-is-mobile-first-vs-desktop-first-css)
-- [🟡 Q26 - How do `fr`, `minmax()`, and `auto-fit` vs `auto-fill` work in CSS Grid?](#-q26-how-do-fr-minmax-and-auto-fit-vs-auto-fill-work-in-css-grid)
-- [🟡 Q27 - How do `clamp()`, `min()`, and `max()` help with responsive design?](#-q27-how-do-clamp-min-and-max-help-with-responsive-design)
-- [🟡 Q28 - What are CSS logical properties, and why use them over physical ones?](#-q28-what-are-css-logical-properties-and-why-use-them-over-physical-ones)
-- [🟡 Q29 - What is `will-change`, and when should you use (or avoid) it?](#-q29-what-is-will-change-and-when-should-you-use-or-avoid-it)
-- [🟡 Q30 - What is `clip-path`, and how does it differ from `mask`?](#-q30-what-is-clip-path-and-how-does-it-differ-from-mask)
-- [🟡 Q31 - What are `:is()`, `:where()`, and `:has()`?](#-q31-what-are-is-where-and-has)
-- [🟡 Q32 - How does native CSS nesting differ from Sass nesting?](#-q32-how-does-native-css-nesting-differ-from-sass-nesting)
-- [🟡 Q33 - What is CSS subgrid, and what problem does it solve?](#-q33-what-is-css-subgrid-and-what-problem-does-it-solve)
-- [🟡 Q34 - How do container queries, container units, and style queries work?](#-q34-how-do-container-queries-container-units-and-style-queries-work)
-- [🟡 Q35 - What are `svh`, `lvh`, and `dvh`, and why were they added?](#-q35-what-are-svh-lvh-and-dvh-and-why-were-they-added)
-- [🟡 Q36 - How does `scroll-snap` work for building a pure-CSS carousel?](#-q36-how-does-scroll-snap-work-for-building-a-pure-css-carousel)
-- [🟡 Q37 - How do you design for `prefers-color-scheme` and `prefers-reduced-motion`?](#-q37-how-do-you-design-for-prefers-color-scheme-and-prefers-reduced-motion)
-- [🟡 Q38 - Why are modern color spaces like `oklch()` replacing `rgb()` and `hsl()`?](#-q38-why-are-modern-color-spaces-like-oklch-replacing-rgb-and-hsl)
-- [🟡 Q39 - How do `color-mix()`, relative colors, and `light-dark()` simplify theming?](#-q39-how-do-color-mix-relative-colors-and-light-dark-simplify-theming)
-- [🟡 Q40 - What modern CSS properties fix classic layout and typography glitches?](#-q40-what-modern-css-properties-fix-classic-layout-and-typography-glitches)
-- [🟡 Q41 - How does web font loading affect performance and CLS?](#-q41-how-does-web-font-loading-affect-performance-and-cls)
+- [🟡 Q23 - How do CSS transitions, `@keyframes`, and JS animations compare?](#-q23-how-do-css-transitions-keyframes-and-js-animations-compare)
+- [🟡 Q24 - How do media queries work, and what is mobile-first vs desktop-first CSS?](#-q24-how-do-media-queries-work-and-what-is-mobile-first-vs-desktop-first-css)
+- [🟡 Q25 - How do `fr`, `minmax()`, and `auto-fit` vs `auto-fill` work in CSS Grid?](#-q25-how-do-fr-minmax-and-auto-fit-vs-auto-fill-work-in-css-grid)
+- [🟡 Q26 - How do `clamp()`, `min()`, and `max()` help with responsive design?](#-q26-how-do-clamp-min-and-max-help-with-responsive-design)
+- [🟡 Q27 - What are CSS logical properties, and why use them over physical ones?](#-q27-what-are-css-logical-properties-and-why-use-them-over-physical-ones)
+- [🟡 Q28 - What is `will-change`, and when should you use (or avoid) it?](#-q28-what-is-will-change-and-when-should-you-use-or-avoid-it)
+- [🟡 Q29 - What are `:is()`, `:where()`, and `:has()`?](#-q29-what-are-is-where-and-has)
+- [🟡 Q30 - How does native CSS nesting differ from Sass nesting?](#-q30-how-does-native-css-nesting-differ-from-sass-nesting)
+- [🟡 Q31 - What is CSS subgrid, and what problem does it solve?](#-q31-what-is-css-subgrid-and-what-problem-does-it-solve)
+- [🟡 Q32 - How do container queries, container units, and style queries work?](#-q32-how-do-container-queries-container-units-and-style-queries-work)
+- [🟡 Q33 - What are `svh`, `lvh`, and `dvh`, and why were they added?](#-q33-what-are-svh-lvh-and-dvh-and-why-were-they-added)
+- [🟡 Q34 - How do you design for `prefers-color-scheme` and `prefers-reduced-motion`?](#-q34-how-do-you-design-for-prefers-color-scheme-and-prefers-reduced-motion)
+- [🟡 Q35 - How do `oklch()`, `color-mix()`, relative colors, and `light-dark()` simplify theming?](#-q35-how-do-oklch-color-mix-relative-colors-and-light-dark-simplify-theming)
+- [🟡 Q36 - How does web font loading affect performance and CLS?](#-q36-how-does-web-font-loading-affect-performance-and-cls)
 
-- [🔴 Q42 - Explain the browser rendering pipeline: Layout, Paint, and Composite.](#-q42-explain-the-browser-rendering-pipeline-layout-paint-and-composite)
-- [🔴 Q43 - What is CSS containment (`contain` and `content-visibility: auto`)?](#-q43-what-is-css-containment-contain-and-content-visibility-auto)
-- [🔴 Q44 - How do cascade layers (`@layer`) interact with unlayered CSS and `!important`?](#-q44-how-do-cascade-layers-layer-interact-with-unlayered-css-and-important)
-- [🔴 Q45 - How do you animate `display: none` and `height: auto` in modern CSS?](#-q45-how-do-you-animate-display-none-and-height-auto-in-modern-css)
-- [🔴 Q46 - How do CSS scroll-driven animations work?](#-q46-how-do-css-scroll-driven-animations-work)
-- [🔴 Q47 - What is CSS Anchor Positioning, and what does it replace?](#-q47-what-is-css-anchor-positioning-and-what-does-it-replace)
-- [🔴 Q48 - How does the View Transitions API work?](#-q48-how-does-the-view-transitions-api-work)
-- [🔴 Q49 - What is `@scope`, and what is a donut scope?](#-q49-what-is-scope-and-what-is-a-donut-scope)
-- [🔴 Q50 - How do you architect a design token system without theme flash?](#-q50-how-do-you-architect-a-design-token-system-without-theme-flash)
-- [🔴 Q51 - What is critical CSS, and how do you inline it for performance?](#-q51-what-is-critical-css-and-how-do-you-inline-it-for-performance)
-- [🔴 Q52 - How do CSS Modules, CSS-in-JS, and Shadow DOM scoping compare?](#-q52-how-do-css-modules-css-in-js-and-shadow-dom-scoping-compare)
-- [🔴 Q53 - How do `linear()` spring easing and modern CSS math functions work?](#-q53-how-do-linear-spring-easing-and-modern-css-math-functions-work)
-- [🔴 Q54 - What emerging CSS features should senior frontend engineers watch?](#-q54-what-emerging-css-features-should-senior-frontend-engineers-watch)
+- [🔴 Q37 - Explain the browser rendering pipeline: Layout, Paint, and Composite.](#-q37-explain-the-browser-rendering-pipeline-layout-paint-and-composite)
+- [🔴 Q38 - What is CSS containment (`contain` and `content-visibility: auto`)?](#-q38-what-is-css-containment-contain-and-content-visibility-auto)
+- [🔴 Q39 - How do cascade layers (`@layer`) interact with unlayered CSS and `!important`?](#-q39-how-do-cascade-layers-layer-interact-with-unlayered-css-and-important)
+- [🔴 Q40 - How do you animate `display: none` and `height: auto` in modern CSS?](#-q40-how-do-you-animate-display-none-and-height-auto-in-modern-css)
+- [🔴 Q41 - How do CSS scroll-driven animations work?](#-q41-how-do-css-scroll-driven-animations-work)
+- [🔴 Q42 - What is CSS Anchor Positioning, and what does it replace?](#-q42-what-is-css-anchor-positioning-and-what-does-it-replace)
+- [🔴 Q43 - How does the View Transitions API work?](#-q43-how-does-the-view-transitions-api-work)
+- [🔴 Q44 - What is `@scope`, and what is a donut scope?](#-q44-what-is-scope-and-what-is-a-donut-scope)
+- [🔴 Q45 - How do you architect a design token system without theme flash?](#-q45-how-do-you-architect-a-design-token-system-without-theme-flash)
+- [🔴 Q46 - What is critical CSS, and how do you inline it for performance?](#-q46-what-is-critical-css-and-how-do-you-inline-it-for-performance)
+- [🔴 Q47 - How do CSS Modules, CSS-in-JS, and Shadow DOM scoping compare?](#-q47-how-do-css-modules-css-in-js-and-shadow-dom-scoping-compare)
 
 ---
 
@@ -77,7 +70,7 @@ Each CSS sizing unit measures against a different reference point — fixed pixe
 | `rem` | Root `<html>` element's `font-size` | Default choice for typography and spacing — respects user settings without compounding |
 | `%` | `font-size`: parent's `font-size`. `width`/`height`: containing block's dimension (`padding`/`margin` `%` always uses the containing block's **width**) | Fluid, container-relative layouts |
 | `vw` | 1% of viewport width | Full-width heroes, fluid type (paired with `clamp()`) |
-| `vh` | 1% of viewport height (see Q35 for mobile `svh`/`lvh`/`dvh`) | Full-height sections |
+| `vh` | 1% of viewport height (see Q33 for mobile `svh`/`lvh`/`dvh`) | Full-height sections |
 
 **Watch out for:**
 - **`em` compounding:** Nesting `.list { font-size: 1.2em }` three levels deep multiplies to `1.2³ = 1.728×` the base size. Use `rem` for `font-size`, and save `em` for local component spacing.
@@ -88,7 +81,7 @@ Each CSS sizing unit measures against a different reference point — fixed pixe
 .responsive-square { width: 50vmin; height: 50vmin; }
 ```
 
-*(See Q35 for mobile viewport units `svh`/`lvh`/`dvh` and Q34 for container query units `cqi`/`cqw`.)*
+*(See Q33 for mobile viewport units `svh`/`lvh`/`dvh` and Q32 for container query units `cqi`/`cqw`.)*
 
 ---
 
@@ -128,7 +121,7 @@ Every HTML element renders as a rectangular box made of four layers from outside
 ### 🟢 Q3. How does CSS specificity work?
 
 **Answer:**
-When two rules tie on cascade origin and `@layer` (see Q8, Q44), the browser picks the winner using **specificity** — a 3-column score `(ID, Class, Element)` compared strictly left to right, with inline `style` sitting above all selectors.
+When two rules tie on cascade origin and `@layer` (see Q8, Q39), the browser picks the winner using **specificity** — a 3-column score `(ID, Class, Element)` compared strictly left to right, with inline `style` sitting above all selectors.
 
 | Tier | What counts | Examples |
 |---|---|---|
@@ -145,9 +138,9 @@ When two rules tie on cascade origin and `@layer` (see Q8, Q44), the browser pic
 
 **Watch out for:**
 - **Columns never carry over:** One ID `(1,0,0)` beats *any* number of classes — even `(0,50,0)`. That's why styling with IDs is discouraged; they're painful to override without another ID or `!important`.
-- **Zero-specificity selectors:** `*`, combinators (`>`, `+`, `~`, space), and `:where(...)` add `(0,0,0)`. By contrast, `:is()`, `:not()`, and `:has()` take the specificity of their **most specific argument** (see Q31).
+- **Zero-specificity selectors:** `*`, combinators (`>`, `+`, `~`, space), and `:where(...)` add `(0,0,0)`. By contrast, `:is()`, `:not()`, and `:has()` take the specificity of their **most specific argument** (see Q29).
 - **Pseudo-class vs pseudo-element:** `:hover` is a pseudo-class → column **B** `(0,1,0)`. `::before` is a pseudo-element → column **C** `(0,0,1)`.
-- **Tiebreakers:** If specificity ties, **source order** wins (later rule wins). `!important` lives at the cascade origin/layer level, not inside specificity (see Q44).
+- **Tiebreakers:** If specificity ties, **source order** wins (later rule wins). `!important` lives at the cascade origin/layer level, not inside specificity (see Q39).
 
 ---
 
@@ -191,7 +184,7 @@ When two rules tie on cascade origin and `@layer` (see Q8, Q44), the browser pic
 |---|---|---|
 | Dimension | **1D** — one axis at a time (row **or** column) | **2D** — rows **and** columns simultaneously |
 | Mental model | **Content-first** — items size from their content and flex to fit | **Layout-first** — define tracks/areas, then place content inside |
-| Wrapping | Wrapped lines are independent; columns don't line up across rows | Strict 2D track alignment across rows and columns (plus `subgrid`, Q33) |
+| Wrapping | Wrapped lines are independent; columns don't line up across rows | Strict 2D track alignment across rows and columns (plus `subgrid`, Q31) |
 | Best for | Navbars, button groups, toolbars, media objects | Page shells, dashboards, card grids, overlapping layers |
 
 ```css
@@ -277,7 +270,7 @@ All three hide an element visually, but they behave very differently for layout 
 
 **2 gotchas interviewers love:**
 - **`visibility: hidden` does NOT trigger Layout (reflow)** — the box stays in place, so only Paint/Composite runs. It also removes the element from keyboard focus; **`opacity: 0`** is the trap that leaves invisible buttons still clickable and tabbable.
-- **You *can* animate `display: none` in modern CSS** using `transition-behavior: allow-discrete` and `@starting-style` (see Q45).
+- **You *can* animate `display: none` in modern CSS** using `transition-behavior: allow-discrete` and `@starting-style` (see Q40).
 
 ---
 
@@ -288,12 +281,13 @@ The **cascade** is the full tie-breaking pipeline the browser runs when multiple
 
 **Cascade priority (highest to lowest):**
 1. **Origin & Importance** — Active CSS transitions > User-Agent `!important` > User `!important` > Author `!important` > CSS `@keyframes` animations > Author normal > User normal > User-Agent normal.
-2. **Cascade Layers (`@layer`) & Inline `style`** —
-   - For **normal** author rules: **inline `style`** beats `@layer`, **unlayered CSS** beats all layered CSS, and later layers beat earlier layers.
-   - For **`!important`** author rules: the order **flips** — earlier layers beat later layers, and all layered `!important` beats unlayered `!important` (see Q44).
-3. **Specificity** — Inline `style` > ID > Class/Attribute/Pseudo-class > Element/Pseudo-element (see Q3).
-4. **Scope proximity (`@scope`)** — When specificity ties, a closer scoping root beats a farther one (see Q49).
-5. **Source order** — Last rule wins if everything above ties.
+2. **Context (Element-attached inline `style=""`)** — Within the same origin/importance, inline `style=""` declarations are evaluated *before* `@layer` and selector specificity, so normal inline styles beat all normal author stylesheets (layered or unlayered), and `!important` inline styles beat all `!important` author stylesheets.
+3. **Cascade Layers (`@layer`)** —
+   - For **normal** author rules: **unlayered CSS** beats all layered CSS, and later layers beat earlier layers.
+   - For **`!important`** author rules: the order **flips** — earlier layers beat later layers, and all layered `!important` beats unlayered `!important` (see Q39).
+4. **Specificity** — ID > Class/Attribute/Pseudo-class > Element/Pseudo-element (see Q3).
+5. **Scope proximity (`@scope`)** — When specificity ties, a closer scoping root beats a farther one (see Q44).
+6. **Source order** — Last rule wins if everything above ties.
 
 **Key takeaway:** Origin and `@layer` run *before* specificity. A plain `.btn` in unlayered CSS (or a later `@layer`) beats `#app .sidebar .btn.primary` in an earlier `@layer`.
 
@@ -393,7 +387,7 @@ h2 ~ p { }          /* all <p> siblings after an <h2> */
 
 **Good to know:**
 - The "lobotomized owl" selector `.stack > * + * { margin-block-start: 1rem; }` spaces every sibling except the first (though Flex/Grid `gap` is usually cleaner now).
-- Paired with `:has()`, you can even style *previous* siblings (`label:has(+ input:focus)` — see Q31).
+- Paired with `:has()`, you can even style *previous* siblings (`label:has(+ input:focus)` — see Q29).
 
 ---
 
@@ -404,7 +398,7 @@ Browsers ship slightly different default stylesheets (heading margins, list padd
 
 - **Classic Reset (e.g. Eric Meyer):** Wipes almost every default to zero so you style everything from scratch.
 - **Normalize.css:** Keeps helpful semantic defaults (like heading sizes) while smoothing out cross-browser quirks.
-- **Modern CSS Reset (e.g. Josh Comeau, Andy Bell, Tailwind Preflight):** A small set of targeted layout fixes, ideally wrapped in `@layer reset` (see Q44) so your component styles always beat it without specificity battles:
+- **Modern CSS Reset (e.g. Josh Comeau, Andy Bell, Tailwind Preflight):** A small set of targeted layout fixes, ideally wrapped in `@layer reset` (see Q39) so your component styles always beat it without specificity battles:
 
 ```css
 @layer reset {
@@ -434,7 +428,7 @@ Browsers ship slightly different default stylesheets (heading margins, list padd
 ```css
 .safe-clip {
   overflow-x: clip;         /* clips horizontal overflow without breaking sticky */
-  overflow-clip-margin: 8px; /* optional: allow box-shadow bleed outside clip edge */
+  overflow-clip-margin: 8px; /* optional: allow box-shadow bleed (note: lacks Safari support) */
 }
 
 /* Classic single-line & multi-line text truncation */
@@ -678,40 +672,20 @@ All three exist to stop global class collisions and specificity wars — BEM use
 
 ---
 
-### 🟡 Q23. What is the difference between CSS animations and JS animations?
+### 🟡 Q23. How do CSS transitions, `@keyframes`, and JS animations compare?
 
 **Answer:**
-CSS animations and the Web Animations API (`el.animate()`) can run off the main thread on the **compositor thread** for buttery smoothness, while JS `requestAnimationFrame` animations run on the **main thread** in exchange for full imperative control.
+CSS transitions/keyframes and the Web Animations API (`el.animate()`) can run off the main thread on the **compositor thread** for buttery smoothness, while JS `requestAnimationFrame` animations run on the **main thread** in exchange for full imperative control.
 
 | | CSS Transitions / `@keyframes` | JS (`requestAnimationFrame`, GSAP) | Web Animations API (`el.animate()`) |
 |---|---|---|---|
-| Thread | **Compositor thread** for `transform`, `opacity`, `clip-path`, `filter` | **Main thread** per frame (can jank under heavy JS) | **Compositor thread** for compositor-friendly properties |
+| Thread | **Compositor thread** for `transform` and `opacity` (`clip-path`/`filter` acceleration is browser- and condition-dependent) | **Main thread** per frame (can jank under heavy JS) | **Compositor thread** for compositor-friendly properties |
 | Control | Declarative; limited mid-flight control | Full imperative control (springs, physics, dynamic targets, scrubbing) | Native imperative control (`play`, `pause`, `reverse`, `playbackRate`, `finished` Promise) |
-| Best for | Hover/focus states, UI transitions, scroll-driven animations (Q46) | Complex timelines, physics, canvas/SVG morphing | Dynamic JS-triggered UI motion with zero library weight |
+| Best for | Hover/focus states, UI transitions, scroll-driven animations (Q41) | Complex timelines, physics, canvas/SVG morphing | Dynamic JS-triggered UI motion with zero library weight |
 
-```js
-// Web Animations API: JS control + compositor-thread performance
-const anim = element.animate(
-  [{ transform: 'translateX(0)' }, { transform: 'translateX(100px)' }],
-  { duration: 300, easing: 'ease-out', fill: 'forwards' }
-);
-await anim.finished;
-```
-
-**Good to know:** Whether you use CSS or JS, stick to animating **`transform`** and **`opacity`** (compositor-only) instead of `top`/`left`/`width`/`height` (which trigger Layout + Paint every frame — see Q42).
-
----
-
-### 🟡 Q24. What is the difference between CSS transitions and `@keyframes` animations?
-
-**Answer:**
-**Transitions** smoothly animate a 2-state change triggered by something like `:hover` or a class toggle, while **`@keyframes` animations** run multi-step choreography, loops, or auto-playing motion without needing a state change.
-
-| | CSS Transitions | CSS Animations (`@keyframes`) |
-|---|---|---|
-| Trigger | Needs a **property change** (`:hover`, `:focus`, class toggle, inline style) | Starts **automatically** on render, or via class / scroll timeline |
-| States | Two states (**start → end**) | **Multi-step** (`0%`, `50%`, `100%`, etc.) |
-| Looping / Interruption | Runs once; reverses smoothly if interrupted mid-way | Supports `infinite`, `alternate`, `animation-play-state`, `animation-fill-mode` |
+**Transitions vs `@keyframes`:**
+- **Transitions** animate a 2-state change (`start → end`) triggered by `:hover`, `:focus`, or a class toggle — and reverse cleanly if interrupted mid-way.
+- **`@keyframes`** run multi-step choreography (`0%`, `50%`, `100%`), loops (`infinite`, `alternate`), auto-playing motion without a state trigger, or scroll-driven timelines (Q41).
 
 ```css
 /* Transition: smooth 2-state interaction */
@@ -726,11 +700,20 @@ await anim.finished;
 .badge { animation: pulse 2s infinite ease-in-out; }
 ```
 
-**Rule of thumb:** Reach for transitions on interactive UI states (they handle interruption cleanly) and `@keyframes` for loops, entrance choreography, or scroll-driven timelines (Q46).
+```js
+// Web Animations API: JS control + compositor-thread performance
+const anim = element.animate(
+  [{ transform: 'translateX(0)' }, { transform: 'translateX(100px)' }],
+  { duration: 300, easing: 'ease-out', fill: 'forwards' }
+);
+await anim.finished;
+```
+
+**Good to know:** Whether you use CSS or JS, stick to animating **`transform`** and **`opacity`** (reliably compositor-only) instead of `top`/`left`/`width`/`height` (which trigger Layout + Paint every frame — see Q37).
 
 ---
 
-### 🟡 Q25. How do media queries work, and what is mobile-first vs desktop-first CSS?
+### 🟡 Q24. How do media queries work, and what is mobile-first vs desktop-first CSS?
 
 **Answer:**
 Media queries apply CSS conditionally based on viewport size, device capabilities (`pointer: coarse`, `hover: hover`, `orientation`), or user preferences (`prefers-color-scheme`, `prefers-reduced-motion`). Modern CSS also supports clean **range syntax** (`width >= 768px`).
@@ -750,11 +733,11 @@ Media queries apply CSS conditionally based on viewport size, device capabilitie
 - **Mobile-first (`min-width` / `width >=`):** Base styles target small screens, then layer on multi-column layouts as screens widen. Cleaner overrides, prioritizes core content, and matches progressive enhancement.
 - **Desktop-first (`max-width` / `width <=`):** Base styles target desktop, then tear down and stack for mobile — often forcing you to undo desktop rules back to defaults.
 
-*(For components that adapt to their own parent instead of the viewport, use **Container Queries** — see Q34.)*
+*(For components that adapt to their own parent instead of the viewport, use **Container Queries** — see Q32.)*
 
 ---
 
-### 🟡 Q26. How do `fr`, `minmax()`, and `auto-fit` vs `auto-fill` work in CSS Grid?
+### 🟡 Q25. How do `fr`, `minmax()`, and `auto-fit` vs `auto-fill` work in CSS Grid?
 
 **Answer:**
 Together they let you build responsive multi-column grids with **zero media queries** — `fr` divides leftover space, `minmax()` sets track floor/ceiling bounds, and `auto-fit`/`auto-fill` decide how many columns fit.
@@ -778,7 +761,7 @@ Together they let you build responsive multi-column grids with **zero media quer
 
 ---
 
-### 🟡 Q27. How do `clamp()`, `min()`, and `max()` help with responsive design?
+### 🟡 Q26. How do `clamp()`, `min()`, and `max()` help with responsive design?
 
 **Answer:**
 These CSS math functions compute fluid sizes dynamically in one line — no media-query breakpoints needed.
@@ -808,7 +791,7 @@ h1 {
 
 ---
 
-### 🟡 Q28. What are CSS logical properties, and why use them over physical ones?
+### 🟡 Q27. What are CSS logical properties, and why use them over physical ones?
 
 **Answer:**
 **Physical properties** (`margin-left`, `padding-top`, `width`, `top`/`left`) are locked to screen edges, while **logical properties** (`margin-inline-start`, `padding-block`, `inline-size`, `inset-inline`) automatically flip with the page's writing mode and text direction (like RTL Arabic or Hebrew).
@@ -832,7 +815,7 @@ h1 {
 
 ---
 
-### 🟡 Q29. What is `will-change`, and when should you use (or avoid) it?
+### 🟡 Q28. What is `will-change`, and when should you use (or avoid) it?
 
 **Answer:**
 `will-change` gives the browser a heads-up that a property is about to animate so it can pre-promote the element to its own **compositor layer**, avoiding first-frame stutter.
@@ -849,31 +832,7 @@ h1 {
 
 ---
 
-### 🟡 Q30. What is `clip-path`, and how does it differ from `mask`?
-
-**Answer:**
-**`clip-path`** cuts an element to a hard geometric shape (100% visible inside, 100% hidden outside), whereas **`mask`** uses an image, gradient, or SVG as a transparency map so you can have soft, feathered fade-outs.
-
-- **`clip-path`** — Vector boundary (`circle()`, `ellipse()`, `inset()`, `polygon()`, `path()`, `shape()`). Pointer events outside the clipped shape are ignored, and `clip-path: inset(...)` animates cheaply on the compositor:
-
-```css
-.avatar { clip-path: circle(50%); }
-.chevron { clip-path: polygon(0 0, 85% 0, 100% 50%, 85% 100%, 0 100%); }
-```
-
-- **`mask` (`mask-image`)** — Alpha or luminance transparency map supporting partial, graduated opacity (feathered edges, textures, multi-layer compositing):
-
-```css
-.scroll-fade {
-  mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
-}
-```
-
-**Rule of thumb:** Use `clip-path` for sharp shapes and fast reveal animations; use `mask` when you need soft alpha gradients or image-based transparency.
-
----
-
-### 🟡 Q31. What are `:is()`, `:where()`, and `:has()`?
+### 🟡 Q29. What are `:is()`, `:where()`, and `:has()`?
 
 **Answer:**
 They're three modern functional pseudo-classes supported in all evergreen browsers: `:is()` groups selectors, `:where()` groups them with **zero specificity**, and `:has()` lets you style a parent or previous sibling based on what's inside or after it.
@@ -908,7 +867,7 @@ label:has(+ input:user-invalid) { color: crimson; }
 
 ---
 
-### 🟡 Q32. How does native CSS nesting differ from Sass nesting?
+### 🟡 Q30. How does native CSS nesting differ from Sass nesting?
 
 **Answer:**
 Native CSS nesting (including the relaxed syntax shipped across all modern browsers in late 2023) lets you nest rules and `@media`/`@container` queries directly in plain CSS — but it behaves differently from Sass under the hood.
@@ -941,7 +900,7 @@ Native CSS nesting (including the relaxed syntax shipped across all modern brows
 
 ---
 
-### 🟡 Q33. What is CSS subgrid, and what problem does it solve?
+### 🟡 Q31. What is CSS subgrid, and what problem does it solve?
 
 **Answer:**
 A regular nested grid creates its own isolated tracks, whereas **subgrid** (`grid-template-rows: subgrid` and/or `grid-template-columns: subgrid`) lets a nested grid **inherit the parent grid's tracks** so grandchildren line up cleanly across sibling cards.
@@ -965,7 +924,7 @@ A regular nested grid creates its own isolated tracks, whereas **subgrid** (`gri
 
 ---
 
-### 🟡 Q34. How do container queries, container units, and style queries work?
+### 🟡 Q32. How do container queries, container units, and style queries work?
 
 **Answer:**
 `@media` queries check the **viewport**, while **Container Queries (`@container`)** check a **specific parent container's size or custom-property style** — so a component adapts automatically whether you drop it in a narrow sidebar or a wide main column.
@@ -1009,7 +968,7 @@ A regular nested grid creates its own isolated tracks, whereas **subgrid** (`gri
 
 ---
 
-### 🟡 Q35. What are `svh`, `lvh`, and `dvh`, and why were they added?
+### 🟡 Q33. What are `svh`, `lvh`, and `dvh`, and why were they added?
 
 **Answer:**
 On mobile browsers, the address bar and bottom toolbar grow and shrink as you scroll, and classic `100vh` usually assumed the bars were hidden — clipping bottom buttons on initial load. `svh`, `lvh`, and `dvh` let you pick the exact viewport state you want (all also come in `w`, `i`, `b`, `min`, `max` variants).
@@ -1034,41 +993,12 @@ On mobile browsers, the address bar and bottom toolbar grow and shrink as you sc
 
 ---
 
-### 🟡 Q36. How does `scroll-snap` work for building a pure-CSS carousel?
-
-**Answer:**
-CSS Scroll Snap locks native touch, trackpad, and keyboard scrolling onto clean slide boundaries — giving you a smooth snapping carousel with zero JS.
-
-```css
-.carousel {
-  display: flex;
-  overflow-x: auto;
-  gap: 1rem;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 1rem; /* aligns snap edge with container padding */
-  overscroll-behavior-x: contain;
-}
-
-.carousel__slide {
-  flex: 0 0 80%;
-  scroll-snap-align: start;
-  scroll-snap-stop: always; /* prevents fast swipes from skipping slides */
-}
-```
-
-**Key properties:**
-- **`scroll-snap-type` (container):** Axis (`x`, `y`, `inline`, `block`, `both`) + strictness (`mandatory` always snaps; `proximity` only snaps when close).
-- **`scroll-snap-align` (child):** Where each slide locks (`start`, `center`, `end`).
-- **`scroll-padding` / `scroll-margin`:** Adds snap offset — also super handy on `html { scroll-padding-top: 80px; }` so `#anchor` links don't land hidden behind a sticky header.
-
----
-
-### 🟡 Q37. How do you design for `prefers-color-scheme` and `prefers-reduced-motion`?
+### 🟡 Q34. How do you design for `prefers-color-scheme` and `prefers-reduced-motion`?
 
 **Answer:**
 Both are user-preference media queries that read OS/browser settings so your UI automatically adapts to dark mode and motion sensitivity.
 
-- **`prefers-color-scheme` (`light` | `dark`):** Switches your theme tokens to match the OS. Pair it with `color-scheme: light dark` so native scrollbars, form controls, and `light-dark()` (Q39) adapt automatically:
+- **`prefers-color-scheme` (`light` | `dark`):** Switches your theme tokens to match the OS. Pair it with `color-scheme: light dark` so native scrollbars, form controls, and `light-dark()` (Q35) adapt automatically:
 
 ```css
 :root {
@@ -1096,31 +1026,21 @@ Both are user-preference media queries that read OS/browser settings so your UI 
 
 ---
 
-### 🟡 Q38. Why are modern color spaces like `oklch()` replacing `rgb()` and `hsl()`?
+### 🟡 Q35. How do `oklch()`, `color-mix()`, relative colors, and `light-dark()` simplify theming?
 
 **Answer:**
-`oklch()` (Oklab Lightness, Chroma, Hue) and `lab()` are **perceptually uniform, wide-gamut** color spaces — meaning colors with the same lightness actually *look* equally bright to human eyes, and they unlock richer Display P3 colors.
+Modern CSS replaces legacy sRGB guesswork, Sass color helpers (`lighten()`, `darken()`, `rgba()`), and duplicated dark-mode blocks with a perceptually uniform color space and built-in color functions that work directly on live CSS variables.
+
+1. **`oklch()` (perceptually uniform, wide-gamut colors)** — Uses Lightness (`0–100%`), Chroma, and Hue (`0–360deg`) so equal `L` means equal perceived brightness across hues (unlike `hsl()`, where yellow looks far brighter than blue at `50%`). It also unlocks vivid Display P3 colors with automatic sRGB gamut mapping and avoids muddy gray midpoints in gradients (`linear-gradient(in oklch, ...)`):
 
 ```css
 :root {
-  --brand-500: oklch(60% 0.18 255); /* L (0–100%), C (saturation), H (0–360deg) */
-  --brand-600: oklch(50% 0.18 255); /* predictably darker by the exact same perceived step */
+  --brand-500: oklch(60% 0.18 255);
+  --brand-600: oklch(50% 0.18 255); /* predictably darker by the same perceived step */
 }
 ```
 
-**3 reasons `oklch()` wins:**
-- **Predictable brightness & contrast:** In `hsl()`, `hsl(60 100% 50%)` (yellow) looks way brighter than `hsl(240 100% 50%)` (blue) even though both say `50%` lightness. In `oklch()`, equal `L` means equal perceived brightness across every hue, making accessible color ramps easy.
-- **Wide gamut (Display P3):** `rgb()` and `hsl()` are stuck in legacy sRGB; `oklch()` reaches vivid P3 colors on modern screens and automatically gamut-maps gracefully on sRGB displays.
-- **Cleaner gradients:** `linear-gradient(in oklch, blue, yellow)` avoids the muddy gray middle you get in sRGB.
-
----
-
-### 🟡 Q39. How do `color-mix()`, relative colors, and `light-dark()` simplify theming?
-
-**Answer:**
-They replace Sass color helpers (`lighten()`, `darken()`, `rgba()`) and duplicated dark-mode blocks with three built-in CSS functions that work directly on live CSS variables.
-
-1. **`color-mix()`** — Blends two colors in any color space (`oklch`, `srgb`), perfect for hover shades and translucent tints from a single token:
+2. **`color-mix()`** — Blends two colors in any color space (`oklch`, `srgb`), perfect for hover shades and translucent tints from a single token:
 
 ```css
 .btn {
@@ -1136,7 +1056,7 @@ They replace Sass color helpers (`lighten()`, `darken()`, `rgba()`) and duplicat
 }
 ```
 
-2. **Relative Color Syntax (`from <color>`)** — Breaks any existing color (including a CSS variable) into its channels so you can tweak them on the fly:
+3. **Relative Color Syntax (`from <color>`)** — Breaks any existing color (including a CSS variable) into its channels so you can tweak them on the fly:
 
 ```css
 :root {
@@ -1147,7 +1067,7 @@ They replace Sass color helpers (`lighten()`, `darken()`, `rgba()`) and duplicat
 }
 ```
 
-3. **`light-dark(lightColor, darkColor)`** — Automatically picks the light or dark color based on the element's `color-scheme` (following `prefers-color-scheme` or flipped per subtree with a class):
+4. **`light-dark(lightColor, darkColor)`** — Automatically picks the light or dark color based on the element's `color-scheme` (following `prefers-color-scheme` or flipped per subtree with a class):
 
 ```css
 :root {
@@ -1160,34 +1080,7 @@ They replace Sass color helpers (`lighten()`, `darken()`, `rgba()`) and duplicat
 
 ---
 
-### 🟡 Q40. What modern CSS properties fix classic layout and typography glitches?
-
-**Answer:**
-A handful of one-line CSS properties now wipe out old JS hacks and annoying UI papercuts like orphan words, scrollbar jumps, scroll chaining, and auto-growing textareas.
-
-| Property | Classic glitch it fixes | Example |
-|---|---|---|
-| `text-wrap: balance` / `pretty` | Awkward single-word "orphan" last lines in headings (`balance`) or paragraphs (`pretty`) | `h1, h2 { text-wrap: balance; }` |
-| `scrollbar-gutter: stable` | Horizontal layout jump when a scrollbar appears/disappears (e.g. opening a modal) | `html { scrollbar-gutter: stable; }` |
-| `overscroll-behavior: contain` | **Scroll chaining** (scrolling inside a modal/drawer accidentally scrolling the page behind it) | `.modal-body { overscroll-behavior: contain; }` |
-| `accent-color` | Unstyled native checkboxes, radios, range sliders, and `<progress>` bars | `:root { accent-color: var(--brand); }` |
-| `field-sizing: content` | JS hacks to auto-grow `<textarea>` / `<input>` as you type *(progressive enhancement; check MDN Baseline status)* | `textarea { field-sizing: content; min-height: 3lh; }` |
-| Individual transforms (`translate`, `rotate`, `scale`) | Overriding one transform clobbering the whole `transform` shorthand | `.card:hover { scale: 1.03; }` |
-
-```css
-/* Individual transforms compose cleanly without overwriting each other */
-.card {
-  translate: 0 0;
-  scale: 1;
-  transition: translate 200ms ease, scale 200ms ease;
-}
-.card:hover { translate: 0 -4px; }
-.card:active { scale: 0.98; } /* keeps the hover translate intact! */
-```
-
----
-
-### 🟡 Q41. How does web font loading affect performance and CLS?
+### 🟡 Q36. How does web font loading affect performance and CLS?
 
 **Answer:**
 Browsers only fetch a custom web font once they see text using it, which can cause either invisible text (**FOIT**) or a jarring layout jump when the real font swaps in (**FOUT → CLS**).
@@ -1224,7 +1117,7 @@ body { font-family: 'Inter', 'Inter Fallback', sans-serif; }
 
 ---
 
-### 🔴 Q42. Explain the browser rendering pipeline: Layout, Paint, and Composite.
+### 🔴 Q37. Explain the browser rendering pipeline: Layout, Paint, and Composite.
 
 **Answer:**
 Once the browser builds the DOM, CSSOM, and render tree, every frame runs through up to three stages — **Layout**, **Paint**, and **Composite** — and changing a CSS property only re-runs the *minimum* stages it affects.
@@ -1254,11 +1147,11 @@ const widths = elements.map(el => el.offsetWidth);
 elements.forEach((el, i) => { el.style.width = `${widths[i] + 10}px`; });
 ```
 
-**Good to know:** Stick to `transform`/`opacity` animations, use `content-visibility: auto` for long offscreen lists (Q43), batch DOM reads/writes (aligning writes with `requestAnimationFrame`), and use `will-change` sparingly (Q29).
+**Good to know:** Stick to `transform`/`opacity` animations, use `content-visibility: auto` for long offscreen lists (Q38), batch DOM reads/writes (aligning writes with `requestAnimationFrame`), and use `will-change` sparingly (Q28).
 
 ---
 
-### 🔴 Q43. What is CSS containment (`contain` and `content-visibility: auto`)?
+### 🔴 Q38. What is CSS containment (`contain` and `content-visibility: auto`)?
 
 **Answer:**
 CSS containment tells the browser that an element's subtree is independent from the rest of the page, so it can skip recalculating outside layout/paint — and `content-visibility: auto` takes that further by skipping rendering of offscreen sections completely until you scroll near them.
@@ -1266,7 +1159,7 @@ CSS containment tells the browser that an element's subtree is independent from 
 **`contain` values:**
 - `layout` — Internal layout changes can't affect outside elements (and vice versa).
 - `paint` — Descendants can't paint outside the box (clips them and creates a stacking context).
-- `size` / `inline-size` — Box size is computed without laying out children (`inline-size` powers container queries, Q34).
+- `size` / `inline-size` — Box size is computed without laying out children (`inline-size` powers container queries, Q32).
 - `style` — CSS counters and quotes stay scoped inside the subtree.
 - `content` — Shorthand for **`layout style paint`** (safe when height depends on content).
 - `strict` — Shorthand for **`size layout style paint`** (needs explicit dimensions).
@@ -1285,7 +1178,7 @@ Works like `loading="lazy"` for arbitrary DOM subtrees — skips Layout and Pain
 
 ---
 
-### 🔴 Q44. How do cascade layers (`@layer`) interact with unlayered CSS and `!important`?
+### 🔴 Q39. How do cascade layers (`@layer`) interact with unlayered CSS and `!important`?
 
 **Answer:**
 `@layer` lets you group CSS into named priority buckets (like `reset`, `base`, `components`, `utilities`). **Layer order beats specificity** — so a simple class in a later layer overrides a high-specificity ID selector in an earlier layer.
@@ -1321,7 +1214,7 @@ Works like `loading="lazy"` for arbitrary DOM subtrees — skips Layout and Pain
 
 ---
 
-### 🔴 Q45. How do you animate `display: none` and `height: auto` in modern CSS?
+### 🔴 Q40. How do you animate `display: none` and `height: auto` in modern CSS?
 
 **Answer:**
 Modern CSS solves both classic pain points natively: `@starting-style` + `transition-behavior: allow-discrete` animate elements in and out of `display: none`, and `interpolate-size: allow-keywords` lets you transition smoothly to `height: auto`.
@@ -1371,7 +1264,7 @@ Replaces `max-height` hacks and JS `scrollHeight` measurements — works on intr
 
 ---
 
-### 🔴 Q46. How do CSS scroll-driven animations work?
+### 🔴 Q41. How do CSS scroll-driven animations work?
 
 **Answer:**
 Scroll-driven animations tie a `@keyframes` animation's progress directly to **scroll position** instead of time — running on the **compositor thread** with zero JavaScript, no `scroll` listeners, and no `IntersectionObserver`.
@@ -1415,7 +1308,7 @@ Scroll-driven animations tie a `@keyframes` animation's progress directly to **s
 
 ---
 
-### 🔴 Q47. What is CSS Anchor Positioning, and what does it replace?
+### 🔴 Q42. What is CSS Anchor Positioning, and what does it replace?
 
 **Answer:**
 CSS Anchor Positioning lets you pin a floating element (tooltip, dropdown, popover) to any other element (**the anchor**) in the DOM with automatic viewport-edge flipping — replacing JS positioning libraries like Floating UI / Popper.js for many patterns.
@@ -1458,7 +1351,7 @@ You can also align exact edges with `anchor()` and match the anchor's dimensions
 
 ---
 
-### 🔴 Q48. How does the View Transitions API work?
+### 🔴 Q43. How does the View Transitions API work?
 
 **Answer:**
 The View Transitions API takes visual snapshots of the **old** and **new** DOM states and smoothly cross-fades or **morphs shared elements** between them using native browser pseudo-elements — working for both SPAs and multi-page sites.
@@ -1502,7 +1395,7 @@ if (document.startViewTransition) {
 
 ---
 
-### 🔴 Q49. What is `@scope`, and what is a donut scope?
+### 🔴 Q44. What is `@scope`, and what is a donut scope?
 
 **Answer:**
 `@scope` is native CSS scoping that limits rules to a specific DOM subtree — and with an optional `to (...)` boundary (**"donut scope"**), it stops before nested components so outer styles don't bleed inside them.
@@ -1528,7 +1421,7 @@ if (document.startViewTransition) {
 
 ---
 
-### 🔴 Q50. How do you architect a design token system without theme flash?
+### 🔴 Q45. How do you architect a design token system without theme flash?
 
 **Answer:**
 Structure tokens in three layers (primitive → semantic → component), expose them as **runtime CSS custom properties**, and run a tiny inline `<script>` in `<head>` so the right theme is set *before* first paint.
@@ -1548,15 +1441,23 @@ Framework bootstrap and hydration run *after* first paint, so setting `data-them
 ```html
 <!-- index.html <head>: executes before first paint -->
 <script>
-  const theme = localStorage.getItem('theme')
-    || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  document.documentElement.dataset.theme = theme;
+  (() => {
+    let saved = null;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch {
+      // Ignore SecurityError in strict privacy modes or sandboxed iframes
+    }
+    const theme = saved
+      || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.dataset.theme = theme;
+  })();
 </script>
 ```
 
 ---
 
-### 🔴 Q51. What is critical CSS, and how do you inline it for performance?
+### 🔴 Q46. What is critical CSS, and how do you inline it for performance?
 
 **Answer:**
 **Critical CSS** is the tiny slice of CSS needed to paint **above-the-fold** content — you inline it in a `<style>` tag in `<head>` so the browser renders the initial screen immediately instead of waiting on external stylesheets.
@@ -1574,12 +1475,13 @@ Framework bootstrap and hydration run *after* first paint, so setting `data-them
 ```
 
 **Good to know:**
+- **CSP caveat:** Inline `onload="..."` handlers on `<link rel="preload">` are blocked by strict Content Security Policies (no `'unsafe-inline'`); under strict CSP, load non-critical stylesheets via a nonced/hashed script or rely on normal `<link rel="stylesheet">` with HTTP/2+ prioritization.
 - **Tooling:** `beasties` (the maintained fork of `critters`, used by Angular's `inlineCritical` build optimizer) or `critical` automate extraction at build/SSR time.
 - **Trade-offs:** Adds build complexity and repeats a small chunk of uncached CSS in every HTML response. High value for SSR landing pages, marketing sites, and e-commerce chasing LCP; often overkill for cached SPAs with small stylesheets.
 
 ---
 
-### 🔴 Q52. How do CSS Modules, CSS-in-JS, and Shadow DOM scoping compare?
+### 🔴 Q47. How do CSS Modules, CSS-in-JS, and Shadow DOM scoping compare?
 
 **Answer:**
 All three stop global CSS collisions in component apps, but they do it at completely different layers — build-time class hashing, JS authoring, or native browser DOM isolation.
@@ -1605,98 +1507,3 @@ class MyButton extends HTMLElement {
 ```
 
 **Good to know:** Modern teams strongly favor **zero-runtime** options (CSS Modules, Tailwind, vanilla-extract, native `@layer` + `@scope`) over runtime CSS-in-JS, especially with React Server Components and strict INP/hydration budgets.
-
----
-
-### 🔴 Q53. How do `linear()` spring easing and modern CSS math functions work?
-
-**Answer:**
-Modern CSS adds real spring curves (`linear()`) and trig/stepping math (`sin()`, `cos()`, `round()`, `progress()`) so you can build bouncy animations and radial/snapped layouts without JS.
-
-1. **`linear()` spring easing (Baseline):** `cubic-bezier()` is limited to a single curve and can't bounce. `linear()` takes a list of stop points (generated from real spring physics — mass, stiffness, damping) and runs natively on the **compositor thread** with zero JS:
-
-```css
-.button:active {
-  scale: 0.94;
-  transition: scale 500ms linear(
-    0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%,
-    0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%,
-    1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%,
-    1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%,
-    0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1
-  );
-}
-```
-
-2. **Trigonometric & stepped math (`sin()`, `cos()`, `tan()`, `round()`, `mod()`, `rem()` — Baseline):** Power circular/radial layouts, wave offsets, and grid-snapped sizing right in CSS:
-
-```css
-/* Place items evenly around a circle using sin()/cos() */
-.orbit-item {
-  --angle: calc(360deg / var(--total) * var(--i));
-  translate: calc(cos(var(--angle)) * 120px) calc(sin(var(--angle)) * 120px);
-}
-
-/* Snap a fluid width to exact 8px increments */
-.box { width: round(nearest, 30vw, 8px); }
-```
-
-3. **`progress(value, start, end)` (emerging):** Returns a normalized `0`–`1` number showing where `value` sits between `start` and `end`, making fluid viewport/container interpolation clean without manual slope algebra.
-
----
-
-### 🔴 Q54. What emerging CSS features should senior frontend engineers watch?
-
-**Answer:**
-A new wave of CSS specs is replacing classic JS workarounds across accessibility, layout, and UI widgets. Most are **Chromium-first or rolling out across engines** — check MDN Baseline status, keep logical fallbacks, and gate behavior-critical rules with `@supports`.
-
-1. **`reading-flow` (accessibility):** When `order`, `flex-direction: row-reverse`, or explicit Grid placement rearranges items visually, keyboard `Tab` and screen readers still follow DOM order. `reading-flow` (`grid-rows`, `grid-columns`, `grid-order`, `flex-visual`, `flex-flow`) aligns focus and reading order with the visual layout *(still keep DOM order logical as a baseline)*:
-
-```css
-.dashboard {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  reading-flow: grid-rows; /* Tab & screen readers follow visual rows */
-}
-```
-
-2. **Typed `attr()`, `sibling-index()`, `if()`, and `@function`:**
-   - **Typed `attr()`** parses HTML attributes into real CSS types on any property (not just strings in `content`). Use a unit (`%`, `px`) for bare numbers, or `type(<percentage>)` if the attribute already includes the unit:
-
-```html
-<div class="progress-bar" data-pct="72"></div>
-```
-```css
-.progress-bar {
-  width: attr(data-pct %, 0%); /* or attr(data-pct type(<percentage>), 0%) if data-pct="72%" */
-}
-```
-
-   - **`sibling-index()` / `sibling-count()`** return an element's 1-based index and total sibling count, eliminating JS-injected `--i` variables for staggered animations (`animation-delay: calc((sibling-index() - 1) * 60ms)`).
-   - **Inline `if()` & custom `@function`** bring declarative `style()`/`media()`/`supports()` branching and reusable value functions straight into CSS.
-
-3. **Scroll-state container queries (`container-type: scroll-state`):** Extends `@container` (see Q34) so children react to `stuck` (`position: sticky`), `snapped` (`scroll-snap`, see Q36), or `scrollable` states without `IntersectionObserver` sentinels or `scroll` listeners:
-
-```css
-.sticky-wrapper { position: sticky; top: 0; container-type: scroll-state; }
-
-@container scroll-state(stuck: top) {
-  .sticky-wrapper > header { box-shadow: 0 4px 16px rgb(0 0 0 / 12%); }
-}
-```
-
-4. **Native CSS Masonry (`display: grid-lanes`):** Packs variable-height items tightly across lanes without Masonry.js, using `fit-tolerance` to avoid jarring jumps for tiny height differences:
-
-```css
-.gallery {
-  display: grid-lanes;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1.25rem;
-  fit-tolerance: 24px;
-}
-```
-
-5. **Native UI widgets, visual precision & range ergonomics:**
-   - **Customizable `<select>` (`appearance: base-select`, `::picker(select)`)** and **pure-CSS carousels (`::scroll-button()`, `::scroll-marker`, `:target-current`)** replace heavy JS widget libraries while keeping native keyboard/screen-reader support and clean fallbacks.
-   - **Visual precision:** `text-box: trim-both cap alphabetic` (`text-box-trim`) for true optical vertical centering, `contrast-color()` for automatic accessible foreground contrast, `corner-shape: squircle` for non-circular radii, and `clip-path: shape()` for responsive CSS-unit paths.
-   - **DOM-free highlighting & open states (Baseline):** The **CSS Custom Highlight API** (`CSS.highlights` + `::highlight()`) styles text `Range` objects without injecting `<mark>`/`<span>` nodes, and **`:open`** uniformly matches open native controls (`<dialog>`, `<details>`, `<select>`).

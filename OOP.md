@@ -7,7 +7,7 @@ Concept, design, and practical OOP questions for frontend engineers — from the
 
 ## Table of Contents
 
-### 🟢 Easy (12)
+### 🟢 Easy (10)
 
 - [🟢 Q1 - What is Object-Oriented Programming (OOP), and what are its four pillars?](#-q1-what-is-object-oriented-programming-oop-and-what-are-its-four-pillars)
 - [🟢 Q2 - What is the difference between a class, an object, and a constructor?](#-q2-what-is-the-difference-between-a-class-an-object-and-a-constructor)
@@ -18,41 +18,31 @@ Concept, design, and practical OOP questions for frontend engineers — from the
 - [🟢 Q7 - What is inheritance (`extends`, `super`), and how does method overriding work?](#-q7-what-is-inheritance-extends-super-and-how-does-method-overriding-work)
 - [🟢 Q8 - What is polymorphism, and what types exist in TypeScript?](#-q8-what-is-polymorphism-and-what-types-exist-in-typescript)
 - [🟢 Q9 - What is the difference between `static` and instance members?](#-q9-what-is-the-difference-between-static-and-instance-members)
-- [🟢 Q10 - What is the difference between method overloading and method overriding?](#-q10-what-is-the-difference-between-method-overloading-and-method-overriding)
-- [🟢 Q11 - What are Association, Aggregation, and Composition?](#-q11-what-are-association-aggregation-and-composition)
-- [🟢 Q12 - What is the difference between coupling and cohesion?](#-q12-what-is-the-difference-between-coupling-and-cohesion)
+- [🟢 Q10 - What is the difference between coupling and cohesion?](#-q10-what-is-the-difference-between-coupling-and-cohesion)
 
-### 🟡 Medium (15)
+### 🟡 Medium (10)
 
-- [🟡 Q13 - Why do engineers say "favor composition over inheritance"?](#-q13-why-do-engineers-say-favor-composition-over-inheritance)
-- [🟡 Q14 - What are the pitfalls of deep inheritance and the Diamond Problem?](#-q14-what-are-the-pitfalls-of-deep-inheritance-and-the-diamond-problem)
-- [🟡 Q15 - How does prototype-based OOP in JavaScript differ from class-based OOP?](#-q15-how-does-prototype-based-oop-in-javascript-differ-from-class-based-oop)
-- [🟡 Q16 - Why do class methods lose `this` in callbacks, and how do you fix it?](#-q16-why-do-class-methods-lose-this-in-callbacks-and-how-do-you-fix-it)
-- [🟡 Q17 - What is the subclass initialization order trap in JavaScript/TypeScript?](#-q17-what-is-the-subclass-initialization-order-trap-in-javascripttypescript)
-- [🟡 Q18 - How do structural typing and `instanceof` affect OOP in TypeScript?](#-q18-how-do-structural-typing-and-instanceof-affect-oop-in-typescript)
-- [🟡 Q19 - How do SOLID principles connect to and reinforce OOP?](#-q19-how-do-solid-principles-connect-to-and-reinforce-oop)
-- [🟡 Q20 - Explain the Liskov Substitution Principle (LSP) with real-world violations.](#-q20-explain-the-liskov-substitution-principle-lsp-with-real-world-violations)
-- [🟡 Q21 - What are Dependency Injection (DI) and Inversion of Control (IoC)?](#-q21-what-are-dependency-injection-di-and-inversion-of-control-ioc)
-- [🟡 Q22 - What are the Law of Demeter and "Tell, Don't Ask"?](#-q22-what-are-the-law-of-demeter-and-tell-dont-ask)
-- [🟡 Q23 - What are Value Objects vs Entities, and how do you build immutable classes?](#-q23-what-are-value-objects-vs-entities-and-how-do-you-build-immutable-classes)
-- [🟡 Q24 - When should you use Factory, Abstract Factory, and Builder patterns?](#-q24-when-should-you-use-factory-abstract-factory-and-builder-patterns)
-- [🟡 Q25 - How do Adapter, Decorator, Facade, and Proxy patterns differ?](#-q25-how-do-adapter-decorator-facade-and-proxy-patterns-differ)
-- [🟡 Q26 - How do Strategy and State patterns differ?](#-q26-how-do-strategy-and-state-patterns-differ)
-- [🟡 Q27 - How do you implement the Observer pattern, and how does it compare to Pub/Sub and RxJS?](#-q27-how-do-you-implement-the-observer-pattern-and-how-does-it-compare-to-pubsub-and-rxjs)
+- [🟡 Q11 - Why do engineers say "favor composition over inheritance"?](#-q11-why-do-engineers-say-favor-composition-over-inheritance)
+- [🟡 Q12 - What is the subclass initialization order trap in JavaScript/TypeScript?](#-q12-what-is-the-subclass-initialization-order-trap-in-javascripttypescript)
+- [🟡 Q13 - How do structural typing and `instanceof` affect OOP in TypeScript?](#-q13-how-do-structural-typing-and-instanceof-affect-oop-in-typescript)
+- [🟡 Q14 - How do SOLID principles connect to and reinforce OOP?](#-q14-how-do-solid-principles-connect-to-and-reinforce-oop)
+- [🟡 Q15 - Explain the Liskov Substitution Principle (LSP) with real-world violations.](#-q15-explain-the-liskov-substitution-principle-lsp-with-real-world-violations)
+- [🟡 Q16 - What are Dependency Injection (DI) and Inversion of Control (IoC)?](#-q16-what-are-dependency-injection-di-and-inversion-of-control-ioc)
+- [🟡 Q17 - When should you use Factory, Abstract Factory, and Builder patterns?](#-q17-when-should-you-use-factory-abstract-factory-and-builder-patterns)
+- [🟡 Q18 - How do Adapter, Decorator, Facade, and Proxy patterns differ?](#-q18-how-do-adapter-decorator-facade-and-proxy-patterns-differ)
+- [🟡 Q19 - How do Strategy and State patterns differ?](#-q19-how-do-strategy-and-state-patterns-differ)
+- [🟡 Q20 - How do you implement the Observer pattern, and how does it compare to Pub/Sub and RxJS?](#-q20-how-do-you-implement-the-observer-pattern-and-how-does-it-compare-to-pubsub-and-rxjs)
 
-### 🔴 Advanced (11)
+### 🔴 Advanced (8)
 
-- [🔴 Q28 - What are TypeScript mixins, and when should you avoid them?](#-q28-what-are-typescript-mixins-and-when-should-you-avoid-them)
-- [🔴 Q29 - Why is Singleton often considered an anti-pattern, and what replaces it?](#-q29-why-is-singleton-often-considered-an-anti-pattern-and-what-replaces-it)
-- [🔴 Q30 - How do the Repository and Service Layer patterns structure frontend data access?](#-q30-how-do-the-repository-and-service-layer-patterns-structure-frontend-data-access)
-- [🔴 Q31 - How does Template Method compare to Strategy, and when is an abstract base class justified?](#-q31-how-does-template-method-compare-to-strategy-and-when-is-an-abstract-base-class-justified)
-- [🔴 Q32 - How do Command and Memento patterns power undo/redo in frontend apps?](#-q32-how-do-command-and-memento-patterns-power-undoredo-in-frontend-apps)
-- [🔴 Q33 - How do you spot and fix classic OOP anti-patterns in code reviews?](#-q33-how-do-you-spot-and-fix-classic-oop-anti-patterns-in-code-reviews)
-- [🔴 Q34 - How do you reconcile stateful OOP domain models with immutable UI state?](#-q34-how-do-you-reconcile-stateful-oop-domain-models-with-immutable-ui-state)
-- [🔴 Q35 - How do OOP and Functional Programming (FP) compare, and how do you combine them?](#-q35-how-do-oop-and-functional-programming-fp-compare-and-how-do-you-combine-them)
-- [🔴 Q36 - When are classes a bad choice in modern frontend applications?](#-q36-when-are-classes-a-bad-choice-in-modern-frontend-applications)
-- [🔴 Q37 - Why does `res.json() as User` break class methods, and how do you hydrate DTOs safely?](#-q37-why-does-resjson-as-user-break-class-methods-and-how-do-you-hydrate-dtos-safely)
-- [🔴 Q38 - How do you approach an Object-Oriented Design (OOD / LLD) interview question?](#-q38-how-do-you-approach-an-object-oriented-design-ood--lld-interview-question)
+- [🔴 Q21 - Why is Singleton often considered an anti-pattern, and what replaces it?](#-q21-why-is-singleton-often-considered-an-anti-pattern-and-what-replaces-it)
+- [🔴 Q22 - How do Command and Memento patterns power undo/redo in frontend apps?](#-q22-how-do-command-and-memento-patterns-power-undoredo-in-frontend-apps)
+- [🔴 Q23 - How do you spot and fix classic OOP anti-patterns in code reviews?](#-q23-how-do-you-spot-and-fix-classic-oop-anti-patterns-in-code-reviews)
+- [🔴 Q24 - How do you reconcile stateful OOP domain models with immutable UI state?](#-q24-how-do-you-reconcile-stateful-oop-domain-models-with-immutable-ui-state)
+- [🔴 Q25 - How do OOP and Functional Programming (FP) compare, and how do you combine them?](#-q25-how-do-oop-and-functional-programming-fp-compare-and-how-do-you-combine-them)
+- [🔴 Q26 - When are classes a bad choice in modern frontend applications?](#-q26-when-are-classes-a-bad-choice-in-modern-frontend-applications)
+- [🔴 Q27 - Why does `res.json() as User` break class methods, and how do you hydrate DTOs safely?](#-q27-why-does-resjson-as-user-break-class-methods-and-how-do-you-hydrate-dtos-safely)
+- [🔴 Q28 - How do you approach an Object-Oriented Design (OOD / LLD) interview question?](#-q28-how-do-you-approach-an-object-oriented-design-ood--lld-interview-question)
 
 ---
 
@@ -105,7 +95,7 @@ const channels: NotificationChannel[] = [
 channels.forEach((channel) => channel.send("Your order has shipped!"));
 ```
 
-- **Frontend reality check:** In modern TypeScript/Angular/React apps, **Encapsulation**, **Abstraction**, and **Polymorphism** are used every day (services, interfaces, DI, strategies), while **Inheritance** is used sparingly in favor of composition (see Q13).
+- **Frontend reality check:** In modern TypeScript/Angular/React apps, **Encapsulation**, **Abstraction**, and **Polymorphism** are used every day (services, interfaces, DI, strategies), while **Inheritance** is used sparingly in favor of composition (see Q11).
 
 ---
 
@@ -149,7 +139,7 @@ alice.getBalance(); // 1250 — bob is still 500
 ```
 
 - **Good constructor hygiene:** Keep constructors lightweight and synchronous — validate arguments and set up invariants, but avoid triggering network calls or heavy side effects inside a constructor (use a static `async` factory method instead; see Q9).
-- **Modern TS note:** Parameter properties (`constructor(private x: number)`) generate runtime JS and are rejected under TypeScript 5.8's `--erasableSyntaxOnly` (see `TypeScript.md` Q42). Declaring explicit class fields works everywhere.
+- **Modern TS note:** Parameter properties (`constructor(private x: number)`) generate runtime JS and are rejected under TypeScript 5.8's `--erasableSyntaxOnly` (see `TypeScript.md` Q35). Declaring explicit class fields works everywhere.
 
 ---
 
@@ -233,7 +223,7 @@ const session = new AuthSession("u_1", "tok_live_123", 60_000);
 // (session as any)["#runtimeToken"] -> undefined (truly private!)
 ```
 
-- **Interview gotcha:** Remember that `#private` fields are **not** accessible in subclasses (there is no `#protected`), and `JSON.stringify` or object spread `{ ...instance }` will silently ignore `#private` fields.
+- **Interview gotcha:** Remember that `#private` fields are **not** accessible in subclasses (there is no `#protected`), and `JSON.stringify` or object spread `{ ...instance }` will silently ignore `#private` fields. (See `JavaScript.md` for `#private` runtime details.)
 
 ---
 
@@ -421,12 +411,16 @@ function format(value: Date | number, decimals = 2): string {
 
 ```typescript
 class User {
-  static readonly MAX_NAME_LENGTH = 50;
+  static readonly MAX_NAME_LENGTH: number;
   private static createdCount = 0;
 
   // ES2022 static initialization block (runs once when the class is evaluated)
   static {
-    User.createdCount = 0;
+    const configuredMax = 50; // e.g., loaded from runtime config
+    if (configuredMax < 1) {
+      throw new RangeError("MAX_NAME_LENGTH must be positive");
+    }
+    User.MAX_NAME_LENGTH = configuredMax;
   }
 
   private constructor(
@@ -461,94 +455,7 @@ User.getTotalCreated(); // 1
 
 ---
 
-### 🟢 Q10. What is the difference between method overloading and method overriding?
-
-**Answer:**
-**Method overriding** happens across an inheritance hierarchy when a subclass replaces a parent's method implementation (resolved at **runtime**), while **method overloading** lets the same method/function name accept different argument shapes (resolved at **compile time** in TypeScript).
-
-| Dimension | Method Overriding | Method Overloading |
-| --- | --- | --- |
-| Where it happens | Parent class + Subclass | Same class or function |
-| Signature | Same name & compatible signature | Same name, different parameter lists / return types |
-| Resolution time | Runtime (dynamic dispatch) | Compile-time (TS type checker only) |
-| Runtime bodies in JS/TS | Separate method on child prototype | **Only ONE** implementation body in JS! |
-
-```typescript
-// Overloading in TypeScript: multiple type signatures, ONE runtime implementation
-class QueryBuilder {
-  where(field: string, value: string): this;
-  where(conditions: Record<string, string>): this;
-  where(fieldOrMap: string | Record<string, string>, value?: string): this {
-    if (typeof fieldOrMap === "string") {
-      console.log(`WHERE ${fieldOrMap} = ${value}`);
-    } else {
-      console.log("WHERE", fieldOrMap);
-    }
-    return this;
-  }
-}
-
-// Overriding: child replaces parent behavior at runtime
-class BaseParser {
-  parse(raw: string): unknown {
-    return raw.trim();
-  }
-}
-class JsonParser extends BaseParser {
-  override parse(raw: string): unknown {
-    return JSON.parse(super.parse(raw) as string);
-  }
-}
-```
-
-- **Common interview gotcha:** unlike Java or C#, JavaScript has **no** runtime method overloading by argument type — if you declare two method bodies with the same name in JS, the second simply overwrites the first. TypeScript overload signatures are erased at compile time and you still must narrow arguments inside the single implementation.
-
----
-
-### 🟢 Q11. What are Association, Aggregation, and Composition?
-
-**Answer:**
-All three describe "has-a" / "uses-a" relationships between objects — the difference is **ownership strength** and whether the child's lifecycle depends on the parent.
-
-| Relationship | Meaning | Lifecycle coupled? | Example |
-| --- | --- | --- | --- |
-| **Association** | "uses-a" — independent objects interact | ❌ No | `CheckoutService` uses `PaymentGateway` |
-| **Aggregation** | "has-a" (weak) — container holds references to objects created outside | ❌ No (parts outlive container) | `Playlist` holds `Song[]` (deleting playlist keeps songs) |
-| **Composition** | "owns-a" (strong) — parent creates and owns parts | ✅ Yes (parts die with parent) | `Order` creates and owns `OrderLineItem[]` |
-
-```typescript
-// Aggregation: songs exist independently and are passed in
-class Song {
-  constructor(public readonly title: string) {}
-}
-class Playlist {
-  constructor(private songs: Song[] = []) {}
-  add(song: Song): void {
-    this.songs.push(song);
-  }
-}
-
-// Composition: Order creates & owns its LineItems — they don't exist outside Order
-class LineItem {
-  constructor(
-    public readonly sku: string,
-    public readonly qty: number,
-  ) {}
-}
-class Order {
-  private readonly items: LineItem[] = [];
-
-  addItem(sku: string, qty: number): void {
-    this.items.push(new LineItem(sku, qty));
-  }
-}
-```
-
-- **Note on interview terminology:** in casual conversation ("favor composition over inheritance"), people use "composition" broadly to mean **both** aggregation (DI / passing collaborators in) and strict composition (creating owned parts inside). Knowing the precise UML distinction earns instant credibility in senior design rounds.
-
----
-
-### 🟢 Q12. What is the difference between coupling and cohesion?
+### 🟢 Q10. What is the difference between coupling and cohesion?
 
 **Answer:**
 **Cohesion** measures how tightly related the responsibilities *inside* a single class or module are (you want **high cohesion**), while **coupling** measures how heavily separate classes or modules depend on each other's internals (you want **loose coupling**).
@@ -559,6 +466,11 @@ class Order {
 - **Tight coupling (bad):** `OrderService` directly instantiates `new StripeClient(...)`, reads private fields, and assumes Stripe's exact response shape.
 
 ```typescript
+declare class StripeClient {
+  constructor(apiKey: string);
+  createPaymentIntent(opts: { amount: number }): Promise<void>;
+}
+
 // ❌ Tight coupling: OrderService is welded to concrete StripeClient
 class TightOrderService {
   private stripe = new StripeClient("sk_live_...");
@@ -583,7 +495,7 @@ class OrderService {
 
 ---
 
-### 🟡 Q13. Why do engineers say "favor composition over inheritance"?
+### 🟡 Q11. Why do engineers say "favor composition over inheritance"?
 
 **Answer:**
 Inheritance locks classes into a rigid, compile-time **"is-a"** hierarchy that tightly couples subclasses to parent internals, whereas **composition** builds behavior by combining small, swappable **"has-a"** collaborators that can even change at runtime.
@@ -593,6 +505,10 @@ Inheritance locks classes into a rigid, compile-time **"is-a"** hierarchy that t
 // AuthHttpClient, CachedHttpClient, RetryHttpClient, AuthCachedRetryHttpClient...
 
 // ✅ Composition: inject small, independent behaviors
+interface User {
+  id: string;
+  name: string;
+}
 interface Logger {
   log(msg: string): void;
 }
@@ -623,119 +539,16 @@ class UserService {
   - **No class explosion:** 3 orthogonal features (logging, caching, retries) take 3 small classes instead of `2^3 = 8` subclasses.
   - **Runtime flexibility:** swap a `MemoryCache` for a `LocalStorageCache` or a mock in tests without changing `UserService`.
   - **Matches modern frameworks:** Angular components compose injected services and host directives (`hostDirectives`); React composes hooks and child components — neither encourages deep component inheritance.
+- **Deep-inheritance pitfalls to watch for:**
+  - **Fragile Base Class Problem:** an internal tweak to a parent method (e.g., `addAll()` calling `this.add()`) can silently double-count or break subclasses that overrode `add()`.
+  - **Gorilla-Banana & LSP traps:** inheriting one helper pulls in the entire ancestor chain and often forces `"Not supported"` overrides when a subclass doesn't truly fit (see Q15).
+  - **The Diamond Problem:** in multiple-inheritance languages, two parents overriding the same ancestor method create ambiguity. JS/TS avoids this with **single `extends`** plus **multiple `implements`** (interfaces have no runtime implementation), leaving horizontal reuse to composition.
 - **When inheritance IS appropriate:** small, shallow (1–2 levels), genuinely stable **"is-a"** hierarchies where the base class owns a fixed skeleton (e.g., custom `Error` subclasses like `HttpError extends Error`, or a tiny Template Method base class).
+- **See also:** `JavaScript.md` for how JavaScript's prototype delegation (`[[Prototype]]`) works under the hood and why detached class methods lose `this` in callbacks.
 
 ---
 
-### 🟡 Q14. What are the pitfalls of deep inheritance and the Diamond Problem?
-
-**Answer:**
-Deep inheritance hierarchies make code fragile and hard to reason about because every subclass silently depends on the internal implementation of every ancestor above it.
-
-#### Key pitfalls of deep inheritance
-1. **Fragile Base Class Problem:** an innocent tweak to a base method (e.g., calling `this.add()` inside `addAll()`) can accidentally double-count or break subclasses that overrode `add()`.
-2. **Rigid taxonomies (Gorilla-Banana Problem):** you wanted one method from a parent class, but you inherit its entire state, dependencies, and ancestor chain along with it.
-3. **LSP violations:** forced overrides where a child class throws `"Not supported"` because the hierarchy doesn't truly fit (see Q20).
-4. **Harder debugging:** tracing what `this.save()` actually does requires jumping up 4–5 files in an inheritance chain.
-
-#### The Diamond Problem
-In languages with **multiple inheritance** (like C++), if both `B` and `C` inherit from `A` and override `A.run()`, and `D` inherits from both `B` and `C`, which `run()` does `D` inherit?
-
-```text
-      A (run)
-     / \
-    B   C  (both override run)
-     \ /
-      D    (ambiguous: B.run or C.run?)
-```
-
-- **How JavaScript / TypeScript avoids it:** JS/TS allows **single class inheritance only** (`class D extends B`) plus **multiple interface implementation** (`implements B, C`) — interfaces carry no implementation, so there is no runtime conflict. When horizontal code reuse is needed, use **composition** (or ordered mixins, where the outermost mixin explicitly wins; see Q28).
-
----
-
-### 🟡 Q15. How does prototype-based OOP in JavaScript differ from class-based OOP?
-
-**Answer:**
-Under the hood, JavaScript has **no true classical classes** — it uses **prototypal delegation**, where every object has an internal `[[Prototype]]` link to another object. ES6 `class` syntax is mostly clean syntactic sugar over constructor functions and prototype chains (with a few stricter semantics like mandatory `new`, TDZ, and non-enumerable methods).
-
-```javascript
-// Prototype-based delegation directly (what JS actually does)
-const animalProto = {
-  breathe() {
-    return `${this.name} breathes`;
-  },
-};
-
-const dog = Object.create(animalProto);
-dog.name = "Rex";
-dog.breathe(); // "Rex breathes" (delegated up [[Prototype]] to animalProto)
-
-// Class syntax: creates the exact same prototype lookup under the hood
-class Animal {
-  constructor(name) {
-    this.name = name;
-  }
-  breathe() {
-    return `${this.name} breathes`;
-  }
-}
-const cat = new Animal("Whiskers");
-Object.getPrototypeOf(cat) === Animal.prototype; // true
-```
-
-| Difference | Classical OOP (Java / C#) | JavaScript Prototype OOP |
-| --- | --- | --- |
-| Inheritance model | Class copies/extends class layout at compile time | Live object-to-object `[[Prototype]]` delegation chain |
-| Runtime mutability | Class layout is fixed | Prototype properties can be added/changed dynamically (avoid mutating built-ins!) |
-| Performance model | Fixed vtables & offsets | V8 creates **Hidden Classes (Shapes)** dynamically — consistent property init order keeps property access fast |
-| `class` quirks vs functions | True language primitive | `class` is not hoisted (TDZ), runs in strict mode, requires `new`, methods are non-enumerable |
-
-- **Senior performance tip:** Always initialize all instance properties in the constructor in the **same order** (even if `null` or `undefined`) so V8 reuses one Hidden Class instead of de-optimizing into slow dictionary mode.
-
----
-
-### 🟡 Q16. Why do class methods lose `this` in callbacks, and how do you fix it?
-
-**Answer:**
-In JavaScript, regular class methods live on the prototype and determine `this` dynamically **at call time** — so passing `controller.handleClick` as a callback detaches the function from its instance, making `this` become `undefined` (since class bodies run in strict mode).
-
-```typescript
-class SearchController {
-  private query = "";
-
-  // ❌ Regular prototype method: loses `this` if passed detached
-  handleInput(value: string): void {
-    this.query = value; // TypeError: Cannot set properties of undefined!
-  }
-
-  // ✅ Fix 1: Arrow function class field (lexically captures `this` per instance)
-  onInput = (value: string): void => {
-    this.query = value;
-  };
-}
-
-const ctrl = new SearchController();
-
-// Passing detached method breaks:
-const detached = ctrl.handleInput;
-// detached("ts"); // 💥 TypeError
-
-// Passing arrow class field works:
-const bound = ctrl.onInput;
-bound("ts"); // ✅ works
-
-// ✅ Fix 2: Wrap at the call site (keeps method on the prototype!)
-inputEl.addEventListener("input", (e) => ctrl.handleInput((e.target as HTMLInputElement).value));
-```
-
-- **Subtle trade-off interviewers love:**
-  - **Prototype method + call-site wrapper** (`() => ctrl.handleInput()`) shares **one** function across all instances and is easy to `super.method()` or spy on via `SearchController.prototype`.
-  - **Arrow class field** (`onInput = () => ...`) allocates a **new closure per instance**, cannot be called via `super.onInput()`, and is slightly harder to mock on the prototype — great for singletons/controllers, wasteful if you create 100,000 instances.
-- **TypeScript safety net:** annotate `handleInput(this: SearchController, value: string)` so TypeScript flags detached calls at compile time!
-
----
-
-### 🟡 Q17. What is the subclass initialization order trap in JavaScript/TypeScript?
+### 🟡 Q12. What is the subclass initialization order trap in JavaScript/TypeScript?
 
 **Answer:**
 When a subclass extends a parent class, **the parent constructor finishes running *before* the subclass's class field initializers execute** — so if a parent constructor calls an overridden method that reads a subclass field, that field is still `undefined`!
@@ -780,7 +593,7 @@ new ProfileComponent();
 
 ---
 
-### 🟡 Q18. How do structural typing and `instanceof` affect OOP in TypeScript?
+### 🟡 Q13. How do structural typing and `instanceof` affect OOP in TypeScript?
 
 **Answer:**
 TypeScript is **structurally typed** ("if two classes have the same public shape, they are compatible"), whereas `instanceof` is a **runtime prototype-chain check** — and the mismatch between them creates several classic interview traps.
@@ -815,13 +628,13 @@ class OrderId {
 #### 3. When `instanceof` fails at runtime
 - **Across realms** (iframes, Web Workers, VM contexts): an `Array` or `Error` created inside an iframe has a different prototype, so `val instanceof Error` can return `false` (`Array.isArray()` and custom type guards are safer).
 - **Duplicate bundled copies** of the same library class in a monorepo/micro-frontend.
-- **Serialized JSON objects** (see Q37).
+- **Serialized JSON objects** (see Q27).
 
 - **Rule of thumb:** use `instanceof` for classes you instantiate inside the same runtime realm (like custom `AppError` subclasses), and use **discriminated unions** or custom type predicates (`isUser(x): x is User`) for cross-boundary or serialized data.
 
 ---
 
-### 🟡 Q19. How do SOLID principles connect to and reinforce OOP?
+### 🟡 Q14. How do SOLID principles connect to and reinforce OOP?
 
 **Answer:**
 The four OOP pillars give you the building blocks, and **SOLID** tells you how to assemble them without creating rigid, tangled class hierarchies. Each principle directly guards one or more OOP pillars:
@@ -843,6 +656,15 @@ class UserManager {
 }
 
 // ✅ SOLID-compliant OOP
+class User {
+  private constructor(public readonly email: string) {}
+
+  static create(email: string): User {
+    if (!email.includes("@")) throw new Error("Invalid email");
+    return new User(email.trim().toLowerCase());
+  }
+}
+
 interface UserRepository {
   save(user: User): Promise<void>;
 }
@@ -869,7 +691,7 @@ class UserRegistrationService {
 
 ---
 
-### 🟡 Q20. Explain the Liskov Substitution Principle (LSP) with real-world violations.
+### 🟡 Q15. Explain the Liskov Substitution Principle (LSP) with real-world violations.
 
 **Answer:**
 **LSP** states that if code works with a base type `T`, you must be able to substitute **any subtype `S`** without breaking behavior, assumptions, or throwing unexpected errors. Type-signature compatibility is not enough — **behavioral** compatibility is what counts.
@@ -926,7 +748,7 @@ function saveAll(docs: WritableDocument[]): void {
 
 ---
 
-### 🟡 Q21. What are Dependency Injection (DI) and Inversion of Control (IoC)?
+### 🟡 Q16. What are Dependency Injection (DI) and Inversion of Control (IoC)?
 
 **Answer:**
 **Inversion of Control (IoC)** is the broad principle where a framework or caller controls object creation and flow instead of the class doing it itself; **Dependency Injection (DI)** is the primary OOP technique for achieving IoC — **passing dependencies in** (usually via the constructor) rather than constructing them inside the class with `new`.
@@ -934,6 +756,12 @@ function saveAll(docs: WritableDocument[]): void {
 ```typescript
 interface AnalyticsClient {
   track(event: string, props?: Record<string, unknown>): void;
+}
+
+class SegmentAnalytics implements AnalyticsClient {
+  track(event: string, props?: Record<string, unknown>): void {
+    console.log("[Segment]", event, props);
+  }
 }
 
 class CheckoutService {
@@ -962,102 +790,7 @@ testCheckout.completeOrder("ord_1");
 
 ---
 
-### 🟡 Q22. What are the Law of Demeter and "Tell, Don't Ask"?
-
-**Answer:**
-Both principles keep encapsulation healthy by preventing objects from reaching deep into other objects' internals.
-
-- **Law of Demeter ("Only talk to your immediate friends"):** avoid "train wreck" chains like `order.getCustomer().getWallet().deduct(total)`. Reaching through multiple getters tightly couples your class to the internal object graph of `Order` and `Customer`.
-- **Tell, Don't Ask:** instead of pulling raw data out of an object to make decisions on its behalf, **tell the object what operation to perform** so the rules live next to the data.
-
-```typescript
-// ❌ Violates Law of Demeter & "Ask, don't tell"
-function chargeOrder(order: Order, total: number) {
-  const wallet = order.getCustomer().getWallet();
-  if (wallet.balance >= total) {
-    wallet.balance -= total; // Caller manipulates someone else's state!
-  }
-}
-
-// ✅ "Tell, Don't Ask" + Law of Demeter
-class Wallet {
-  constructor(private balanceCents: number) {}
-
-  debit(amountCents: number): void {
-    if (amountCents > this.balanceCents) {
-      throw new Error("Insufficient funds");
-    }
-    this.balanceCents -= amountCents;
-  }
-}
-
-class Customer {
-  constructor(private readonly wallet: Wallet) {}
-
-  pay(amountCents: number): void {
-    this.wallet.debit(amountCents);
-  }
-}
-
-// Caller only talks to its immediate collaborator:
-customer.pay(total);
-```
-
-- **Important exception:** Fluent builders (`query.where(...).limit(10).execute()`) and pure data pipelines (`items.filter(...).map(...)`) are **not** Law of Demeter violations — they return the same abstraction or transformed collections rather than drilling through unrelated domain objects.
-
----
-
-### 🟡 Q23. What are Value Objects vs Entities, and how do you build immutable classes?
-
-**Answer:**
-In domain-oriented OOP, an **Entity** is defined by its **unique identity** that persists across mutations (two users named "Alex" with different IDs are different people), while a **Value Object** is defined purely by its **attributes** and should always be **immutable** (two `$10 USD` values are completely interchangeable).
-
-| Dimension | Entity | Value Object |
-| --- | --- | --- |
-| Identity | Has a persistent ID (`userId`, `orderId`) | No ID — defined entirely by its field values |
-| Equality | Same ID → same entity | Same values → equal (`a.equals(b)`) |
-| Mutability | State can evolve over time via methods | **Immutable** — operations return a new instance |
-| Examples | `User`, `Order`, `ShoppingCart` | `Money`, `EmailAddress`, `DateRange`, `Coordinates` |
-
-```typescript
-// Immutable Value Object
-class Money {
-  private constructor(
-    public readonly cents: number,
-    public readonly currency: "USD" | "EUR",
-  ) {
-    Object.freeze(this); // runtime shallow freeze on top of TS `readonly`
-  }
-
-  static of(cents: number, currency: "USD" | "EUR"): Money {
-    if (!Number.isInteger(cents)) {
-      throw new Error("Money must be an integer number of cents");
-    }
-    return new Money(cents, currency);
-  }
-
-  // Returns a NEW instance instead of mutating `this`
-  add(other: Money): Money {
-    if (this.currency !== other.currency) {
-      throw new Error(`Currency mismatch: ${this.currency} vs ${other.currency}`);
-    }
-    return new Money(this.cents + other.cents, this.currency);
-  }
-
-  equals(other: Money): boolean {
-    return this.cents === other.cents && this.currency === other.currency;
-  }
-}
-
-const subtotal = Money.of(1999, "USD");
-const total = subtotal.add(Money.of(500, "USD")); // subtotal is still 1999
-```
-
-- **Checklist for an immutable class in TS:** mark fields `readonly`, expose no setters, defensively clone mutable inputs/outputs (like `Date` or arrays), and return new instances from transformation methods.
-
----
-
-### 🟡 Q24. When should you use Factory, Abstract Factory, and Builder patterns?
+### 🟡 Q17. When should you use Factory, Abstract Factory, and Builder patterns?
 
 **Answer:**
 All three are **Creational patterns** that decouple *how* objects are constructed from *where* they are used — each solves a different construction problem.
@@ -1069,7 +802,8 @@ All three are **Creational patterns** that decouple *how* objects are constructe
 | **Builder** | Constructing a complex object with many optional settings step-by-step | `HttpRequestBuilder` or `QueryBuilder` (avoids 8-argument constructors) |
 
 ```typescript
-// 1. Factory: centralizes conditional instantiation
+// 1. Simple Factory: centralizes conditional instantiation
+// (GoF Factory Method is the subclass-based variant where subclasses override a factory method)
 interface StorageAdapter {
   get(key: string): string | null;
   set(key: string, val: string): void;
@@ -1150,6 +884,8 @@ class RequestBuilder {
   }
 
   build() {
+    if (!this.url.trim()) throw new Error("Request URL is required");
+    if (this.timeoutMs <= 0) throw new RangeError("timeoutMs must be positive");
     return { url: this.url, method: this.method, headers: { ...this.headers }, timeoutMs: this.timeoutMs };
   }
 }
@@ -1165,10 +901,10 @@ const req = new RequestBuilder("/api/orders")
 
 ---
 
-### 🟡 Q25. How do Adapter, Decorator, Facade, and Proxy patterns differ?
+### 🟡 Q18. How do Adapter, Decorator, Facade, and Proxy patterns differ?
 
 **Answer:**
-All four are **Structural patterns** that wrap another object, so interviewers love asking how to tell them apart — the difference is **intent and interface**:
+All four are **Structural patterns** that wrap another object, so telling them apart comes down to **intent and interface**:
 
 | Pattern | Same interface? | Core intent | Frontend example |
 | --- | --- | --- | --- |
@@ -1194,10 +930,15 @@ class CachedFetcher implements DataFetcher {
   constructor(private readonly inner: DataFetcher) {}
 
   fetchUser(id: string): Promise<User> {
-    if (!this.cache.has(id)) {
-      this.cache.set(id, this.inner.fetchUser(id));
-    }
-    return this.cache.get(id)!;
+    const existing = this.cache.get(id);
+    if (existing) return existing;
+
+    const pending = this.inner.fetchUser(id).catch((err) => {
+      this.cache.delete(id); // evict rejected promises so transient/auth errors aren't cached forever
+      throw err;
+    });
+    this.cache.set(id, pending);
+    return pending;
   }
 }
 
@@ -1256,7 +997,7 @@ class ProfilePageFacade {
 
 ---
 
-### 🟡 Q26. How do Strategy and State patterns differ?
+### 🟡 Q19. How do Strategy and State patterns differ?
 
 **Answer:**
 Structurally, **Strategy** and **State** look almost identical (a context delegates work to a composed object behind an interface), but their **intent and ownership of transitions** are completely different:
@@ -1319,7 +1060,7 @@ class ShippedState implements OrderState {
 
 ---
 
-### 🟡 Q27. How do you implement the Observer pattern, and how does it compare to Pub/Sub and RxJS?
+### 🟡 Q20. How do you implement the Observer pattern, and how does it compare to Pub/Sub and RxJS?
 
 **Answer:**
 The **Observer pattern** defines a one-to-many dependency where a subject maintains a list of subscribers and notifies them whenever state changes — forming the conceptual foundation of DOM events, RxJS `Subject`, and reactive signals.
@@ -1407,80 +1148,7 @@ export class HeaderComponent {
 
 ---
 
-### 🔴 Q28. What are TypeScript mixins, and when should you avoid them?
-
-**Answer:**
-A **mixin** is a function that takes a base class constructor and returns a new subclass adding extra state or methods — letting you compose horizontal class behaviors without multiple inheritance.
-
-```typescript
-// TypeScript requires `...args: any[]` on mixin constructor types
-type Constructor<T = object> = new (...args: any[]) => T;
-
-function Timestamped<TBase extends Constructor>(Base: TBase) {
-  return class extends Base {
-    createdAt = new Date();
-    updatedAt = new Date();
-
-    touch(): void {
-      this.updatedAt = new Date();
-    }
-  };
-}
-
-// Constrained mixin: only applies to classes that already have `id: string`
-function Loggable<TBase extends Constructor<{ id: string }>>(Base: TBase) {
-  return class extends Base {
-    log(action: string): void {
-      console.log(`[${this.id}] ${action}`);
-    }
-  };
-}
-
-class Entity {
-  constructor(public readonly id: string) {}
-}
-
-const TrackedEntity = Loggable(Timestamped(Entity));
-const item = new TrackedEntity("doc_1");
-item.touch();
-item.log("updated");
-```
-
-#### Angular example: a `Destroyable` mixin (legacy pattern)
-Before Angular 16, teams often used a mixin so every component got a `destroy$` stream for `takeUntil` cleanup:
-
-```typescript
-import { Directive, OnDestroy } from "@angular/core";
-import { Subject } from "rxjs";
-
-function Destroyable<TBase extends Constructor>(Base: TBase) {
-  @Directive()
-  class DestroyableBase extends Base implements OnDestroy {
-    protected readonly destroy$ = new Subject<void>();
-
-    ngOnDestroy(): void {
-      this.destroy$.next();
-      this.destroy$.complete();
-    }
-  }
-  return DestroyableBase;
-}
-
-// Usage: class OrdersComponent extends Destroyable(Object) { ... }
-// then: this.orders$.pipe(takeUntil(this.destroy$)).subscribe(...)
-```
-
-- **Modern replacement:** `DestroyRef` + `takeUntilDestroyed()` (Angular 16+) does the same job with no base class or mixin (see Q27). If a subclass also defines `ngOnDestroy`, it must call `super.ngOnDestroy()`, which is exactly the kind of hidden coupling that makes mixins fragile.
-- **When mixins are genuinely useful:** class-based UI libraries that add opt-in capabilities to custom elements (e.g., **Lit** web components). Angular Material used mixins like `mixinDisabled` in older versions but has since moved away from them.
-- **See also:** [TypeScript.md Q37](TypeScript.md#-q37-what-are-typescript-mixins-and-when-should-you-prefer-composition) covers the TypeScript typing rules for mixins.
-- **When to avoid them:**
-  - **Silent property collisions:** two mixins defining `reset()` or `state` overwrite each other with no obvious warning.
-  - **Opaque lineage & complex `.d.ts` types:** makes debugging and `isolatedDeclarations` painful.
-  - **Better defaults in apps:** Angular DI services + `hostDirectives` (Angular 15+), React hooks, or plain **object composition** are almost always clearer and easier to test.
-
----
-
-### 🔴 Q29. Why is Singleton often considered an anti-pattern, and what replaces it?
+### 🔴 Q21. Why is Singleton often considered an anti-pattern, and what replaces it?
 
 **Answer:**
 The classic GoF **Singleton** (`MyService.getInstance()`) solves a simple problem ("only one instance") by introducing **global mutable state** and **hidden dependencies**, which severely hurts testability, modularity, and even **SSR security**.
@@ -1520,105 +1188,7 @@ Keep the class normal (no `getInstance()`), inject it through constructors, and 
 
 ---
 
-### 🔴 Q30. How do the Repository and Service Layer patterns structure frontend data access?
-
-**Answer:**
-The **Repository pattern** abstracts *where and how* data is fetched or persisted (REST, GraphQL, IndexedDB, in-memory test double), while the **Service Layer** coordinates business workflows across repositories — keeping UI components completely decoupled from transport details.
-
-```typescript
-// 1. Domain contract (no HTTP, no Angular/React imports)
-interface UserRepository {
-  findById(id: string): Promise<User | null>;
-  save(user: User): Promise<void>;
-}
-
-// 2. Infrastructure implementation (REST)
-class HttpUserRepository implements UserRepository {
-  constructor(private readonly baseUrl: string) {}
-
-  async findById(id: string): Promise<User | null> {
-    const res = await fetch(`${this.baseUrl}/users/${id}`);
-    if (res.status === 404) return null;
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return User.fromDTO(await res.json()); // hydrate DTO -> Domain model
-  }
-
-  async save(user: User): Promise<void> {
-    await fetch(`${this.baseUrl}/users/${user.id}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(user.toDTO()),
-    });
-  }
-}
-
-// 3. Fast, deterministic test double
-class InMemoryUserRepository implements UserRepository {
-  private store = new Map<string, User>();
-  async findById(id: string) { return this.store.get(id) ?? null; }
-  async save(user: User) { this.store.set(user.id, user); }
-}
-
-// 4. Service layer orchestrating domain rules
-class AccountService {
-  constructor(private readonly users: UserRepository) {}
-
-  async renameUser(id: string, newName: string): Promise<void> {
-    const user = await this.users.findById(id);
-    if (!user) throw new Error("User not found");
-    user.rename(newName);
-    await this.users.save(user);
-  }
-}
-```
-
-- **When it's worth it:** mid-to-large apps with complex domain rules, offline-first sync, or backend migrations (e.g., REST → GraphQL). For tiny CRUD widgets, a thin API client + TanStack Query / Angular `httpResource` avoids unnecessary boilerplate.
-
----
-
-### 🔴 Q31. How does Template Method compare to Strategy, and when is an abstract base class justified?
-
-**Answer:**
-Both patterns let you vary parts of an algorithm without duplicating the surrounding logic, but **Template Method** uses **inheritance** (a parent class fixes the overall step sequence and subclasses fill in specific hooks), whereas **Strategy** uses **composition** (swapping entire algorithms via an interface).
-
-```typescript
-// Template Method: parent owns the invariant workflow skeleton
-abstract class ReportExporter {
-  // Intended as "final": subclasses override the steps, not the pipeline order.
-  // TypeScript has no `final` keyword, so this is a convention (enforce it in code review).
-  async export(records: readonly Record<string, unknown>[]): Promise<Blob> {
-    this.validate(records);
-    const body = this.serialize(records);
-    return new Blob([body], { type: this.mimeType });
-  }
-
-  protected validate(records: readonly Record<string, unknown>[]): void {
-    if (records.length === 0) throw new Error("No records to export");
-  }
-
-  protected abstract readonly mimeType: string;
-  protected abstract serialize(records: readonly Record<string, unknown>[]): string;
-}
-
-class CsvExporter extends ReportExporter {
-  protected readonly mimeType = "text/csv";
-  protected override serialize(records: readonly Record<string, unknown>[]): string {
-    const keys = Object.keys(records[0]);
-    const rows = records.map((r) => keys.map((k) => String(r[k] ?? "")).join(","));
-    return [keys.join(","), ...rows].join("\n");
-  }
-}
-```
-
-| Choose **Template Method (`abstract class`)** when… | Choose **Strategy (composition)** when… |
-| --- | --- |
-| The step sequence is **invariant** and must never be reordered by subclasses | The algorithm needs to change **at runtime** |
-| Subclasses only customize 1–2 small hooks | Multiple independent axes vary (format + compression + destination) |
-| Hierarchy stays **1 level deep** | You want to test or reuse the algorithm independently of the host class |
-
----
-
-### 🔴 Q32. How do Command and Memento patterns power undo/redo in frontend apps?
+### 🔴 Q22. How do Command and Memento patterns power undo/redo in frontend apps?
 
 **Answer:**
 Rich interactive apps (design tools, text editors, Kanban boards) implement undo/redo using **Command** (encapsulating each user action as an object with `execute()` and `undo()`) and/or **Memento** (capturing opaque state snapshots so an object can restore itself without exposing its private fields).
@@ -1675,23 +1245,20 @@ class HistoryStack {
 
 #### Memento: snapshot private state without exposing it
 ```typescript
-// The memento is opaque: callers can store it but can't read or edit it
-class EditorMemento {
-  readonly #text: string;
-  readonly #cursor: number;
+// TypeScript has no C++ `friend` classes, so keeping snapshot data in a
+// module-private WeakMap ensures outside callers truly cannot read or mutate
+// a memento's state, while TextEditor in the same module can restore from it.
+const mementoState = new WeakMap<
+  EditorMemento,
+  { readonly text: string; readonly cursor: number }
+>();
 
-  constructor(text: string, cursor: number) {
-    this.#text = text;
-    this.#cursor = cursor;
-  }
-
-  // Only the editor knows how to restore from a memento
-  restoreInto(apply: (text: string, cursor: number) => void): void {
-    apply(this.#text, this.#cursor);
-  }
+export class EditorMemento {
+  // Opaque token with no readable fields or callbacks for external callers
+  readonly #brand = Symbol("EditorMemento");
 }
 
-class TextEditor {
+export class TextEditor {
   #text = "";
   #cursor = 0;
 
@@ -1701,14 +1268,16 @@ class TextEditor {
   }
 
   save(): EditorMemento {
-    return new EditorMemento(this.#text, this.#cursor);
+    const memento = new EditorMemento();
+    mementoState.set(memento, { text: this.#text, cursor: this.#cursor });
+    return memento;
   }
 
   restore(memento: EditorMemento): void {
-    memento.restoreInto((text, cursor) => {
-      this.#text = text;
-      this.#cursor = cursor;
-    });
+    const state = mementoState.get(memento);
+    if (!state) throw new Error("Unknown or foreign memento");
+    this.#text = state.text;
+    this.#cursor = state.cursor;
   }
 
   get text(): string {
@@ -1733,7 +1302,7 @@ editor.restore(history.pop()!); // back to "Hello"
 
 ---
 
-### 🔴 Q33. How do you spot and fix classic OOP anti-patterns in code reviews?
+### 🔴 Q23. How do you spot and fix classic OOP anti-patterns in code reviews?
 
 **Answer:**
 Strong senior engineers recognize OOP **code smells** early — before they turn into unmaintainable rewrites:
@@ -1751,7 +1320,7 @@ Strong senior engineers recognize OOP **code smells** early — before they turn
 
 ---
 
-### 🔴 Q34. How do you reconcile stateful OOP domain models with immutable UI state?
+### 🔴 Q24. How do you reconcile stateful OOP domain models with immutable UI state?
 
 **Answer:**
 Traditional OOP mutates encapsulated state in place (`cart.addItem(sku)`), whereas modern reactive UIs (React, Redux, Angular `OnPush` / Signals) rely on **immutable references** to detect changes cleanly. Trying to mutate a class instance directly inside UI state causes stale renders, broken memoization, and unserializable DevTools state.
@@ -1802,7 +1371,7 @@ class CartStore {
 
 ---
 
-### 🔴 Q35. How do OOP and Functional Programming (FP) compare, and how do you combine them?
+### 🔴 Q25. How do OOP and Functional Programming (FP) compare, and how do you combine them?
 
 **Answer:**
 **OOP** organizes code around **nouns** (encapsulated objects combining state and behavior) and excels at adding new **types** polymorphically; **FP** organizes code around **verbs** (pure functions transforming immutable data) and excels at adding new **operations** cleanly.
@@ -1826,7 +1395,7 @@ interface ProductSummary {
   label: string;
 }
 
-// FP: pure function that validates untrusted JSON (no unchecked `get<T>` cast; see Q37)
+// FP: pure function that validates untrusted JSON (no unchecked `get<T>` cast; see Q27)
 function toActiveProductSummaries(raw: unknown): ProductSummary[] {
   if (!Array.isArray(raw)) throw new Error("Expected a product array");
   return raw
@@ -1863,14 +1432,14 @@ export class SearchService {
 
 ---
 
-### 🔴 Q36. When are classes a bad choice in modern frontend applications?
+### 🔴 Q26. When are classes a bad choice in modern frontend applications?
 
 **Answer:**
 Classes are great for stateful services, custom errors, and domain entities, but forcing classes everywhere in frontend JavaScript/TypeScript creates real performance, ergonomics, and bundler problems:
 
 1. **Worse tree-shaking:** bundlers (esbuild, Rollup, webpack) remove unused *exports*, but they generally can't remove unused *methods* from a class that is used. A "utility class" with 30 static methods usually ships most or all of them even if you call one. Standalone exported functions tree-shake cleanly.
-2. **Serialization friction:** `JSON.stringify`, `structuredClone`, `postMessage` (Web Workers), SSR hydration, and Redux DevTools strip prototypes and `#private` fields, turning class instances back into plain objects (see Q37).
-3. **React & Signals ergonomics:** mutating a class instance in place keeps the same reference, so change detection that compares references misses it (see Q34 for the fix).
+2. **Serialization friction:** `JSON.stringify`, `structuredClone`, `postMessage` (Web Workers), SSR hydration, and Redux DevTools strip prototypes and `#private` fields, turning class instances back into plain objects (see Q27).
+3. **React & Signals ergonomics:** mutating a class instance in place keeps the same reference, so change detection that compares references misses it (see Q24 for the fix).
 4. **Unnecessary boilerplate for pure data/logic:** wrapping stateless helpers (`DateUtils`, `MathHelper`) in a class adds noise with zero encapsulation benefit.
 5. **TS erasable-syntax friction:** parameter properties (`constructor(private x: number)`) don't work with `--erasableSyntaxOnly` (see the note in Q2).
 
@@ -1880,7 +1449,7 @@ Classes are great for stateful services, custom errors, and domain entities, but
 
 ---
 
-### 🔴 Q37. Why does `res.json() as User` break class methods, and how do you hydrate DTOs safely?
+### 🔴 Q27. Why does `res.json() as User` break class methods, and how do you hydrate DTOs safely?
 
 **Answer:**
 A TypeScript type assertion (`as User`) is **completely erased at runtime** — `await res.json()` always returns a plain JavaScript object (`Object.prototype`), **never** a `User` instance. Calling any class method on it crashes at runtime with `TypeError: user.getFullName is not a function`!
@@ -1940,7 +1509,7 @@ user.getFullName(); // Works!
 
 ---
 
-### 🔴 Q38. How do you approach an Object-Oriented Design (OOD / LLD) interview question?
+### 🔴 Q28. How do you approach an Object-Oriented Design (OOD / LLD) interview question?
 
 **Answer:**
 Senior interviews often ask open-ended Low-Level Design prompts (*"Design a notification system"*, *"Design a plugin-based form validator"*, *"Design a rate-limited cache"*). Jumping straight into classes is the #1 mistake — follow a structured 5-step process:

@@ -30,13 +30,13 @@ Each topic contains:
 
 | Topic | Status | Questions |
 |---|---|---|
-| [HTML](HTML.md) | 🚧 In progress | 43 |
-| [CSS](CSS.md) | 🚧 In progress | 54 |
-| [JavaScript](JavaScript.md) | 🚧 In progress | 47 |
-| [JavaScript Coding Problems](JavaScript-Coding-Problems.md) | 🚧 In progress | 15 (Real-World) |
-| [TypeScript](TypeScript.md) | 🚧 In progress | 42 |
-| [TypeScript Coding Problems](TypeScript-Coding-Problems.md) | 🚧 In progress | 15 (Real-World) |
-| [OOP](OOP.md) | 🚧 In progress | 38 |
+| [HTML](HTML.md) | 🚧 In progress | 37 |
+| [CSS](CSS.md) | 🚧 In progress | 47 |
+| [JavaScript](JavaScript.md) | 🚧 In progress | 40 |
+| [JavaScript Coding Problems](JavaScript-Coding-Problems.md) | 🚧 In progress | 13 (Real-World) |
+| [TypeScript](TypeScript.md) | 🚧 In progress | 35 |
+| [TypeScript Coding Problems](TypeScript-Coding-Problems.md) | 🚧 In progress | 11 (Real-World) |
+| [OOP](OOP.md) | 🚧 In progress | 28 |
 
 ## How to Use
 
