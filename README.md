@@ -40,6 +40,7 @@ Each topic contains:
 | [SOLID Principles](SOLID.md) | 🚧 In progress | 22 |
 | [Angular](Angular.md) | 🚧 In progress | 46 |
 | [State Management](State-Management.md) | 🚧 In progress | 26 |
+| [Performance Optimization](Performance-Optimization.md) | 🚧 In progress | 24 |
 
 ## How to Use
 
