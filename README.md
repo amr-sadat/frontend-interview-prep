@@ -41,6 +41,7 @@ Each topic contains:
 | [Angular](Angular.md) | 🚧 In progress | 46 |
 | [State Management](State-Management.md) | 🚧 In progress | 26 |
 | [Performance Optimization](Performance-Optimization.md) | 🚧 In progress | 24 |
+| [Frontend Architecture](Frontend-Architecture.md) | 🚧 In progress | 26 |
 
 ## How to Use
 
