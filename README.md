@@ -1,6 +1,6 @@
 # 🚀 Frontend Interview Prep
 
-A comprehensive collection of frontend interview questions, answers, explanations, and practical examples — from junior to tech lead level.
+Frontend interview questions, clear answers, and practical examples — from junior to tech lead level.
 
 ## Difficulty Levels
 
@@ -14,7 +14,7 @@ Each question is tagged with a difficulty level to help you pace your preparatio
 
 ## Goal
 
-To create a structured frontend interview preparation resource from junior to tech lead level.
+Build a practical, well-organized frontend interview prep guide that scales from junior to tech lead level.
 
 ## Structure
 
@@ -58,4 +58,4 @@ Contributions are welcome! To add a question:
 
 ## Progress
 
-🚧 Work in progress — new topics are being added continuously.
+🚧 Work in progress — adding new topics and questions regularly.

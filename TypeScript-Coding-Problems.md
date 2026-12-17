@@ -371,7 +371,7 @@ const validated = CheckoutSchema.parse({ email: "ada@example.com", items: [{ sku
 
 **Why it's tricky & edge cases:**
 - **Making optional fields truly `?`:** a naive mapped type `{ [K in keyof Shape]: Infer<Shape[K]> }` generates `{ couponCode: string | undefined }`, which still forces callers to pass the key! Separating `OptionalKeysOf` produces `{ couponCode?: string | undefined }`.
-- **Actionable error paths:** threading `path` (`value.items[0].qty`) makes runtime validation errors immediately debuggable in production logs.
+- **Actionable error paths:** threading `path` (`value.items[0].qty`) makes runtime validation errors easy to debug right from production logs.
 
 ---
 
@@ -474,7 +474,7 @@ form.patch({ shipping: { city: "Cairo" } }); // ✅ DeepPartial
 ```
 
 **Why it's tricky & edge cases:**
-- **Supporting `interface`s & optional parents:** constraining `T extends object` (excluding `NonPlainObj`) works for both `interface` and `type` models, `PathValue` preserves `| undefined` whenever an intermediate parent is optional, and `patch()` initializes nullish nested targets instead of crashing.
+- **Supporting `interface`s & optional parents:** constraining `T extends object` (excluding `NonPlainObj`) works for both `interface` and `type` models, `PathValue` keeps `| undefined` whenever an intermediate parent is optional, and `patch()` creates missing nested objects instead of crashing.
 - **Depth cap (`PrevDepth`) & skipping `Date`/arrays:** stops TypeScript from hitting `TS2589: excessively deep` and prevents `"createdAt.toISOString"` from leaking into valid form field names.
 
 ---
@@ -592,7 +592,7 @@ function checkoutReducer(state: CheckoutState, action: CheckoutAction): Checkout
 
 **Why it's tricky & edge cases:**
 - **Guarded transitions stop double-charges:** if the user clicks "Pay" twice while `state.step === "submitting"`, `SUBMIT_PAYMENT` safely ignores the duplicate click because it only transitions out of `step === "payment"`.
-- **No nullable baggage:** inside `step === "confirmed"`, `orderId` is guaranteed `string` (never `string | undefined`), eliminating defensive `if (!state.orderId)` checks across UI components.
+- **No nullable baggage:** inside `step === "confirmed"`, `orderId` is guaranteed `string` (never `string | undefined`), so you don't need defensive `if (!state.orderId)` checks across your UI components.
 
 ---
 
@@ -713,7 +713,7 @@ analytics.track("session_heartbeat"); // ✅
 
 ### 🔴 P11. Type-safe fluent plugin and middleware composer
 
-**Problem:** Build a fluent server/frontend SDK builder (`.use(authPlugin).use(loggerPlugin).run(ctx => ...)`) where each `.use()` call merges the plugin's contributed properties into `ctx`, catches duplicate key collisions at compile time, and gives `.run()` full autocomplete.
+**Problem:** Build a fluent server/frontend SDK builder (`.use(authPlugin).use(loggerPlugin).run(ctx => ...)`) where each `.use()` call merges the plugin's new properties into `ctx`, catches duplicate key collisions at compile time, and gives `.run()` full autocomplete.
 
 **Answer:**
 ```typescript
@@ -759,5 +759,5 @@ const response = new AppPipeline()
 ```
 
 **Why it's tricky & edge cases:**
-- **Keeping `Added` inferable in `.use()`:** wrapping `Added` inside a conditional type on the `plugin` parameter itself (`Plugin<Ctx, NoKeyCollision<Ctx, Added>>`) breaks generic inference. Keeping `plugin: Plugin<Ctx, Added>` clean lets TS infer `Added` and contextually type `ctx`, while the trailing `..._check: CollisionCheck<Ctx, Added>` rest tuple enforces no key collisions.
+- **Keeping `Added` inferable in `.use()`:** wrapping `Added` inside a conditional type on the `plugin` parameter itself (`Plugin<Ctx, NoKeyCollision<Ctx, Added>>`) breaks generic inference. Keeping `plugin: Plugin<Ctx, Added>` clean lets TS infer `Added` and type `ctx` from context, while the trailing `..._check: CollisionCheck<Ctx, Added>` rest tuple blocks key collisions.
 - **Context flows step-by-step:** plugin #2 receives `ctx` already typed with plugin #1's `user`, and `.run()` receives the merged `Prettify<Ctx & Added>` of all plugins.
