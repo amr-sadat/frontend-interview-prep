@@ -75,7 +75,7 @@ Each CSS sizing unit measures against a different reference point — fixed pixe
 **Watch out for:**
 - **`em` compounding:** Nesting `.list { font-size: 1.2em }` three levels deep multiplies to `1.2³ = 1.728×` the base size. Use `rem` for `font-size`, and save `em` for local component spacing.
 - **`px` vs accessibility settings:** Contrary to a common myth, `px` *does* scale with full-page zoom (`Ctrl`/`Cmd` + `+`). What it ignores is the user's **browser default font-size setting** (e.g. raising the default from `16px` to `24px`) and text-only zoom. Using `rem` respects that automatically.
-- **`vmin` / `vmax`:** Resolve to 1% of the smaller or larger viewport side — handy for orientation-independent shapes:
+- **`vmin` / `vmax`:** Equal 1% of the smaller or larger viewport side — handy for orientation-independent shapes:
 
 ```css
 .responsive-square { width: 50vmin; height: 50vmin; }
@@ -137,7 +137,7 @@ When two rules tie on cascade origin and `@layer` (see Q8, Q39), the browser pic
 ```
 
 **Watch out for:**
-- **Columns never carry over:** One ID `(1,0,0)` beats *any* number of classes — even `(0,50,0)`. That's why styling with IDs is discouraged; they're painful to override without another ID or `!important`.
+- **Columns never carry over:** One ID `(1,0,0)` beats *any* number of classes — even `(0,50,0)`. That's why you shouldn't style with IDs — they're painful to override without another ID or `!important`.
 - **Zero-specificity selectors:** `*`, combinators (`>`, `+`, `~`, space), and `:where(...)` add `(0,0,0)`. By contrast, `:is()`, `:not()`, and `:has()` take the specificity of their **most specific argument** (see Q29).
 - **Pseudo-class vs pseudo-element:** `:hover` is a pseudo-class → column **B** `(0,1,0)`. `::before` is a pseudo-element → column **C** `(0,0,1)`.
 - **Tiebreakers:** If specificity ties, **source order** wins (later rule wins). `!important` lives at the cascade origin/layer level, not inside specificity (see Q39).
@@ -182,7 +182,7 @@ When two rules tie on cascade origin and `@layer` (see Q8, Q39), the browser pic
 
 | | Flexbox | CSS Grid |
 |---|---|---|
-| Dimension | **1D** — one axis at a time (row **or** column) | **2D** — rows **and** columns simultaneously |
+| Dimension | **1D** — one axis at a time (row **or** column) | **2D** — rows **and** columns at the same time |
 | Mental model | **Content-first** — items size from their content and flex to fit | **Layout-first** — define tracks/areas, then place content inside |
 | Wrapping | Wrapped lines are independent; columns don't line up across rows | Strict 2D track alignment across rows and columns (plus `subgrid`, Q31) |
 | Best for | Navbars, button groups, toolbars, media objects | Page shells, dashboards, card grids, overlapping layers |
@@ -251,7 +251,7 @@ All three hide an element visually, but they behave very differently for layout 
 | `display: none` | **No** | Layout + Paint + Composite | **No** | **No** | No |
 | `visibility: hidden` | **Yes** | **Paint** + Composite (no reflow) | **No** | **No** | **Yes** (`visibility: visible`) |
 | `opacity: 0` | **Yes** | **Composite** only | **Yes** | **Yes** (unless `pointer-events: none` / `inert`) | No (children stay `0`) |
-| `.sr-only` | No visual space (1×1px clipped) | Paint | **Yes** (purpose-built for SR) | Yes (e.g. skip links) | — |
+| `.sr-only` | No visual space (1×1px clipped) | Paint | **Yes** (built for screen readers) | Yes (e.g. skip links) | — |
 
 ```css
 /* Standard accessible visually-hidden utility (keeps text for screen readers) */
@@ -281,7 +281,7 @@ The **cascade** is the full tie-breaking pipeline the browser runs when multiple
 
 **Cascade priority (highest to lowest):**
 1. **Origin & Importance** — Active CSS transitions > User-Agent `!important` > User `!important` > Author `!important` > CSS `@keyframes` animations > Author normal > User normal > User-Agent normal.
-2. **Context (Element-attached inline `style=""`)** — Within the same origin/importance, inline `style=""` declarations are evaluated *before* `@layer` and selector specificity, so normal inline styles beat all normal author stylesheets (layered or unlayered), and `!important` inline styles beat all `!important` author stylesheets.
+2. **Context (Element-attached inline `style=""`)** — Within the same origin and importance, the browser checks inline `style=""` *before* `@layer` and specificity. Normal inline styles beat all normal author stylesheets (layered or unlayered), and `!important` inline styles beat all `!important` author stylesheets.
 3. **Cascade Layers (`@layer`)** —
    - For **normal** author rules: **unlayered CSS** beats all layered CSS, and later layers beat earlier layers.
    - For **`!important`** author rules: the order **flips** — earlier layers beat later layers, and all layered `!important` beats unlayered `!important` (see Q39).
@@ -312,7 +312,7 @@ They control whether an element starts on a new line and whether it respects `wi
 .block        { display: block; }        /* e.g., <div>, <p>, <section>, <h1> */
 ```
 
-**Watch out for:** `<img>` is `display: inline` by default, *not* `inline-block`. It respects `width`, `height`, and vertical margins only because it's a **replaced element** (external content with intrinsic dimensions).
+**Watch out for:** `<img>` is `display: inline` by default, *not* `inline-block`. It respects `width`, `height`, and vertical margins only because it's a **replaced element** (external content with built-in dimensions).
 
 ---
 
@@ -336,7 +336,7 @@ dialog::backdrop { background: rgb(0 0 0 / 50%); }
 
 **Good to know:**
 - **Specificity:** Pseudo-classes count in the **class** column `(0,1,0)`; pseudo-elements count in the **element** column `(0,0,1)`.
-- **Accessibility:** Text put in `::before`/`::after` via `content: "..."` isn't in the DOM and is announced inconsistently by screen readers. Don't put essential text there — and for decorative symbols, add empty CSS alt text (`content: "★" / ""`) so screen readers skip it.
+- **Accessibility:** Text put in `::before`/`::after` via `content: "..."` isn't in the DOM, and screen readers announce it inconsistently. Don't put essential text there — and for decorative symbols, add empty CSS alt text (`content: "★" / ""`) so screen readers skip it.
 
 ---
 
@@ -582,7 +582,7 @@ A **stacking context** is a sealed painting group — `z-index` only compares el
 **Answer:**
 These five CSS-wide keywords work on *any* property to reset it or roll it back to an earlier point in the cascade.
 
-| Keyword | Resolves to | When to use |
+| Keyword | What it sets | When to use |
 |---|---|---|
 | `inherit` | Parent's computed value (even for non-inherited properties like `border`) | Make `<button>`/`<input>` inherit `font` or `color` |
 | `initial` | The **CSS spec's** initial value (*not* the browser default — e.g. `display: initial` turns a `<div>` into `inline`!) | Rarely what you want — common trap |
@@ -629,7 +629,7 @@ CSS custom properties (`--name: value`) are live, runtime variables that follow 
 - **Inherited by default:** Setting `--accent: green` on `.card` cascades to descendants (unless registered with `inherits: false` via `@property`).
 - **Nested & comma fallbacks:** `var(--a, var(--b, black))` works, and commas after the first belong to the fallback (`var(--font, Inter, sans-serif)`).
 - **Invalid at computed-value time (IACVT):** If `--size: 20px` is used in `color: var(--size)`, the browser already threw away earlier `color` fallbacks at parse time, so `color` falls back to `unset` (inherited/initial) — *not* the previous `color` rule.
-- **Animating variables with `@property` (Baseline):** Untyped custom properties snap between values because CSS sees them as raw text tokens. Registering a type unlocks smooth interpolation (like rotating a gradient):
+- **Animating variables with `@property` (Baseline):** Untyped custom properties snap between values because CSS sees them as raw text tokens. Registering a type lets the browser animate between values smoothly (like rotating a gradient):
 
 ```css
 @property --angle {
@@ -652,13 +652,13 @@ CSS custom properties (`--name: value`) are live, runtime variables that follow 
 ### 🟡 Q22. How do BEM, Tailwind, and modern native CSS compare?
 
 **Answer:**
-All three exist to stop global class collisions and specificity wars — BEM uses naming discipline, Tailwind uses atomic utility classes, and modern native CSS uses built-in scoping and layers.
+All three exist to stop global class collisions and specificity wars — BEM uses naming conventions, Tailwind uses atomic utility classes, and modern native CSS uses built-in scoping and layers.
 
 | Approach | How it works | Strength | Trade-off |
 |---|---|---|---|
-| **BEM** | Flat single-class naming (`.block`, `.block__element`, `.block--modifier`) keeping specificity at `(0,1,0)` | Clean HTML/CSS separation; readable semantic names | Relies on team discipline; CSS grows with every component |
+| **BEM** | Flat single-class naming (`.block`, `.block__element`, `.block--modifier`) keeping specificity at `(0,1,0)` | Clean HTML/CSS separation; readable semantic names | Relies on team consistency; CSS grows with every component |
 | **Utility-first (Tailwind)** | Composes single-purpose classes directly in markup (`flex items-center gap-3 p-4 rounded-lg`) | Fast iteration, tiny tree-shaken CSS, built-in design scale | Verbose markup; relies on framework components for reuse |
-| **Modern native CSS (`@layer`, `@scope`, CSS Modules)** | Uses platform/bundler cascade layers and scoping so plain class names don't clash | Enforced scoping & cascade control built in | Less standardized than Tailwind's utility vocabulary |
+| **Modern native CSS (`@layer`, `@scope`, CSS Modules)** | Uses platform/bundler cascade layers and scoping so plain class names don't clash | Built-in scoping and cascade control | Less standardized than Tailwind's utility vocabulary |
 
 **Watch out for (BEM rule):** Elements never mirror DOM nesting — always write `.card__title`, never `.card__body__title`, even when the title sits inside `.card__body`:
 
@@ -675,17 +675,17 @@ All three exist to stop global class collisions and specificity wars — BEM use
 ### 🟡 Q23. How do CSS transitions, `@keyframes`, and JS animations compare?
 
 **Answer:**
-CSS transitions/keyframes and the Web Animations API (`el.animate()`) can run off the main thread on the **compositor thread** for buttery smoothness, while JS `requestAnimationFrame` animations run on the **main thread** in exchange for full imperative control.
+CSS transitions/keyframes and the Web Animations API (`el.animate()`) can run off the main thread on the **compositor thread** for buttery smoothness, while JS `requestAnimationFrame` animations run on the **main thread** in exchange for full JS control.
 
 | | CSS Transitions / `@keyframes` | JS (`requestAnimationFrame`, GSAP) | Web Animations API (`el.animate()`) |
 |---|---|---|---|
 | Thread | **Compositor thread** for `transform` and `opacity` (`clip-path`/`filter` acceleration is browser- and condition-dependent) | **Main thread** per frame (can jank under heavy JS) | **Compositor thread** for compositor-friendly properties |
-| Control | Declarative; limited mid-flight control | Full imperative control (springs, physics, dynamic targets, scrubbing) | Native imperative control (`play`, `pause`, `reverse`, `playbackRate`, `finished` Promise) |
+| Control | Declarative; limited mid-flight control | Full JS control (springs, physics, dynamic targets, scrubbing) | Native JS control (`play`, `pause`, `reverse`, `playbackRate`, `finished` Promise) |
 | Best for | Hover/focus states, UI transitions, scroll-driven animations (Q41) | Complex timelines, physics, canvas/SVG morphing | Dynamic JS-triggered UI motion with zero library weight |
 
 **Transitions vs `@keyframes`:**
 - **Transitions** animate a 2-state change (`start → end`) triggered by `:hover`, `:focus`, or a class toggle — and reverse cleanly if interrupted mid-way.
-- **`@keyframes`** run multi-step choreography (`0%`, `50%`, `100%`), loops (`infinite`, `alternate`), auto-playing motion without a state trigger, or scroll-driven timelines (Q41).
+- **`@keyframes`** run multi-step sequences (`0%`, `50%`, `100%`), loops (`infinite`, `alternate`), auto-playing motion without a state trigger, or scroll-driven timelines (Q41).
 
 ```css
 /* Transition: smooth 2-state interaction */
@@ -742,7 +742,7 @@ Media queries apply CSS conditionally based on viewport size, device capabilitie
 **Answer:**
 Together they let you build responsive multi-column grids with **zero media queries** — `fr` divides leftover space, `minmax()` sets track floor/ceiling bounds, and `auto-fit`/`auto-fill` decide how many columns fit.
 
-- **`fr` (fraction):** Splits **remaining free space** after fixed tracks and gaps are allocated. (`1fr` is actually `minmax(auto, 1fr)` — use `minmax(0, 1fr)` so long content can't blow out a column.)
+- **`fr` (fraction):** Splits **remaining free space** after fixed tracks and gaps take their share. (`1fr` is actually `minmax(auto, 1fr)` — use `minmax(0, 1fr)` so long content can't blow out a column.)
 - **`minmax(min, max)`:** Clamps a track between a minimum and maximum size.
 - **`auto-fit` vs `auto-fill`** (inside `repeat()`): Only differ when there are **fewer items than columns that could fit**:
   - **`auto-fill`** keeps empty implicit tracks open, so items stay at their track width instead of stretching.
@@ -963,7 +963,7 @@ A regular nested grid creates its own isolated tracks, whereas **subgrid** (`gri
 ```
 
 **Watch out for:**
-- A container **cannot query itself** — `@container` rules only style its *descendants*.
+- A container **can't query itself** — `@container` rules only style its *descendants*.
 - Prefer `container-type: inline-size` over `size`, because `size` applies full size containment and collapses the container's height to `0` unless you give it an explicit height.
 
 ---
@@ -1159,13 +1159,13 @@ CSS containment tells the browser that an element's subtree is independent from 
 **`contain` values:**
 - `layout` — Internal layout changes can't affect outside elements (and vice versa).
 - `paint` — Descendants can't paint outside the box (clips them and creates a stacking context).
-- `size` / `inline-size` — Box size is computed without laying out children (`inline-size` powers container queries, Q32).
+- `size` / `inline-size` — Computes the box size without laying out children (`inline-size` powers container queries, Q32).
 - `style` — CSS counters and quotes stay scoped inside the subtree.
 - `content` — Shorthand for **`layout style paint`** (safe when height depends on content).
 - `strict` — Shorthand for **`size layout style paint`** (needs explicit dimensions).
 
 **`content-visibility: auto` (biggest real-world win):**
-Works like `loading="lazy"` for arbitrary DOM subtrees — skips Layout and Paint while offscreen:
+Works like `loading="lazy"` for any DOM subtree — skips Layout and Paint while offscreen:
 
 ```css
 .article-section {
@@ -1210,7 +1210,7 @@ Works like `loading="lazy"` for arbitrary DOM subtrees — skips Layout and Pain
 
 **2 rules interviewers always ask about:**
 - **Normal unlayered CSS beats ALL `@layer` rules:** Wrapping a reset or vendor library in `@layer` guarantees your normal unlayered app CSS overrides it cleanly — and makes migrating legacy apps to `@layer` safe.
-- **`!important` reverses layer order:** An `!important` in an *earlier* layer (like `reset` or `base`) beats `!important` in a *later* layer and beats unlayered `!important`, letting foundational/accessibility rules enforce hard invariants.
+- **`!important` reverses layer order:** An `!important` in an *earlier* layer (like `reset` or `base`) beats `!important` in a *later* layer and beats unlayered `!important`, letting base or accessibility rules win no matter what.
 
 ---
 
@@ -1417,7 +1417,7 @@ if (document.startViewTransition) {
 - **Donut scope (`to (<limit>)`):** Solves nested-component style leaks (like a `.dark-card` containing a `.light-card`) without BEM prefixes or Shadow DOM overhead.
 - **Scope proximity in the cascade (see Q8):** When two `@scope` rules tie on specificity, the one whose **scoping root is closer** to the element in the DOM wins — regardless of stylesheet order.
 
-**Good to know:** You can also drop `<style>@scope { p { color: red; } }</style>` directly inside an element (prelude-less `@scope`) to auto-scope styles to that parent without even adding a class name. *(Check MDN Baseline status and adopt with progressive enhancement or `@supports` where needed.)*
+**Good to know:** You can also drop `<style>@scope { p { color: red; } }</style>` directly inside an element (prelude-less `@scope`) to auto-scope styles to that parent without even adding a class name. *(Check MDN Baseline status and use progressive enhancement or `@supports` where needed.)*
 
 ---
 
@@ -1433,13 +1433,13 @@ Structure tokens in three layers (primitive → semantic → component), expose 
 - Components only read **semantic/component tokens**, so switching themes just remaps semantic tokens on `:root` or `[data-theme="dark"]`.
 
 **2. Single source of truth + Style Dictionary:**
-Store tokens in JSON (W3C Design Tokens format) and compile with **Style Dictionary** into CSS custom properties (`:root`), TypeScript types, and iOS/Android outputs. Keep web consumption in **CSS custom properties** (not only TS constants) so themes switch at runtime without rebuilding.
+Store tokens in JSON (W3C Design Tokens format) and compile with **Style Dictionary** into CSS custom properties (`:root`), TypeScript types, and iOS/Android outputs. Expose tokens to web apps as **CSS custom properties** (not just TS constants) so themes switch at runtime without a rebuild.
 
 **3. Stopping SSR / hydration theme flash (FOUC):**
 Framework bootstrap and hydration run *after* first paint, so setting `data-theme` inside a root component flashes the wrong theme. Instead, put a tiny synchronous script in `<head>` to set `data-theme` before paint, then sync app state afterward:
 
 ```html
-<!-- index.html <head>: executes before first paint -->
+<!-- index.html <head>: runs before first paint -->
 <script>
   (() => {
     let saved = null;
@@ -1475,7 +1475,7 @@ Framework bootstrap and hydration run *after* first paint, so setting `data-them
 ```
 
 **Good to know:**
-- **CSP caveat:** Inline `onload="..."` handlers on `<link rel="preload">` are blocked by strict Content Security Policies (no `'unsafe-inline'`); under strict CSP, load non-critical stylesheets via a nonced/hashed script or rely on normal `<link rel="stylesheet">` with HTTP/2+ prioritization.
+- **CSP caveat:** Strict Content Security Policies (no `'unsafe-inline'`) block inline `onload="..."` handlers on `<link rel="preload">`. Under a strict CSP, load non-critical stylesheets with a nonced/hashed script or just use normal `<link rel="stylesheet">` with HTTP/2+ prioritization.
 - **Tooling:** `beasties` (the maintained fork of `critters`, used by Angular's `inlineCritical` build optimizer) or `critical` automate extraction at build/SSR time.
 - **Trade-offs:** Adds build complexity and repeats a small chunk of uncached CSS in every HTML response. High value for SSR landing pages, marketing sites, and e-commerce chasing LCP; often overkill for cached SPAs with small stylesheets.
 
@@ -1489,7 +1489,7 @@ All three stop global CSS collisions in component apps, but they do it at comple
 | Approach | How scoping works | Runtime cost | Theming / Escape hatches |
 |---|---|---|---|
 | **CSS Modules** (`*.module.css`) | **Build-time** bundler (Vite/webpack) hashes class names (`button_a3f8x`) and exports a JS map | **Zero** (plain CSS file) | `:global()`, CSS custom properties |
-| **CSS-in-JS** (styled-components, Emotion vs zero-runtime Panda CSS / vanilla-extract) | Authored in JS/TS; runtime libs inject `<style>` dynamically, while zero-runtime libs extract static CSS at build time | High for runtime libs (style recalc + hydration overhead); **Zero** for build-time libs | JS props/theme context or CSS custom properties |
+| **CSS-in-JS** (styled-components, Emotion vs zero-runtime Panda CSS / vanilla-extract) | Written in JS/TS; runtime libs inject `<style>` at runtime, while zero-runtime libs extract static CSS at build time | High for runtime libs (style recalc + hydration overhead); **Zero** for build-time libs | JS props/theme context or CSS custom properties |
 | **Shadow DOM** (Web Components, Angular `ViewEncapsulation.ShadowDom`) | **Native browser** isolated DOM + style subtree — styles don't leak in or out | Native engine scoping | Inherited properties (`color`, `font`), CSS custom properties, and `::part()` |
 
 ```js

@@ -63,7 +63,7 @@ TypeScript is a statically typed superset of JavaScript that checks your code be
 - **Compile-time safety:** catches typos, missing properties, null/undefined crashes, and wrong function arguments while you write code or run CI.
 - **Type erasure (zero runtime overhead):** interfaces, type aliases, and type annotations completely disappear in the emitted JavaScript. Browsers never see TypeScript types.
 - **Better tooling & refactoring:** editors get accurate autocomplete, jump-to-definition, and safe symbol renames across large codebases.
-- **Important mental model:** because types are erased at runtime, TypeScript **cannot** validate external data (API responses, `JSON.parse`, `localStorage`, URL params) on its own — you still need runtime checks at system boundaries (see Q25).
+- **Important mental model:** because types are erased at runtime, TypeScript **can't** validate external data (API responses, `JSON.parse`, `localStorage`, URL params) on its own — you still need runtime checks at system boundaries (see Q25).
 - **Exceptions that DO emit runtime JS:** `enum`, `namespace` with values, and class parameter properties (`constructor(public x: number)`) generate actual JS code. Modern TypeScript encourages **erasable syntax** (see Q7 and Q35) so tools like Node.js can run `.ts` files by simply stripping types.
 
 ---
@@ -111,7 +111,7 @@ TypeScript automatically figures out most types from your values (**type inferen
 
 - **Let TypeScript infer:** local `const`/`let` variables initialized right away, loop variables, and callback parameters whose types come from context (**contextual typing**, e.g. `arr.map((item) => item.id)`).
 - **Annotate explicitly:**
-  - **Function parameters** (TypeScript cannot guess these without contextual typing).
+  - **Function parameters** (TypeScript can't guess these without contextual typing).
   - **Public/exported function return types** — prevents accidental API breaks and speeds up the compiler (see Q33).
   - **Empty collections or uninitialized variables** — `const ids: string[] = [];` (otherwise inferred as `any[]` or `never[]`).
   - **Complex state or object literals** where you want excess property checks (see Q20).
@@ -176,7 +176,7 @@ const r1: Record<string, unknown> = uType; // ✅ works
 // const r2: Record<string, unknown> = uInterface; // ❌ Error: interface might be merged later
 ```
 
-- **Conflict behavior:** if two extended interfaces define the same property with incompatible types, TypeScript immediately errors. Intersecting two `type`s with `&` silently narrows the conflicting property to `never`.
+- **Conflict behavior:** if two extended interfaces define the same property with conflicting types, TypeScript throws an error right away. Intersecting two `type`s with `&` silently narrows the conflicting property to `never`.
 - **Rule of thumb:** pick one consistent team style — many teams use `interface` for object/class contracts (faster compiler caching for big hierarchies, cleaner error messages) and `type` for unions, tuples, and utility/computed types.
 - **OOP contracts & access modifiers:** for `interface` vs `abstract class` and class visibility modifiers (`public`, `private`, `protected`, `#private`), see [OOP.md](OOP.md).
 
@@ -249,7 +249,7 @@ const cfg: Config = { apiUrl: "https://api.example.com", retries: [1, 2, 4] };
 ```
 
 - **Watch out for tuple `.push()`:** plain mutable tuples `[number, number]` still technically allow `.push()` in TypeScript for historical reasons. Marking them `readonly [number, number]` prevents mutation completely.
-- **`readonly` is shallow and compile-time only:** just like `const`, it does not freeze nested objects at runtime — use `Object.freeze()` if you need runtime immutability, or `DeepReadonly<T>` (see Q28) for deep compile-time checks.
+- **`readonly` is shallow and compile-time only:** just like `const`, it doesn't freeze nested objects at runtime — use `Object.freeze()` if you need runtime immutability, or `DeepReadonly<T>` (see Q28) for deep compile-time checks.
 
 ---
 
@@ -332,7 +332,7 @@ const many = parseDate([1700000000000, "2026-01-01"]); // Date[]
 ### 🟢 Q9. What are type assertions (`as`, `!`), and why can they be dangerous?
 
 **Answer:**
-A **type assertion** (`value as Type`) tells the compiler "trust me, treat this value as `Type`," and the **non-null assertion (`value!`)** strips `null` and `undefined` — neither performs any runtime check or conversion, so if you are wrong, your app crashes at runtime.
+A **type assertion** (`value as Type`) tells the compiler "trust me, treat this value as `Type`," and the **non-null assertion (`value!`)** strips `null` and `undefined` — neither does any runtime check or conversion, so if you're wrong, your app crashes at runtime.
 
 ```typescript
 // Common safe-ish use: DOM elements you know exist
@@ -351,7 +351,7 @@ function getFirstTitle(items: { title: string }[]): string {
 const raw = "123" as unknown as number; // Still a string at runtime!
 ```
 
-- **How TypeScript restricts `as`:** you can only assert between overlapping types (one must be assignable to the other); `as unknown as Target` bypasses that safeguard and should almost never appear outside tests.
+- **How TypeScript restricts `as`:** you can only assert between overlapping types (one must be assignable to the other); `as unknown as Target` bypasses that safeguard and you should almost never use it outside tests.
 - **Better alternatives:** use **type narrowing** (`if (el instanceof HTMLInputElement)`), **runtime validation** (Zod/Valibot for API payloads), or **`satisfies`** (see Q10) instead of reaching for `as` or `!`.
 
 ---
@@ -403,14 +403,14 @@ const ROUTES = {
 ### 🟢 Q11. What does `"strict": true` enable, and what stricter flags live outside it?
 
 **Answer:**
-`"strict": true` in `tsconfig.json` turns on TypeScript's core family of safety checks (and became the default in TypeScript 6.0), catching the majority of `null`, `any`, and `this` bugs — while a few even stricter opt-in flags live outside it.
+`"strict": true` in `tsconfig.json` turns on TypeScript's core family of safety checks (and became the default in TypeScript 6.0), catching most `null`, `any`, and `this` bugs — while a few even stricter opt-in flags live outside it.
 
 #### Enabled automatically by `"strict": true`
 - **`strictNullChecks`** — `null` and `undefined` are distinct types, not silently assignable to every type (the single most impactful flag).
-- **`noImplicitAny`** — errors whenever TypeScript cannot infer a type and would otherwise silently fall back to `any`.
+- **`noImplicitAny`** — errors whenever TypeScript can't infer a type and would otherwise silently fall back to `any`.
 - **`strictFunctionTypes`** — checks function parameters contravariantly instead of bivariantly (catches unsafe callback bugs; see Q29).
 - **`strictBindCallApply`** — type-checks the arguments passed to `.bind()`, `.call()`, and `.apply()`.
-- **`strictPropertyInitialization`** — ensures class properties are initialized in the constructor or at declaration (requires `strictNullChecks`).
+- **`strictPropertyInitialization`** — makes sure class properties are initialized in the constructor or when declared (requires `strictNullChecks`).
 - **`noImplicitThis`** — errors when `this` has an implicit `any` type.
 - **`useUnknownInCatchVariables`** — types `catch (err)` as `unknown` instead of `any` (TS 4.4+).
 - **`alwaysStrict`** — parses files in JS strict mode and emits `"use strict"`.
@@ -442,7 +442,7 @@ const ROUTES = {
 
 #### Built-in type guards
 - **`typeof x === "string"`** — narrows primitives (`string`, `number`, `boolean`, `bigint`, `symbol`, `undefined`, `function`).
-- **`x instanceof Date`** — narrows class instances via prototype chain.
+- **`x instanceof Date`** — narrows class instances using their prototype chain.
 - **`"role" in user`** — narrows union members by checking if a property exists.
 - **Equality & truthiness checks** — `if (x !== null)`, `if (x)`, `Array.isArray(x)`.
 - **Discriminant checks** — `if (state.status === "success")` (see Q19).
@@ -512,7 +512,7 @@ interface ApiResponse<TData = unknown, TError = string> {
 }
 ```
 
-- **Why `extends` is a constraint, not inheritance:** `<T extends { id: string }>` simply means "any type `T` that at least has an `id: string` property."
+- **Why `extends` is a constraint, not inheritance:** `<T extends { id: string }>` just means "any type `T` that at least has an `id: string` property."
 - **Real-world examples:** `Promise<T>`, `Array<T>`, `HttpClient.get<User[]>()`, `Signal<T>`, `useState<User | null>(null)`.
 - **Bonus:** TypeScript 5.0+ also supports **`<const T>`** type parameters to preserve literal types without forcing callers to write `as const` (see Q30).
 
@@ -687,7 +687,7 @@ type UserRouteParam = RouteParams<"/users/:userId/posts/:postId">;
 ### 🟡 Q18. What are conditional types, and how do distributive conditional types work?
 
 **Answer:**
-A **conditional type** is an `if/else` ternary for types (`T extends U ? X : Y`), and when `T` is a naked generic parameter holding a union, TypeScript **distributes** the check across every union member individually.
+A **conditional type** is an `if/else` ternary for types (`T extends U ? X : Y`), and when `T` is an unwrapped (naked) generic parameter holding a union, TypeScript **distributes** the check across each union member one by one.
 
 ```typescript
 // Basic conditional type
@@ -776,7 +776,7 @@ TypeScript uses **structural typing** ("duck typing"), meaning two types are com
 
 - **Nominal typing (Java, C#):** compatibility depends on explicit declarations (`class A extends B` or `implements`). Two classes with identical fields are incompatible.
 - **Structural typing (TypeScript):** if `A` has at least all the properties `B` requires, `A` is assignable to `B`, even with completely different names.
-- **Excess property checking (the #1 follow-up):** passing a **fresh object literal** with an extra field fails, whereas storing it in a variable first succeeds because TypeScript treats the variable as a structural subtype!
+- **Excess property checking (the #1 follow-up):** passing a **fresh object literal** with an extra field fails, while storing it in a variable first works because TypeScript treats the variable as a structural subtype!
 
 ```typescript
 interface Point2D {
@@ -884,7 +884,7 @@ function logEntries(obj: Record<string, unknown>): void {
 }
 ```
 
-- **Modern tip:** in TS 4.8+, `{}` is occasionally used intentionally inside generic intersections like `T & {}` to mean `NonNullable<T>` — outside that idiom, avoid `{}` and `Object` as parameter types!
+- **Modern tip:** in TS 4.8+, you'll sometimes see `T & {}` used on purpose to mean `NonNullable<T>` — outside that trick, avoid `{}` and `Object` as parameter types!
 
 ---
 
@@ -896,7 +896,7 @@ function logEntries(obj: Record<string, unknown>): void {
 - **`declare` keyword:** tells TypeScript "this value, variable, or module exists at runtime — don't emit code for it, just check types against it."
 - **`@types/*` (DefinitelyTyped):** community-maintained `.d.ts` packages for JS libraries that don't ship their own types (e.g., `npm i -D @types/lodash`). Modern packages increasingly ship their own `.d.ts` files via `package.json` `"types"` / `"exports"`.
 - **Generating your own `.d.ts`:** set `"declaration": true` (and `"declarationMap": true` for Go-to-Definition) in `tsconfig.json` when publishing a library.
-- **Module augmentation:** leverages interface declaration merging (`declare module "..."`) to add custom properties (like `req.currentUser` in Express, custom MUI theme tokens, or custom router meta fields) to existing exported interfaces or namespaces. (Note: you cannot augment `type` aliases or incompatibly change existing property types.)
+- **Module augmentation:** uses interface declaration merging (`declare module "..."`) to add custom properties (like `req.currentUser` in Express, custom MUI theme tokens, or custom router meta fields) to existing exported interfaces or namespaces. (You can't augment `type` aliases or change existing property types to incompatible ones.)
 
 ```typescript
 // env.d.ts — typing globals, bundler asset imports, and augmenting third-party modules
@@ -1028,7 +1028,7 @@ async function login(email: string, password: string): Promise<Result<{ token: s
 }
 ```
 
-- **Why `Promise<T>` doesn't have a rejection generic (`Promise<T, E>`):** any runtime bug inside an `async` function (like `TypeError` or network failure) can reject a Promise with arbitrary errors, so TypeScript intentionally avoids checked exceptions. When callers *must* handle known error cases, return a typed **`Result<T, E>`** discriminated union instead of throwing!
+- **Why `Promise<T>` doesn't have a rejection generic (`Promise<T, E>`):** any runtime bug inside an `async` function (like a `TypeError` or network failure) can reject a Promise with any kind of error, so TypeScript doesn't do checked exceptions. When callers *must* handle known error cases, return a typed **`Result<T, E>`** discriminated union instead of throwing!
 
 ---
 
@@ -1069,7 +1069,7 @@ type Code = ParseStatusCode<"404 Not Found">; // 404 (number literal!)
 ### 🔴 Q28. How do recursive types work (`DeepReadonly<T>` and `Path<T>`)?
 
 **Answer:**
-A **recursive type** references itself inside its own definition to walk nested structures of arbitrary depth — and the key to making them production-safe is handling **base cases** (primitives, functions, `Date`, arrays) and avoiding TypeScript's recursion-depth limit.
+A **recursive type** references itself inside its own definition to walk nested structures of any depth — and the key to making them production-safe is handling **base cases** (primitives, functions, `Date`, arrays) and avoiding TypeScript's recursion-depth limit.
 
 ```typescript
 // 1. Production-safe DeepReadonly<T>: preserves functions, Dates, RegExps, Maps/Sets, AND tuple shapes
@@ -1115,7 +1115,7 @@ type UserPaths = Path<UserProfile>;
 ```
 
 - **Why `object` (excluding `NonPlainObject`) beats `Record<string, unknown>` in `Path<T>`:** TypeScript `interface`s don't have an implicit index signature, so `MyInterface extends Record<string, unknown>` is `false` and would stop recursion! Checking `object` while explicitly excluding arrays, `Function`, `Date`, and `RegExp` works for both `interface` and `type` without exploding into `"tags.map"` or `"createdAt.toISOString"`.
-- **Why homomorphic mapping matters in `DeepReadonly<T>`:** `{ readonly [K in keyof T]: ... }` preserves exact tuple lengths (`[number, number]` → `readonly [number, number]`), whereas a separate `readonly (infer U)[]` branch would widen tuples to `readonly number[]`.
+- **Why homomorphic mapping matters in `DeepReadonly<T>`:** `{ readonly [K in keyof T]: ... }` preserves exact tuple lengths (`[number, number]` → `readonly [number, number]`), while a separate `readonly (infer U)[]` branch would widen tuples to `readonly number[]`.
 - **Tail-recursion optimization (TS 4.5+):** conditional types that return a direct recursive call (like `DeepFlatten<T> = T extends readonly (infer E)[] ? DeepFlatten<E> : T`) get a much higher recursion limit (~1,000 levels vs ~50 for non-tail recursion).
 
 ---
@@ -1196,7 +1196,7 @@ createTrafficLight(["red", "yellow", "green"], "red"); // ✅
 // createTrafficLight(["red", "yellow", "green"], "blue"); // ❌ Compile error!
 ```
 
-- **Why library & design-system authors love both:** `<const T>` removes boilerplate `as const` from caller code (great for router tables, schema builders, state machines), and `NoInfer<T>` enforces that one parameter is the **source of truth** while secondary parameters (defaults, initial selections, comparators) must conform to it.
+- **Why library & design-system authors love both:** `<const T>` removes boilerplate `as const` from caller code (great for router tables, schema builders, state machines), and `NoInfer<T>` makes one parameter the **source of truth** so secondary parameters (defaults, initial selections, comparators) have to match it.
 
 ---
 
@@ -1225,7 +1225,7 @@ createTrafficLight(["red", "yellow", "green"], "red"); // ✅
 }
 ```
 
-- **Why `"nodenext"` asks for `.js` in `.ts` imports:** historically `tsc` didn't rewrite import paths, so `import { x } from "./utils.js"` matched the emitted JS file at runtime. Since **TS 5.7**, enabling `"rewriteRelativeImportExtensions": true` lets you write `./utils.ts` and have `tsc` rewrite it to `./utils.js` during emit (and works seamlessly with Node's native TS runner).
+- **Why `"nodenext"` asks for `.js` in `.ts` imports:** historically `tsc` didn't rewrite import paths, so `import { x } from "./utils.js"` matched the emitted JS file at runtime. Since **TS 5.7**, enabling `"rewriteRelativeImportExtensions": true` lets you write `./utils.ts` and have `tsc` rewrite it to `./utils.js` during emit (and works cleanly with Node's native TS runner).
 - **Watch out for `paths` aliases (`@/*`):** `tsconfig.json` `paths` only tells TypeScript where to find types — it does **not** rewrite runtime JS imports! Your bundler (Vite/webpack) or `package.json` `#imports` must also be configured to resolve them.
 
 ---
@@ -1256,14 +1256,14 @@ createTrafficLight(["red", "yellow", "green"], "red"); // ✅
 
 #### 2. `isolatedDeclarations: true` (TS 5.5+)
 - Normally, generating `.d.ts` files for package B requires running the full TypeScript type-checker across package A first — creating a waterfall in monorepos.
-- With `"isolatedDeclarations": true`, TypeScript requires explicit type annotations on **exported** functions and variables so fast non-TS tools (oxc, SWC, esbuild) can emit `.d.ts` files for every file **in parallel**, while full type-checking runs concurrently in CI.
+- With `"isolatedDeclarations": true`, TypeScript requires explicit type annotations on **exported** functions and variables so fast non-TS tools (oxc, SWC, esbuild) can emit `.d.ts` files for every file **in parallel**, while full type-checking runs alongside them in CI.
 
 ---
 
 ### 🔴 Q33. How do you diagnose and fix slow TypeScript builds and IDE lag?
 
 **Answer:**
-Treat slow type-checking like any other performance issue: **measure first** with TypeScript's built-in profiler (`--extendedDiagnostics` and `--generateTrace`), then eliminate expensive type-level computations and overly broad file scans.
+Treat slow type-checking like any other performance issue: **measure first** with TypeScript's built-in profiler (`--extendedDiagnostics` and `--generateTrace`), then cut out expensive type-level work and overly broad file scans.
 
 #### Step 1: Measure where time goes
 ```bash
@@ -1276,7 +1276,7 @@ tsc --noEmit --generateTrace ./ts-trace
 
 #### Step 2: Highest-impact fixes
 - **Annotate exported function return types:** stops TypeScript from re-inferring massive return types across every file that imports the function.
-- **Prefer `interface extends` over `&` intersections for large object types:** TypeScript caches `interface` relationships internally, whereas `&` intersections are frequently recomputed and flattened.
+- **Prefer `interface extends` over `&` intersections for large object types:** TypeScript caches `interface` relationships internally, while `&` intersections are often recomputed and flattened.
 - **Tame giant unions & template literal explosions:** avoid crossing large unions (`${IconName}-${Size}-${Variant}`) or deep recursive conditional types on hot paths.
 - **Tighten `include` / `exclude` and `types`:** prevent TS from scanning `dist/`, generated folders, or auto-loading dozens of unused `@types/*` packages (note: TS 6.0 defaults `"types": []` for this exact reason).
 - **Use Project References + `incremental: true`** (see Q32) and `"skipLibCheck": true` to avoid re-checking third-party `node_modules/**/*.d.ts` files on every build.
@@ -1292,7 +1292,7 @@ Never freeze feature work for a "big-bang rewrite" — add TypeScript beside Jav
 1. **Set up dual-mode tooling:** add `tsconfig.json` with `"allowJs": true`, `"checkJs": false`, and `"noEmit": true` (if your bundler handles compilation). Run `tsc --noEmit` in CI immediately.
 2. **Start with zero-risk wins:** add `// @ts-check` + JSDoc annotations to critical `.js` files first if you want type safety before renaming files.
 3. **Require TypeScript for all NEW files:** enforce a lint/CI rule so the JS footprint only shrinks over time.
-4. **Convert bottom-up (leaf → root):** migrate shared helpers, API types, and domain models first so every higher-level component you convert next immediately benefits from real types.
+4. **Convert bottom-up (leaf → root):** migrate shared helpers, API types, and domain models first so every higher-level component you convert next gets real types right away.
 5. **Ratchet strictness upward instead of blocking on day 1:**
    - Start with `"strict": false` (or use a stricter `tsconfig.strict.json` for already-migrated folders).
    - Enable flags one by one as violations hit zero: `noImplicitThis` → `strictBindCallApply` → `noImplicitAny` → `strictNullChecks` → full `strict: true`.
@@ -1303,7 +1303,7 @@ Never freeze feature work for a "big-bang rewrite" — add TypeScript beside Jav
 ### 🔴 Q35. What are the biggest modern TypeScript shifts (TS 5.5–7.0 & Go compiler)?
 
 **Answer:**
-Recent TypeScript releases (5.5 through 7.0) focus on **smarter inference**, **alignment with native JavaScript/Node.js type-stripping**, **stricter modern defaults**, and a **native Go rewrite of the compiler (`tsgo` / TypeScript 7.0)** for roughly 10x faster builds and IDE responsiveness.
+Recent TypeScript releases (5.5 through 7.0) focus on **smarter inference**, **working cleanly with native JavaScript/Node.js type-stripping**, **stricter modern defaults**, and a **native Go rewrite of the compiler (`tsgo` / TypeScript 7.0)** for roughly 10x faster builds and snappier editors.
 
 | Version | Standout changes to know |
 | --- | --- |
@@ -1331,4 +1331,4 @@ export type Status = (typeof Status)[keyof typeof Status];
 // class Box { constructor(public value: number) {} }
 ```
 
-- **Why this matters in interviews:** showing you understand *why* teams avoid `enum`, prefer `verbatimModuleSyntax` + `erasableSyntaxOnly`, and prepare codebases for TS 6.0/7.0 signals genuine up-to-date senior awareness.
+- **Why this matters in interviews:** showing you understand *why* teams avoid `enum`, prefer `verbatimModuleSyntax` + `erasableSyntaxOnly`, and prepare codebases for TS 6.0/7.0 shows you're genuinely up to date with how modern TypeScript works.

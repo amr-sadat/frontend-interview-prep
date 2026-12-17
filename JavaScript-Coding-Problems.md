@@ -94,9 +94,9 @@ const apiFetch = createAuthFetch({
 ```
 
 **Why it's tricky & edge cases:**
-- **Single-flight locking:** storing `refreshPromise` synchronously before any `await` guarantees concurrent `401` responses all await the exact same refresh call instead of triggering a refresh storm (which breaks rotating refresh tokens!).
-- **Preventing infinite loops:** the `_retried` guard ensures a permanently unauthorized endpoint (like wrong permissions returning `401`) never loops forever.
-- **Clearing `refreshPromise` in `finally`:** ensures the *next* expiration 15 minutes later starts a fresh refresh call rather than returning the stale resolved token forever.
+- **Single-flight locking:** storing `refreshPromise` synchronously before any `await` makes sure concurrent `401` responses all wait on the same refresh call instead of triggering a refresh storm (which breaks rotating refresh tokens!).
+- **Preventing infinite loops:** the `_retried` guard keeps a permanently unauthorized endpoint (like wrong permissions returning `401`) from looping forever.
+- **Clearing `refreshPromise` in `finally`:** makes sure the *next* expiration 15 minutes later starts a fresh refresh call instead of returning the old resolved token forever.
 
 ---
 
@@ -174,15 +174,15 @@ function createSearchClient(fetchResults, { delayMs = 250, cacheTtlMs = 30_000 }
 ```
 
 **Why it's tricky & edge cases:**
-- **Dual race protection (`AbortController` + `latestSeq`):** `AbortController` saves bandwidth by canceling old HTTP requests, while `latestSeq` guarantees stale data never reaches the UI even if a mock/SDK ignores `signal`.
+- **Dual race protection (`AbortController` + `latestSeq`):** `AbortController` saves bandwidth by canceling old HTTP requests, while `latestSeq` makes sure stale data never reaches the UI even if a mock or SDK ignores `signal`.
 - **Empty query edge case:** clearing the input must immediately cancel any pending debounced request so results for `"react"` don't pop in after the user cleared the box!
-- **Ignoring `AbortError`:** canceling a superseded request is expected behavior and must not trigger `onError` or flash an error banner.
+- **Ignoring `AbortError`:** canceling an older request is expected, so it shouldn't trigger `onError` or flash an error banner.
 
 ---
 
 ### 🔴 P3. In-flight request deduplicator and SWR cache (with O(1) LRU)
 
-**Problem:** Build a data-fetching cache (like TanStack Query / SWR) where 3 widgets requesting `"/api/user/42"` simultaneously share **one** HTTP call, stale cached entries are returned immediately while revalidating in the background, and memory stays bounded via O(1) LRU eviction.
+**Problem:** Build a data-fetching cache (like TanStack Query / SWR) where 3 widgets requesting `"/api/user/42"` at the same time share **one** HTTP call, stale cached entries return right away while refreshing in the background, and memory stays capped with O(1) LRU eviction.
 
 **Answer:**
 ```javascript
@@ -273,7 +273,7 @@ const loadUser = (id) => store.query(`user:${id}`, () => fetch(`/api/users/${id}
 ```
 
 **Why it's tricky & edge cases:**
-- **Never cache failed promises permanently:** clearing `#inflight` in `.finally()` ensures a failed network request can be retried on the next call instead of locking the key into a permanent rejection.
+- **Never cache failed promises permanently:** clearing `#inflight` in `.finally()` lets the next call retry a failed network request instead of locking that key into a permanent rejection.
 - **Two timestamps (`staleAt` vs `expiresAt`):** fresh data avoids network calls; stale-but-unexpired data renders instantly while silently refreshing; expired data blocks until fresh data arrives.
 - **Bounded memory:** using `Map` insertion order gives O(1) LRU eviction without a manual doubly linked list.
 
@@ -281,7 +281,7 @@ const loadUser = (id) => store.query(`user:${id}`, () => fetch(`/api/users/${id}
 
 ### 🔴 P4. Bulk file upload manager (concurrency pool + retry + progress)
 
-**Problem:** Upload an array of files with at most `concurrency` uploads active at once, per-file exponential backoff + jitter on transient failures (`429`/`5xx`), live aggregate progress reporting, and cancel-all support via `AbortSignal`.
+**Problem:** Upload an array of files with at most `concurrency` uploads active at once, per-file exponential backoff + jitter on transient failures (`429`/`5xx`), live overall progress reporting, and cancel-all support via `AbortSignal`.
 
 **Answer:**
 ```javascript
@@ -375,7 +375,7 @@ async function uploadFiles(
 **Why it's tricky & edge cases:**
 - **Partial failure isolation:** unlike naive `Promise.all`, one bad file (`413 Payload Too Large`) shouldn't throw away 49 successful uploads — each slot records `{ status: "fulfilled" | "rejected" }`.
 - **Progress rollback on retry:** resetting `bytesLoaded[idx] = 0` before retrying prevents overall progress from exceeding 100% or getting stuck at 99%.
-- **Zero idle worker slots:** spawning `concurrency` persistent workers pulling from `nextIndex++` keeps the upload pipeline completely saturated.
+- **Zero idle worker slots:** spawning `concurrency` persistent workers pulling from `nextIndex++` keeps all upload slots busy with no idle gaps.
 
 ---
 
@@ -490,15 +490,15 @@ class ResilientClient {
 ```
 
 **Why it's tricky & edge cases:**
-- **Don't trip the breaker on `4xx` or caller aborts:** a `404 Not Found` or user-triggered `AbortError` does not mean the server is down — only timeouts, network errors, `429`, and `5xx` count as service failures.
-- **Single probe in `HALF_OPEN`:** `#halfOpenProbeInFlight` stops 100 waiting clients from slamming a barely-recovered service simultaneously when the cooldown expires.
+- **Don't trip the breaker on `4xx` or caller aborts:** a `404 Not Found` or user-triggered `AbortError` doesn't mean the server is down — only timeouts, network errors, `429`, and `5xx` count as service failures.
+- **Single probe in `HALF_OPEN`:** `#halfOpenProbeInFlight` stops 100 waiting clients from slamming a barely-recovered service at the same time when the cooldown expires.
 - **`AbortSignal.any([callerSignal, timeoutSignal])`:** cleanly combines caller cancellation with per-attempt timeouts.
 
 ---
 
 ### 🔴 P6. Offline action queue with ordered sync and coalescing
 
-**Problem:** In an offline-capable app (like notes, tasks, or field checklists), queue user mutations in `localStorage` while offline, coalesce repeated updates to the same entity, and replay them **strictly in order** with idempotency keys when connectivity returns.
+**Problem:** In an offline-capable app (like notes, tasks, or field checklists), queue user edits in `localStorage` while offline, coalesce (merge) repeated updates to the same item, and replay them **strictly in order** with idempotency keys when the user is back online.
 
 **Answer:**
 ```javascript
@@ -600,14 +600,14 @@ class OfflineMutationQueue {
 
 **Why it's tricky & edge cases:**
 - **Strict FIFO ordering:** if `CREATE item` fails due to a transient outage, you **must** stop flushing instead of skipping ahead to `UPDATE item` (which would 404!).
-- **Head-of-line poison pill:** conversely, a permanent `400`/`422` validation error must be moved to a dead-letter store or dropped so it doesn't block every future sync forever.
+- **Head-of-line poison pill:** on the other hand, you should move a permanent `400`/`422` validation error to a dead-letter store or drop it so it doesn't block every future sync forever.
 - **Idempotency keys:** if the server succeeds but the response drops mid-flight, replaying the same `idempotencyKey` prevents duplicate records.
 
 ---
 
 ### 🔴 P7. Undo / redo history manager for a rich editor or canvas
 
-**Problem:** Implement an undo/redo history manager with a bounded stack size, transaction batching (grouping rapid typing or drag events into one undo step), and circular-safe snapshots so subsequent mutations never corrupt past states.
+**Problem:** Implement an undo/redo history manager with a bounded stack size, transaction batching (grouping rapid typing or drag events into one undo step), and circular-safe snapshots so later mutations never corrupt past states.
 
 **Answer:**
 ```javascript
@@ -698,7 +698,7 @@ history.push({ title: "Draft 1", blocks: [] }, { coalesceMs: 500 });
 ```
 
 **Why it's tricky & edge cases:**
-- **Defending against shared references:** cloning on both `push` AND `state` read prevents callers from mutating an object in-place and silently corrupting old history entries (in real apps, prefer `structuredClone()` or Immer patches when state is large).
+- **Defending against shared references:** cloning on both `push` AND `state` read stops callers from mutating an object in-place and silently corrupting old history entries (in real apps, use `structuredClone()` or Immer patches for large state).
 - **Coalescing bursts:** passing `coalesceMs: 500` lets dragging a shape 60 times/second or typing a word collapse into a single clean Undo step instead of 60 tiny steps.
 - **Invalidating redo:** any new `push()` clears `#future` so timeline branches never get tangled.
 
@@ -771,15 +771,15 @@ getPatchDiff(saved, edited); // { address: { city: "Cairo" } } — only what cha
 ```
 
 **Why it's tricky & edge cases:**
-- **Arrays vs objects in `PATCH`:** sending partial object diffs is safe, but arrays should usually be sent in full (because index-based array patching breaks when items are reordered or deleted).
-- **Distinguishing `{ phone: undefined }` from a deleted key:** `Object.hasOwn` ensures keys present with `undefined` aren't falsely treated as equal to missing keys, and deleted keys emit `null` per RFC 7396 JSON Merge Patch.
+- **Arrays vs objects in `PATCH`:** sending partial object diffs is safe, but you should usually send arrays in full (because index-based array patching breaks when items are reordered or deleted).
+- **Distinguishing `{ phone: undefined }` from a deleted key:** `Object.hasOwn` makes sure keys set to `undefined` aren't treated as missing keys, and deleted keys send `null` per RFC 7396 JSON Merge Patch.
 - **Why `Object.is` matters:** cleared numeric inputs often become `NaN`, and `NaN === NaN` is `false` — without `Object.is`, an untouched `NaN` field marks the form permanently dirty.
 
 ---
 
 ### 🔴 P9. Batched analytics dispatcher with token-bucket rate limiting
 
-**Problem:** Build a telemetry/analytics client that limits bursty UI events with an **O(1) Token Bucket**, batches events by max count or timer interval, and guarantees unsent events are flushed when the user closes or backgrounds the tab via `visibilitychange` + `navigator.sendBeacon`.
+**Problem:** Build a telemetry/analytics client that limits bursty UI events with an **O(1) Token Bucket**, batches events by max count or timer interval, and makes sure unsent events get flushed when the user closes or backgrounds the tab via `visibilitychange` + `navigator.sendBeacon`.
 
 **Answer:**
 ```javascript
@@ -1158,7 +1158,7 @@ class ResilientSocket {
 
 ### 🔴 P13. Safe nested form/i18n helper (prototype-pollution guard)
 
-**Problem:** Build two production utilities frequently tested for security and edge cases: (1) dynamic `get`/`set` for nested form paths like `"passengers[0].passport.number"` that blocks **prototype pollution**, and (2) `flatten`/`unflatten` for nested i18n JSON bundles.
+**Problem:** Build two production helpers that come up often for security and edge cases: (1) dynamic `get`/`set` for nested form paths like `"passengers[0].passport.number"` that blocks **prototype pollution**, and (2) `flatten`/`unflatten` for nested i18n JSON bundles.
 
 **Answer:**
 ```javascript
@@ -1237,4 +1237,4 @@ unflattenMessages(flat);
 
 **Why it's tricky & edge cases:**
 - **Prototype pollution defense:** if a query string or form payload contains `"__proto__.isAdmin=true"`, a naive `set()` mutates `Object.prototype.isAdmin = true` for the entire app! Blocking `__proto__`, `constructor`, and `prototype` closes that attack vector.
-- **Creating arrays vs objects automatically:** checking `/^\d+$/` on `keys[i + 1]` ensures `"passengers[0].name"` builds an array `passengers: [{ name }]` rather than `{ "0": { name } }`.
+- **Creating arrays vs objects automatically:** checking `/^\d+$/` on `keys[i + 1]` makes sure `"passengers[0].name"` builds an array `passengers: [{ name }]` instead of `{ "0": { name } }`.

@@ -19,7 +19,7 @@ Practical SOLID design questions for frontend engineers — from core definition
 
 ### 🟡 Medium (8)
 
-- [🟡 Q8 - How does Angular's Dependency Injection system embody Dependency Inversion (DIP)?](#-q8-how-does-angulars-dependency-injection-system-embody-dependency-inversion-dip)
+- [🟡 Q8 - How does Angular's Dependency Injection system apply Dependency Inversion (DIP)?](#-q8-how-does-angulars-dependency-injection-system-apply-dependency-inversion-dip)
 - [🟡 Q9 - How do you apply the Open/Closed Principle (OCP) to UI components and dynamic forms?](#-q9-how-do-you-apply-the-openclosed-principle-ocp-to-ui-components-and-dynamic-forms)
 - [🟡 Q10 - What are the most common LSP violations in TypeScript and frontend codebases?](#-q10-what-are-the-most-common-lsp-violations-in-typescript-and-frontend-codebases)
 - [🟡 Q11 - How do you apply Interface Segregation (ISP) to Angular components, services, and state facades?](#-q11-how-do-you-apply-interface-segregation-isp-to-angular-components-services-and-state-facades)
@@ -45,17 +45,17 @@ Practical SOLID design questions for frontend engineers — from core definition
 ### 🟢 Q1. What does SOLID stand for, and what problem does each principle solve?
 
 **Answer:**
-**SOLID** is a set of five object-oriented and modular design principles popularized by Robert C. Martin to keep software maintainable, testable, and resilient to change:
+**SOLID** is a set of five design principles popularized by Robert C. Martin to keep code maintainable, testable, and easy to change:
 
 | Letter | Principle | Core Rule | Problem It Prevents |
 |---|---|---|---|
 | **S** | **Single Responsibility Principle (SRP)** | A module or class should have one, and only one, reason to change. | God classes/components that break unrelated features whenever edited. |
 | **O** | **Open/Closed Principle (OCP)** | Open for extension, closed for modification. | Endless `if/else` or `switch` edits that risk regressions in working code. |
-| **L** | **Liskov Substitution Principle (LSP)** | Subtypes must be substitutable for their base types without breaking correctness. | Fragile inheritance hierarchies and unexpected runtime errors in callers. |
-| **I** | **Interface Segregation Principle (ISP)** | Clients should not be forced to depend on interfaces they do not use. | Bloated contracts, dummy method stubs, and unnecessary coupling. |
-| **D** | **Dependency Inversion Principle (DIP)** | High-level modules should not depend on low-level modules; both should depend on abstractions. | Tight coupling to concrete infrastructure (HTTP, storage, SDKs) that makes swapping or testing painful. |
+| **L** | **Liskov Substitution Principle (LSP)** | You should be able to swap a subtype in for its base type without breaking anything. | Fragile inheritance hierarchies and unexpected runtime errors in callers. |
+| **I** | **Interface Segregation Principle (ISP)** | Clients shouldn't be forced to depend on interfaces they don't use. | Bloated contracts, dummy method stubs, and unnecessary coupling. |
+| **D** | **Dependency Inversion Principle (DIP)** | High-level modules shouldn't depend on low-level modules; both should depend on abstractions. | Tight coupling to concrete infrastructure (HTTP, storage, SDKs) that makes swapping or testing painful. |
 
-**Interview tip:** Do not stop at reciting the acronym. Immediately tie each letter to a concrete frontend concern (components, services, TypeScript interfaces, DI tokens).
+**Interview tip:** Don't just recite the acronym. Tie each letter to something concrete on the frontend — components, services, TypeScript interfaces, or DI tokens.
 
 ---
 
@@ -64,7 +64,7 @@ Practical SOLID design questions for frontend engineers — from core definition
 **Answer:**
 SRP does **not** mean "a class or function should only do one tiny thing." That misconception leads to fragmented, unreadable code.
 
-Robert C. Martin refined SRP as: **"A module should be responsible to one, and only one, actor (stakeholder/business concern)."**
+Robert C. Martin refined SRP as: **"A module should be responsible to one, and only one, actor (stakeholder or business concern)."**
 
 - **Cohesion:** Group things that change *together* for the same reason.
 - **Separation:** Split things that change for *different* reasons or on *different* schedules.
@@ -91,7 +91,7 @@ class InvoiceApiClient {
 }
 ```
 
-**Rule of thumb:** If you describe a component or service using multiple *"and"* clauses (*"it fetches users **and** exports CSVs **and** validates emails **and** formats dates"*), it almost certainly violates SRP.
+**Rule of thumb:** If you describe a component or service with multiple *"and"*s (*"it fetches users **and** exports CSVs **and** validates emails **and** formats dates"*), it almost certainly violates SRP.
 
 ---
 
@@ -167,14 +167,14 @@ export class UserComponent {
 }
 ```
 
-**Why this matters:** Now changing the API endpoint only touches `UserApiService`, changing CSV quoting only touches `CsvExportService`, and `UserComponent` stays focused on template coordination.
+**Why this matters:** Now changing the API endpoint only touches `UserApiService`, changing CSV quoting only touches `CsvExportService`, and `UserComponent` stays focused on wiring up the template.
 
 ---
 
 ### 🟢 Q4. What is the Open/Closed Principle (OCP), and how do you apply it in TypeScript?
 
 **Answer:**
-OCP states that software entities should be **open for extension, but closed for modification**. You should be able to add new behavior (such as a new payment method, discount rule, or export format) without editing and re-testing existing core logic.
+OCP means code should be **open for extension, but closed for modification**. You should be able to add new behavior (like a new payment method, discount rule, or export format) without editing and re-testing working code.
 
 ```typescript
 // ❌ Violation: every new discount type forces editing DiscountCalculator
@@ -216,7 +216,7 @@ class CheckoutPricing {
 }
 ```
 
-**Key nuance:** OCP does *not* mean "never edit a file" (bug fixes still modify code). It means isolating known **axes of variation** behind abstractions so adding a new variant is additive.
+**Key nuance:** OCP doesn't mean "never edit a file" — bug fixes still change existing code. It means putting the parts that are likely to vary behind an abstraction so adding a new case just means adding new code.
 
 ---
 
@@ -226,10 +226,10 @@ class CheckoutPricing {
 LSP states that if `SubType` is a subtype of `BaseType`, you should be able to **replace `BaseType` with `SubType` anywhere in your program without breaking callers or surprising them**.
 
 In practice, a subtype must preserve the **behavioral contract** of its parent:
-1. **No stricter preconditions:** Do not reject inputs that the base type accepts.
+1. **No stricter preconditions:** Don't reject inputs that the base type accepts.
 2. **No weaker postconditions:** Deliver at least the guarantees the base type promises.
 3. **Preserve invariants:** Never leave the object in an invalid state according to base rules.
-4. **No unexpected exceptions:** Do not throw `NotImplementedError` for methods advertised on the base type.
+4. **No unexpected exceptions:** Don't throw `NotImplementedError` for methods declared on the base type.
 
 ```typescript
 // ❌ Classic LSP violation: Rectangle vs Square
@@ -273,7 +273,7 @@ class ImmutableSquare implements Shape {
 ### 🟢 Q6. What is the Interface Segregation Principle (ISP), and how do you apply it in TypeScript?
 
 **Answer:**
-ISP states that **clients should not be forced to depend on methods or properties they do not use**. Prefer several small, role-focused interfaces over one giant "kitchen-sink" interface.
+ISP means **clients shouldn't be forced to depend on methods or properties they don't use**. Prefer several small, focused interfaces over one giant "kitchen-sink" interface.
 
 ```typescript
 // ❌ Violation: Fat interface forces read-only services to implement write methods
@@ -311,12 +311,12 @@ class AuditLogRepository implements ReadableRepository<AuditLog> {
 ### 🟢 Q7. What is the Dependency Inversion Principle (DIP), and how does it differ from Dependency Injection (DI)?
 
 **Answer:**
-Interviewers frequently test whether you confuse **DIP**, **IoC**, and **DI**:
+DIP is a design principle (depend on abstractions, not concrete classes), while DI is the technique you use to pass those dependencies in. Interviewers often check whether you mix up **DIP**, **IoC**, and **DI**:
 
 | Concept | Category | What It Means |
 |---|---|---|
 | **DIP** (Dependency Inversion Principle) | **Design principle** | High-level policy and low-level details both depend on an **abstraction** (interface/token), not on each other's concrete classes. |
-| **IoC** (Inversion of Control) | **Architectural pattern** | Control of object creation or execution flow is handed off to a framework or container instead of being manually wired by your code. |
+| **IoC** (Inversion of Control) | **Architectural pattern** | You hand control of object creation or execution flow to a framework or container instead of wiring everything yourself. |
 | **DI** (Dependency Injection) | **Implementation technique** | Passing dependencies into a consumer (via constructor, `inject()`, or function parameters) instead of calling `new Dependency()` inside it. |
 
 ```typescript
@@ -341,10 +341,10 @@ class OrderServiceDip {
 
 ---
 
-### 🟡 Q8. How does Angular's Dependency Injection system embody Dependency Inversion (DIP)?
+### 🟡 Q8. How does Angular's Dependency Injection system apply Dependency Inversion (DIP)?
 
 **Answer:**
-Angular's DI container lets high-level components and services request an **abstraction** (`InjectionToken` or `abstract class`) while the application configuration decides *which* concrete implementation to provide — per environment, per route, or per unit test.
+Angular's DI container lets components and services ask for an **abstraction** (`InjectionToken` or `abstract class`), while your app config decides *which* concrete implementation to plug in — per environment, per route, or in a unit test.
 
 ```typescript
 // ❌ Without DIP: tightly coupled to a concrete implementation
@@ -383,22 +383,22 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-**Why `InjectionToken` or `abstract class`?** TypeScript `interface` declarations are erased during compilation and do not exist at runtime. Angular needs a runtime token (`InjectionToken<T>` or an `abstract class`) as the lookup key in the injector.
+**Why `InjectionToken` or `abstract class`?** TypeScript `interface` declarations disappear at compile time and don't exist at runtime. Angular needs a real runtime value (`InjectionToken<T>` or an `abstract class`) to look up the dependency in the injector.
 
 **Follow-up:** *When would you prefer `abstract class` over `InjectionToken`?*
-Use an `abstract class` when you want a single symbol that works as both the TypeScript type *and* the DI token (or when sharing small base helper logic). Use `InjectionToken` for pure interfaces, configuration objects, primitives, or `multi: true` extension points.
+Use an `abstract class` when you want a single symbol that works as both the TypeScript type *and* the DI token (or when you want to share small base helper methods). Use `InjectionToken` for pure interfaces, config objects, primitives, or `multi: true` extension points.
 
 ---
 
 ### 🟡 Q9. How do you apply the Open/Closed Principle (OCP) to UI components and dynamic forms?
 
 **Answer:**
-In frontend UI code, OCP violations show up as **boolean prop explosion** (`isPrimary`, `isDanger`, `hasIcon`, `showFooter`) or massive `@switch` blocks that grow every time a new widget or form field is added.
+In frontend UI code, OCP violations show up as **boolean prop explosion** (`isPrimary`, `isDanger`, `hasIcon`, `showFooter`) or massive `@switch` blocks that grow every time you add a new widget or form field.
 
-Three idiomatic ways to keep UI components open for extension and closed for modification:
+Three practical ways to keep UI components open for extension and closed for modification:
 
 1. **Content Projection (`<ng-content>`) / Composition:** Let callers inject custom headers, footers, or actions instead of adding conditional flags.
-2. **Host Directives (`hostDirectives`):** Compose cross-cutting behaviors (tooltips, analytics tracking, keyboard shortcuts) onto components without editing their internals.
+2. **Host Directives (`hostDirectives`):** Attach shared behaviors (tooltips, analytics tracking, keyboard shortcuts) to components without editing their internals.
 3. **Component Registry + `NgComponentOutlet`:** Map field types to components dynamically instead of maintaining a giant `@switch`.
 
 ```typescript
@@ -443,7 +443,7 @@ Adding a `DateRangeFieldComponent` now only requires creating the component and 
 ### 🟡 Q10. What are the most common LSP violations in TypeScript and frontend codebases?
 
 **Answer:**
-Beyond the textbook Rectangle/Square example, frontend engineers hit LSP bugs in four real-world places:
+Beyond the textbook Rectangle/Square example, you'll run into LSP bugs in four real-world frontend situations:
 
 1. **Stubbed / throwing methods in subclasses:**
    `ReadOnlyRepository extends BaseRepository` throwing `new Error('delete not supported')`. Any caller typed as `BaseRepository` crashes at runtime.
@@ -451,7 +451,7 @@ Beyond the textbook Rectangle/Square example, frontend engineers hit LSP bugs in
 2. **Breaking `ControlValueAccessor` or form control contracts:**
    A custom `<app-date-input>` that ignores `setDisabledState()` or silently mutates the value without calling `onChange` violates the contract Angular Reactive Forms expects from every `ControlValueAccessor`.
 3. **Wrapper UI components that break native semantics:**
-   A custom `<app-button>` that extends or wraps `<button>` but swallows `disabled`, keyboard `Enter`/`Space` handling, or `type="submit"` cannot be substituted safely where a standard button is expected.
+   A custom `<app-button>` that wraps `<button>` but swallows `disabled`, `Enter`/`Space` keyboard handling, or `type="submit"` can't safely replace a standard button.
 4. **Silent no-op or type-narrowing overrides:**
    A cache implementation `NoOpCache implements Cache` is LSP-safe *only* if `Cache.get(key)` is documented to return `T | undefined` (cache misses are valid). If callers assume `set(k, v)` guarantees `get(k) === v`, a `NoOpCache` violates the behavioral contract.
 
@@ -477,7 +477,7 @@ interface WriteStorage {
 ### 🟡 Q11. How do you apply Interface Segregation (ISP) to Angular components, services, and state facades?
 
 **Answer:**
-ISP in frontend applications eliminates **hidden coupling** and **brittle test fixtures**.
+On the frontend, ISP cuts out **hidden coupling** and **brittle test fixtures** by keeping component inputs and service contracts small.
 
 #### 1. Component Inputs (Segregated View Models)
 ```typescript
@@ -517,14 +517,14 @@ If a large `AuthService` exposes `currentUser`, `login()`, `logout()`, `refreshT
 ### 🟡 Q12. How does TypeScript's structural typing affect SOLID?
 
 **Answer:**
-TypeScript uses **structural typing** (compatibility is determined by shape, not explicit `implements` declarations), which changes how SOLID feels compared to Java or C#:
+TypeScript uses **structural typing** — compatibility is based on an object's shape, not explicit `implements` clauses — which makes SOLID feel very different from Java or C#:
 
 1. **ISP becomes almost free:**
    A function or component can declare a narrow interface `{ id: string; name: string }` and any richer object (`User`, `TeamMember`) satisfies it automatically without needing `implements Nameable` everywhere.
 2. **DIP requires runtime tokens in Angular:**
-   Because TypeScript interfaces are erased at compile time, you cannot write `inject(PaymentGateway)` if `PaymentGateway` is an `interface`. You must pair it with an `InjectionToken<PaymentGateway>` or an `abstract class`.
+   Because TypeScript interfaces disappear at compile time, you can't write `inject(PaymentGateway)` if `PaymentGateway` is an `interface`. You have to pair it with an `InjectionToken<PaymentGateway>` or an `abstract class`.
 3. **LSP is partially checked by the compiler:**
-   With `strictFunctionTypes: true`, TypeScript checks parameter contravariance and return-type covariance on function types (catching invalid overrides at compile time), though it still cannot verify runtime behavioral invariants (like `Square` mutating both dimensions).
+   With `strictFunctionTypes: true`, TypeScript checks parameter contravariance and return-type covariance on function types (catching invalid overrides at compile time), though it still can't catch runtime behavior bugs (like `Square` mutating both dimensions).
 4. **Watch out for excess property checks vs structural widening:**
    Passing an object literal directly triggers excess property checking, while passing a typed variable allows extra properties — useful for ISP, but be careful not to accidentally spread unexpected fields onto DOM elements or API payloads.
 
@@ -567,7 +567,7 @@ const getUser = createUserFetcher(fetch);
 SOLID principles are a **system**, not five isolated checkboxes:
 
 **How they reinforce each other:**
-- **SRP enables OCP:** You cannot keep a module closed for modification if it mixes three unrelated responsibilities — changes to one will constantly force edits to the file.
+- **SRP enables OCP:** You can't keep a module closed for modification if it mixes three unrelated responsibilities — changes to one will constantly force edits to the file.
 - **DIP powers OCP:** Depending on an abstraction lets you plug in new implementations (OCP) without modifying the high-level caller.
 - **LSP protects OCP:** OCP relies on polymorphism; if a new subtype violates LSP, extending the system breaks existing callers.
 - **ISP supports SRP and LSP:** Small, focused interfaces prevent classes from accumulating unrelated responsibilities or throwing `NotImplementedError`.
@@ -575,7 +575,7 @@ SOLID principles are a **system**, not five isolated checkboxes:
 **Where tensions appear:**
 - **SRP vs. Cohesion:** Splitting a cohesive domain workflow into 12 tiny single-method classes creates "shotgun surgery" — one logical change now requires editing 6 files.
 - **OCP vs. Simplicity (KISS):** Making *every* `if` statement a Strategy pattern adds indirection for variations that never happen.
-- **DIP vs. Pragmatism:** Wrapping stable standard library APIs (like `Math`, `Date`, or `Array`) in interfaces adds boilerplate with little benefit unless determinism in tests is genuinely needed (e.g., injecting a `Clock` token for time-sensitive logic).
+- **DIP vs. Pragmatism:** Wrapping stable built-in APIs (like `Math`, `Date`, or `Array`) in interfaces adds boilerplate for little payoff unless you genuinely need predictable tests (like injecting a `Clock` token for time-sensitive logic).
 
 ---
 
@@ -627,7 +627,7 @@ export class UserService {
 ```
 
 #### Step-by-step Refactoring:
-1. **SRP:** Split into `UserRepository` (data access), `UserValidator` (domain rules), `WelcomeNotifier` (messaging), and `UserExporter` (export orchestration).
+1. **SRP:** Split it into `UserApiService` (data access), `validateUser` (validation rules), `UserNotifier` (messaging), and `UserExportService` (running exports).
 2. **OCP + DIP:** Define an `ExportStrategy` abstraction and register strategies via a `multi: true` `InjectionToken` so adding JSON or Excel export requires **zero** edits to `UserExporter`.
 3. **ISP:** Each consumer injects only the narrow capability it needs.
 
@@ -702,14 +702,14 @@ export class UserExportService {
 }
 ```
 
-**Interview talking point:** Notice that `validateUser` does not even need to be an `@Injectable()` class — making stateless domain logic a pure function keeps the design lean and avoids unnecessary DI boilerplate.
+**Interview talking point:** Notice that `validateUser` doesn't even need to be an `@Injectable()` class — making stateless logic a pure function keeps the design lean and avoids unnecessary DI boilerplate.
 
 ---
 
 ### 🔴 Q17. How do you design a plugin architecture in Angular using OCP, DIP, and `multi: true` providers?
 
 **Answer:**
-Angular's `multi: true` providers combined with `InjectionToken` and `provide*()` helper functions are the idiomatic way to build extensible plugin systems (analytics sinks, HTTP interceptors, dashboard widgets, command-palette actions, or custom validators).
+Combine Angular's `multi: true` providers with an `InjectionToken` and a `provide*()` helper function to build clean plugin systems (analytics sinks, HTTP interceptors, dashboard widgets, command-palette actions, or custom validators).
 
 ```typescript
 // 1. Plugin contract (DIP)
@@ -725,7 +725,7 @@ export function provideAnalyticsSink(sink: Type<AnalyticsSink>): Provider {
   return { provide: ANALYTICS_SINKS, useClass: sink, multi: true };
 }
 
-// 3. Core orchestrator (closed for modification — OCP)
+// 3. Core service (closed for modification — OCP)
 @Injectable({ providedIn: 'root' })
 export class AnalyticsService {
   private readonly sinks = inject(ANALYTICS_SINKS, { optional: true }) ?? [];
@@ -735,7 +735,7 @@ export class AnalyticsService {
       try {
         sink.track(event, payload);
       } catch (err) {
-        // Isolate plugin failures so one broken sink does not break others
+        // Isolate plugin failures so one broken sink doesn't break others
         console.error(`[Analytics:${sink.name}] failed`, err);
       }
     }
@@ -752,22 +752,22 @@ export const appConfig: ApplicationConfig = {
 ```
 
 **Staff-level details to mention:**
-- Always inject with `{ optional: true }` so the app does not crash if zero plugins are registered.
-- Isolate errors per plugin (defensive boundary) so a failing third-party sink never breaks the user flow.
-- In lazy-loaded routes, `multi: true` providers provided at the route level create a new array for that route's `EnvironmentInjector` rather than merging automatically with root — document or handle hierarchical lookup explicitly if plugins span lazy boundaries.
+- Always inject with `{ optional: true }` so the app doesn't crash when no plugins are registered.
+- Catch errors per plugin so a failing third-party sink never breaks the user flow.
+- In lazy-loaded routes, `multi: true` providers registered at the route level create a new array in that route's `EnvironmentInjector` instead of merging with root — handle hierarchical lookup explicitly if plugins span lazy boundaries.
 
 ---
 
 ### 🔴 Q18. How do SOLID principles map to Clean / Hexagonal Architecture on the frontend — and where should you stop?
 
 **Answer:**
-**Hexagonal Architecture (Ports & Adapters)** and **Clean Architecture** are architectural applications of **DIP** and **SRP**:
+**Hexagonal Architecture (Ports & Adapters)** and **Clean Architecture** scale **DIP** and **SRP** up to the whole app:
 
 ```text
 [ UI Components / Templates ]   (Driving Adapters)
               │
               ▼
-[ Application / Use Cases ]     (Orchestration, Facades, Signal Stores)
+[ Application / Use Cases ]     (Workflows, Facades, Signal Stores)
               │
               ▼
 [ Domain Models & Pure Rules ]  (Zero framework imports)
@@ -782,40 +782,40 @@ export const appConfig: ApplicationConfig = {
 **Where to stop (avoiding backend over-engineering on the frontend):**
 - Most frontend apps are **UI & state synchronization layers**, not heavy domain engines.
 - Blindly copying Java-style Clean Architecture (`ApiDto -> Mapper -> DomainEntity -> Mapper -> UseCase -> Mapper -> ViewModel -> Component`) means adding one field to a form requires touching 6 files.
-- **Pragmatic rule:** Use strict Ports & Adapters only for **high-volatility or high-complexity boundaries** (e.g., offline-first sync engines, rich canvas editors, swappable payment/auth SDKs, or complex pricing calculators). For standard CRUD features, a clean **Feature-based layered structure** (`ui/`, `data-access/`, `util/`) gives 90% of the benefit at 20% of the ceremony.
+- **Practical rule:** Save strict Ports & Adapters for **fast-changing or complex boundaries** (like offline-first sync engines, rich canvas editors, swappable payment/auth SDKs, or complex pricing calculators). For standard CRUD features, a simple **feature-based structure** (`ui/`, `data-access/`, `util/`) gives you 90% of the benefit with 20% of the boilerplate.
 
 ---
 
 ### 🔴 Q19. When should you intentionally violate SOLID, and how do you avoid over-engineering?
 
 **Answer:**
-At Senior and Staff levels, interviewers *expect* you to recognize that **SOLID principles are heuristics, not laws**. Blind adherence causes **premature abstraction**, **indirection**, and **file sprawl**.
+**SOLID principles are guidelines, not laws.** In Senior and Staff interviews, you're expected to know when to break them — following them blindly leads to **premature abstraction**, **extra indirection**, and **file sprawl**.
 
 **When violating SOLID is the right engineering call:**
 1. **Prototypes, spikes, and short-lived experiments:** Speed of learning beats architectural purity.
-2. **Only one implementation exists (YAGNI):** Creating `IUserService` + `USER_SERVICE_TOKEN` + `UserServiceImpl` when you will only ever talk to one REST API adds indirection with zero payoff. Wait until a *second* implementation or genuine testing pain appears (**Rule of Three**).
+2. **Only one implementation exists (YAGNI):** Creating `IUserService` + `USER_SERVICE_TOKEN` + `UserServiceImpl` when you'll only ever talk to one REST API adds indirection with zero payoff. Wait until a *second* implementation or genuine testing pain appears (**Rule of Three**).
 3. **High cohesion in small components:** Splitting a 60-line component into 4 files (component, presenter, service, interface) makes it *harder* to read and debug.
 4. **Performance-critical hot paths:** Tight rendering loops (canvas, WebGL, virtualization) may intentionally inline logic or mutate pre-allocated buffers rather than allocating strategy objects per frame.
 
 **Diagnostic question for code reviews:**
-*"What specific, likely change does this abstraction make easier — and is that benefit worth the extra indirection today?"* If you cannot name a concrete axis of change, keep it simple and refactor when the pain actually arrives.
+*"What specific, likely change does this abstraction make easier — and is that benefit worth the extra indirection today?"* If you can't name a real change you expect, keep it simple and refactor when the pain actually shows up.
 
 ---
 
 ### 🔴 Q20. How do you enforce Dependency Inversion and architectural boundaries in a large monorepo?
 
 **Answer:**
-Code reviews alone do not scale across 50+ engineers. In large TypeScript/Angular monorepos (Nx, Turborepo), you enforce SOLID boundaries **mechanically in CI**:
+Code reviews alone don't scale across 50+ engineers. In large TypeScript/Angular monorepos (Nx, Turborepo), you enforce SOLID boundaries **automatically in CI**:
 
 1. **Module Boundary Lint Rules (`@nx/enforce-module-boundaries` or `eslint-plugin-boundaries`):**
    Tag libraries by **layer** (`type:ui`, `type:feature`, `type:data-access`, `type:domain`, `type:util`) and **domain** (`scope:checkout`, `scope:catalog`).
    - `type:domain` can only depend on `type:util` (zero framework or HTTP imports → enforces DIP).
-   - `type:ui` (presentational components) cannot depend on `type:data-access` (enforces SRP & ISP).
+   - `type:ui` (presentational components) can't depend on `type:data-access` (enforces SRP & ISP).
    - Cross-domain imports must go through an explicit public API (`scope:shared` or `type:api`).
 2. **Strict Public Entry Points (`index.ts`):**
-   Export only interfaces, `InjectionToken`s, and `provide*()` functions from a library's barrel file. Keep concrete implementation classes private to the library so other teams *cannot* import them directly.
+   Export only interfaces, `InjectionToken`s, and `provide*()` functions from a library's barrel file. Keep concrete implementation classes private to the library so other teams *can't* import them directly.
 3. **Architecture Fitness Tests:**
-   For critical invariants (e.g., no `HttpClient` imports inside `*.component.ts` or `domain/`), add an ESLint `no-restricted-imports` rule so violations fail immediately in the IDE and CI.
+   For critical rules (like no `HttpClient` imports inside `*.component.ts` or `domain/`), add an ESLint `no-restricted-imports` rule so violations fail right away in the IDE and CI.
 
 ```json
 // Example Nx module boundary constraint enforcing DIP & layered SRP
@@ -839,11 +839,11 @@ Code reviews alone do not scale across 50+ engineers. In large TypeScript/Angula
 ### 🔴 Q21. How do covariance, contravariance, and invariance enforce LSP in TypeScript?
 
 **Answer:**
-Variance describes how subtyping of complex types (functions, generics, arrays) relates to subtyping of their type arguments — it is the **type-system formalization of LSP**:
+Variance describes how subtyping of complex types (functions, generics, arrays) follows from subtyping of their inner types — it's how **TypeScript's type system enforces LSP**:
 
 Assuming `Admin` is a subtype of `User` (`Admin extends User`):
 - **Covariant (outputs / return types):** `() => Admin` is assignable to `() => User`. Returning a *more specific* type is always safe for callers expecting `User`.
-- **Contravariant (inputs / function parameters):** `(u: User) => void` is assignable to `(a: Admin) => void`. A handler that accepts *any* `User` can safely handle an `Admin`, but a handler requiring `Admin.permissions` **cannot** safely handle a plain `User`.
+- **Contravariant (inputs / function parameters):** `(u: User) => void` is assignable to `(a: Admin) => void`. A handler that accepts *any* `User` can safely handle an `Admin`, but a handler requiring `Admin.permissions` **can't** safely handle a plain `User`.
 - **Invariant (mutable read + write):** `MutableBox<Admin>` is *neither* a subtype nor supertype of `MutableBox<User>` because reading requires covariance while writing requires contravariance.
 
 ```typescript
@@ -870,21 +870,21 @@ const unsafe: HandlerUnsafe = { handle: adminOnly }; // Compiles, but crashes if
 // const safe: HandlerSafe = { handle: adminOnly };  // ❌ Compile error: LSP violation caught!
 ```
 
-**Why this comes up in senior interviews:** Knowing the difference between method shorthand (`handle(u: User): void`) and property function syntax (`handle: (u: User) => void`) under `strictFunctionTypes` shows deep mastery of TypeScript's type system and how it catches LSP violations before runtime.
+**Why this comes up in senior interviews:** Knowing the difference between method shorthand (`handle(u: User): void`) and property function syntax (`handle: (u: User) => void`) under `strictFunctionTypes` shows you really understand how TypeScript catches LSP bugs before runtime.
 
 ---
 
 ### 🔴 Q22. How do SOLID principles relate to DRY, KISS, YAGNI, and the Law of Demeter in code reviews?
 
 **Answer:**
-Strong engineers balance SOLID against complementary design heuristics during code reviews:
+In code reviews, you balance SOLID against a few practical rules of thumb so you don't over-abstract:
 
 | Principle | Core Idea | Relationship to SOLID |
 |---|---|---|
 | **DRY** (*Don't Repeat Yourself*) | Avoid duplicating *business knowledge*, not every two similar lines of code. | Over-applying DRY merges unrelated actors and **violates SRP**. Duplication is cheaper than the wrong abstraction. |
 | **KISS** (*Keep It Simple*) | Prefer the simplest design that cleanly solves the problem. | Acts as a guardrail against **over-applying OCP/DIP** with unnecessary interfaces and factories. |
-| **YAGNI** (*You Aren't Gonna Need It*) | Do not build extensibility hooks for hypothetical future requirements. | Tells you *when* to introduce OCP/DIP: when real variation exists, not on day one. |
-| **Law of Demeter** (*Principle of Least Knowledge*) | Talk only to immediate collaborators (`order.total()` instead of `order.customer.billing.address.zip`). | Reinforces **ISP** and **encapsulation** by preventing deep structural coupling across object graphs. |
+| **YAGNI** (*You Aren't Gonna Need It*) | Don't build extension points for hypothetical future requirements. | Tells you *when* to introduce OCP/DIP: when real variation exists, not on day one. |
+| **Law of Demeter** (*Principle of Least Knowledge*) | Talk only to immediate collaborators (`order.total()` instead of `order.customer.billing.address.zip`). | Reinforces **ISP** and **encapsulation** by keeping code from reaching deep into nested objects. |
 
 **Code review checklist:**
 - Flag **SRP / Law of Demeter** violations early — they cause immediate maintenance and test pain.

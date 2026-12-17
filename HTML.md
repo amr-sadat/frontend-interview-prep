@@ -73,7 +73,7 @@ A **tag** is the angle-bracket syntax, an **element** is the whole thing (tags +
 
 - **Tag** — Just the markup syntax itself, like `<p>` (opening tag) or `</p>` (closing tag).
 - **Element** — The complete unit: opening tag, attributes, content, and closing tag. `<p>Hello</p>` is an element; `<p>` is just its opening tag.
-- **Void elements** — Elements that cannot have children and never have a closing tag: `<img>`, `<br>`, `<hr>`, `<input>`, `<meta>`, `<link>`, `<source>`, `<track>`, `<wbr>`, `<area>`, `<base>`, `<col>`, `<embed>`.
+- **Void elements** — Elements that can't have children and never have a closing tag: `<img>`, `<br>`, `<hr>`, `<input>`, `<meta>`, `<link>`, `<source>`, `<track>`, `<wbr>`, `<area>`, `<base>`, `<col>`, `<embed>`.
 
 **Watch out for self-closing slashes:**
 - In HTML5, a trailing slash (`<br />`, `<input />`) is optional and ignored by the parser — `<br>` and `<input>` are standard.
@@ -143,11 +143,11 @@ Most of them act as **landmarks**, letting screen reader users jump straight to 
 |---|---|---|
 | `<header>` | Intro content (logo, title, tagline, search) | Exposed as `banner` landmark **only** when top-level (not nested inside `<article>`, `<section>`, `<aside>`, `<main>`, or `<nav>`). Can repeat per section/article. |
 | `<nav>` | Major navigation blocks (primary menu, breadcrumbs, pagination) | Don't wrap every link group — reserve for major navigation. Use `aria-label` when multiple `<nav>`s exist on a page. |
-| `<main>` | Primary, unique content of the page | Only **one visible** `<main>` per page (others must have the `hidden` attribute). Do not nest inside `<article>`, `<aside>`, `<header>`, `<footer>`, or `<nav>`. |
+| `<main>` | Primary, unique content of the page | Only **one visible** `<main>` per page (others must have the `hidden` attribute). Don't nest inside `<article>`, `<aside>`, `<header>`, `<footer>`, or `<nav>`. |
 | `<search>` | Search or filtering controls (`search` landmark) | Standardized in 2023 (Baseline). Replaces wrapping a search `<form>` in `<div role="search">`. |
 | `<article>` | Self-contained, independently distributable content | Blog post, news story, comment, product card. Quick test: *"Could this be syndicated via RSS or reused standalone?"* |
-| `<section>` | Thematic grouping of content, typically with a heading | Chapters, tabbed panels, "Reviews" section. Only exposed as a `region` landmark if given an accessible name (`aria-label` / `aria-labelledby`). |
-| `<aside>` | Content tangentially related to surrounding content | Sidebar, pull quote, related links, ads. Exposed as a `complementary` landmark when top-level or given an accessible name; when nested inside `<article>`, `<section>`, `<aside>`, or `<nav>` without an accessible name, it maps to `generic`. |
+| `<section>` | Related group of content, usually with a heading | Chapters, tabbed panels, "Reviews" section. Only exposed as a `region` landmark if given an accessible name (`aria-label` / `aria-labelledby`). |
+| `<aside>` | Content loosely related to surrounding content | Sidebar, pull quote, related links, ads. Exposed as a `complementary` landmark when top-level or given an accessible name; when nested inside `<article>`, `<section>`, `<aside>`, or `<nav>` without an accessible name, it maps to `generic`. |
 | `<footer>` | Closing info (copyright, author, contact, legal links) | Exposed as `contentinfo` landmark **only** when top-level. Can repeat per `<article>`/`<section>`. |
 | `<div>` | Generic, non-semantic block container | Use strictly for layout/styling wrappers when no semantic element fits. |
 
@@ -252,8 +252,8 @@ Both are HTTP methods used on `<form action="/endpoint" method="GET|POST">`. `ac
 |---|---|---|
 | Data location | Appended to URL as query string (`?name=value`) | Sent in the request body |
 | Visibility | Visible in URL, browser history, server logs, `Referer` headers | Not visible in the URL |
-| Data limit | Constrained by URL length (~2000–8000 chars depending on browser/server) | No practical URL limit (server-configured body limit) |
-| Safe / Idempotent | Yes — should not change server state | No — typically creates/mutates state |
+| Data limit | Limited by URL length (~2000–8000 chars depending on browser/server) | No practical URL limit (server-configured body limit) |
+| Safe / Idempotent | Yes — shouldn't change server state | No — typically creates/mutates state |
 | Cacheable & Bookmarkable | Yes | No (by default) |
 | File uploads | Not supported | Supported (with `enctype="multipart/form-data"`) |
 | Use case | Search forms, filters, pagination | Login, registration, checkout, file uploads, mutations |
@@ -297,7 +297,7 @@ They control whether a user can edit a field, whether it must be filled out, and
 | Attribute | Effect | Submitted with form? | User can focus/select? | Validated? |
 |---|---|---|---|---|
 | `disabled` | Field is completely inactive (greyed out, unclickable) | **No** | **No** | No |
-| `readonly` | Value is visible/copyable but cannot be edited | **Yes** (if it has a `name`) | **Yes** | Skipped by constraint validation |
+| `readonly` | Value is visible/copyable but can't be edited | **Yes** (if it has a `name`) | **Yes** | Skipped by constraint validation |
 | `required` | Field must have a value before form submission | **Yes** (if it has a `name`) | **Yes** | Yes |
 | `name` | Key used to identify the control's value in form submission / `FormData` | **Required** for submission | — | — |
 
@@ -314,7 +314,7 @@ They control whether a user can edit a field, whether it must be filled out, and
 
 **Key details:**
 - **Why `name` matters:** Without `name`, a field's value is completely left out of form submission and `new FormData(form)` (for example, `name="username"` with `"alex"` sends `username=alex`).
-- **`name` can repeat, `id` cannot:** Unlike `id` (which must be unique for CSS, JS, `<label for>`, and ARIA), radio buttons share the same `name` so only one option in the group can be picked:
+- **`name` can repeat, `id` can't:** Unlike `id` (which must be unique for CSS, JS, `<label for>`, and ARIA), radio buttons share the same `name` so only one option in the group can be picked:
 
 ```html
 <label><input type="radio" name="plan" value="basic"> Basic</label>
@@ -788,7 +788,7 @@ Give every input a real label, group related choices together, link error messag
    </fieldset>
    ```
 3. **Use semantic input types and `autocomplete`** — `type="email"`, `type="tel"`, and `autocomplete="email"` improve mobile keyboards, autofill, and cognitive accessibility (see Q23).
-4. **Link inline errors programmatically** — Connect each field to its error message with `aria-describedby`, set `aria-invalid="true"`, and never rely on red color alone. Don't put static `role="alert"` on every field (multiple alerts interrupt each other); instead, use one live region or a focusable error summary on submit:
+4. **Link inline errors to their fields** — Connect each field to its error message with `aria-describedby`, set `aria-invalid="true"`, and never rely on red color alone. Don't put static `role="alert"` on every field (multiple alerts interrupt each other); instead, use one live region or a focusable error summary on submit:
    ```html
    <label for="email">Email</label>
    <input type="email" id="email" aria-describedby="email-error" aria-invalid="true">
@@ -916,7 +916,7 @@ Resource hints give the browser a heads-up about important connections and files
 |---|---|---|---|
 | `rel="preload"` | Forces early download of a **current-page** critical resource | High (current navigation) | Late-discovered LCP hero image, critical WOFF2 fonts (requires `as="..."` and `crossorigin` for fonts) |
 | `rel="modulepreload"` | Fetches, parses, and compiles an ES module (and optionally its dependencies) | High (current navigation) | Critical JS entry modules in SPAs |
-| `rel="prefetch"` | Speculatively fetches a resource for a **likely next navigation** | Lowest (idle time) | Next route's JS bundle or pagination page |
+| `rel="prefetch"` | Fetches a resource ahead of time for a **likely next navigation** | Lowest (idle time) | Next route's JS bundle or pagination page |
 | `rel="preconnect"` | Opens early DNS + TCP + TLS handshake to a third-party origin | Early setup | Critical third-party origins (font CDN, API host, image CDN) |
 | `rel="dns-prefetch"` | Resolves DNS only (cheaper than `preconnect`) | Low | Less-critical third-party domains or fallback for `preconnect` |
 
@@ -948,7 +948,7 @@ HTML and HTTP headers give you several built-in layers of defense against script
    <iframe src="https://widget.example.com" sandbox="allow-scripts allow-forms" title="Widget"></iframe>
    ```
    - **Watch out for:** Never combine `allow-scripts` and `allow-same-origin` on an untrusted same-origin iframe — the frame can simply remove its own `sandbox` attribute.
-   - **Preventing clickjacking:** To stop other sites from framing *your* site, send the `CSP frame-ancestors` HTTP response header (the modern replacement for `X-Frame-Options`; it does not work in `<meta>`).
+   - **Preventing clickjacking:** To stop other sites from framing *your* site, send the `CSP frame-ancestors` HTTP response header (the modern replacement for `X-Frame-Options`; it doesn't work in `<meta>`).
 4. **Subresource Integrity (SRI)** — Checks a cryptographic hash on third-party CDN scripts or stylesheets so the browser refuses to run them if the CDN was tampered with:
    ```html
    <script
@@ -1014,10 +1014,10 @@ HTML gives you built-in attributes — `lang`, `dir`, `<bdi>`, and `hreflang` �
 **Answer:**
 The **Critical Rendering Path (CRP)** is the pipeline the browser runs to turn raw HTML, CSS, and JavaScript bytes from the network into pixels painted on your screen.
 
-1. **Bytes → Characters** — Raw network bytes are decoded using `<meta charset>` (like UTF-8) or the HTTP `Content-Type` header.
+1. **Bytes → Characters** — The browser decodes raw network bytes using `<meta charset>` (like UTF-8) or the HTTP `Content-Type` header.
 2. **Characters → Tokens** — The HTML5 tokenizer splits characters into start/end tags, attributes, text, and comments, using spec-defined error recovery for broken HTML.
 3. **Tokens → Nodes → DOM** — Tokens become nodes in the DOM tree. At the same time, a **preload scanner** looks ahead in the HTML to start downloading `<link>`, `<script>`, and `<img>` assets early — which is why declaring critical resources in HTML (instead of injecting them late with JS) makes pages load faster.
-4. **CSS → CSSOM** — CSS is parsed into the CSS Object Model. CSS is **render-blocking**: the browser waits for the CSSOM before painting so users don't see a flash of unstyled content (**FOUC**).
+4. **CSS → CSSOM** — The browser parses CSS into the CSS Object Model. CSS is **render-blocking**: the browser waits for the CSSOM before painting so users don't see a flash of unstyled content (**FOUC**).
 5. **JS execution (bidirectional blocking):**
    - Classic `<script>` tags are **parser-blocking** because JS can change the DOM (`async`/`defer` prevent this — see Q17).
    - Scripts are also **blocked by pending CSSOM**: if a `<script>` comes after a `<link rel="stylesheet">`, the browser waits for the CSSOM first in case the script reads computed styles.
@@ -1073,7 +1073,7 @@ Web Components are built-in browser APIs that let you create your own reusable H
    customElements.define('user-card', UserCard);
    ```
 
-2. **Shadow DOM** — Attaches an encapsulated DOM subtree (`mode: 'open'` is reachable via `el.shadowRoot`; `'closed'` hides it). Component styles don't leak out, and page styles don't leak in (except inherited properties like `color`/`font-family` and CSS custom properties). *(See [CSS.md](CSS.md) Q47 for how Shadow DOM compares to CSS Modules and CSS-in-JS.)*
+2. **Shadow DOM** — Attaches an isolated DOM subtree (`mode: 'open'` is reachable via `el.shadowRoot`; `'closed'` hides it). Component styles don't leak out, and page styles don't leak in (except inherited properties like `color`/`font-family` and CSS custom properties). *(See [CSS.md](CSS.md) Q47 for how Shadow DOM compares to CSS Modules and CSS-in-JS.)*
 
 3. **HTML Templates & Slots** — `<template>` holds inert markup (parsed by the browser, not rendered until cloned via `tpl.content.cloneNode(true)`). `<slot>` projects light-DOM children into the shadow tree:
    ```html
@@ -1159,7 +1159,7 @@ They differ in *where* the HTML is built and *how* it's delivered to the browser
 
 | Strategy | What the server sends | Pros | Trade-offs |
 |---|---|---|---|
-| **CSR** (Client-Side Rendering) | Minimal HTML shell (`<div id="root"></div>`) + JS bundle | Cheap static hosting, fast subsequent navigations | Blank screen until JS downloads/runs; slower FCP/LCP; preload scanner can't discover images/text early |
+| **CSR** (Client-Side Rendering) | Minimal HTML shell (`<div id="root"></div>`) + JS bundle | Cheap static hosting, fast follow-up navigations | Blank screen until JS downloads/runs; slower FCP/LCP; preload scanner can't discover images/text early |
 | **SSR** (Server-Side Rendering) | Full HTML document rendered per request + JS for hydration | Immediate FCP/LCP, works for all crawlers & preload scanner | Slower TTFB (server must finish all data fetches before sending HTML); server compute cost |
 | **SSG / ISR** (Static / Incremental) | Pre-built HTML files served from CDN | Fastest TTFB + FCP/LCP | Stale data until rebuild/revalidation; not suited for highly personalized pages |
 | **Streaming SSR** | Sends `<head>` and shell immediately in chunks (HTTP/1.1 `Transfer-Encoding: chunked` or HTTP/2–3 streaming `DATA` frames), streaming slow sections as data resolves | Fast TTFB **and** fast FCP; browser starts parsing CSS/fonts immediately | Requires framework/runtime support; careful error/status-code handling once headers flush |

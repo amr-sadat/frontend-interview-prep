@@ -51,17 +51,17 @@ Concept, design, and practical OOP questions for frontend engineers — from the
 ### 🟢 Q1. What is Object-Oriented Programming (OOP), and what are its four pillars?
 
 **Answer:**
-Object-Oriented Programming organizes software around **objects** that bundle state (data) together with the behavior (methods) that operates on that state, built on four foundational pillars: **Encapsulation**, **Abstraction**, **Inheritance**, and **Polymorphism**.
+Object-Oriented Programming organizes code around **objects** that bundle data (state) with the methods (behavior) that work on it. It rests on four pillars: **Encapsulation**, **Abstraction**, **Inheritance**, and **Polymorphism**.
 
 1. **Encapsulation** — Bundle data and methods inside a unit and hide internal details behind a controlled public API (`private`, `protected`, `#field`).
 2. **Abstraction** — Expose *what* an object can do while hiding *how* it does it (interfaces, abstract classes).
 3. **Inheritance** — Reuse and specialize behavior by letting a child class extend a parent class (`extends`).
-4. **Polymorphism** — Treat different concrete types uniformly through a shared interface or base type, letting each type supply its own behavior.
+4. **Polymorphism** — Use different concrete types through the same interface or base class, letting each type run its own behavior.
 
 ```typescript
 // All four pillars in one example
 abstract class NotificationChannel {
-  // Abstraction: defines the contract without forcing one delivery mechanism
+  // Abstraction: defines the contract without locking in how messages are sent
   constructor(protected readonly recipient: string) {} // Encapsulation: protected state
 
   abstract send(message: string): void;
@@ -87,7 +87,7 @@ class SmsChannel extends NotificationChannel {
   }
 }
 
-// Polymorphic usage: caller does not care which channel it has
+// Polymorphic usage: caller doesn't care which channel it has
 const channels: NotificationChannel[] = [
   new EmailChannel("ada@example.com"),
   new SmsChannel("+15550100"),
@@ -95,14 +95,14 @@ const channels: NotificationChannel[] = [
 channels.forEach((channel) => channel.send("Your order has shipped!"));
 ```
 
-- **Frontend reality check:** In modern TypeScript/Angular/React apps, **Encapsulation**, **Abstraction**, and **Polymorphism** are used every day (services, interfaces, DI, strategies), while **Inheritance** is used sparingly in favor of composition (see Q11).
+- **Frontend reality check:** In modern TypeScript, Angular, and React apps, you use **Encapsulation**, **Abstraction**, and **Polymorphism** every day (services, interfaces, DI, strategies). You rarely use **Inheritance**, preferring composition instead (see Q11).
 
 ---
 
 ### 🟢 Q2. What is the difference between a class, an object, and a constructor?
 
 **Answer:**
-A **class** is a blueprint describing the properties and methods something should have, an **object (instance)** is a concrete copy created from that blueprint with its own independent state, and a **constructor** is the special method that runs automatically when `new` creates an instance to initialize it into a valid state.
+A **class** is a blueprint that defines properties and methods. An **object (instance)** is a concrete copy built from that blueprint with its own state, and a **constructor** is the special method that runs automatically with `new` to put that instance into a valid starting state.
 
 ```typescript
 class BankAccount {
@@ -138,7 +138,7 @@ alice.deposit(250);
 alice.getBalance(); // 1250 — bob is still 500
 ```
 
-- **Good constructor hygiene:** Keep constructors lightweight and synchronous — validate arguments and set up invariants, but avoid triggering network calls or heavy side effects inside a constructor (use a static `async` factory method instead; see Q9).
+- **Good constructor hygiene:** Keep constructors fast and synchronous. Validate arguments and set up your initial state, but don't trigger network calls or heavy side effects in a constructor — use a static `async` factory method instead (see Q9).
 - **Modern TS note:** Parameter properties (`constructor(private x: number)`) generate runtime JS and are rejected under TypeScript 5.8's `--erasableSyntaxOnly` (see `TypeScript.md` Q35). Declaring explicit class fields works everywhere.
 
 ---
@@ -146,7 +146,7 @@ alice.getBalance(); // 1250 — bob is still 500
 ### 🟢 Q3. What is encapsulation, and how do getters and setters protect state?
 
 **Answer:**
-**Encapsulation** protects an object's internal state from invalid direct mutations by keeping fields private and exposing controlled methods or `get`/`set` accessors that enforce **invariants** (rules that must always remain true).
+**Encapsulation** hides an object's internal fields and exposes controlled methods or `get`/`set` accessors instead. That stops outside code from putting the object into an invalid state and enforces **invariants** (rules that must always hold true).
 
 ```typescript
 class Temperature {
@@ -182,7 +182,7 @@ temp.celsius = -300; // RangeError!
 
 - **Why it matters:**
   - **Enforces invariants in one place:** no caller can accidentally put the object into an impossible state.
-  - **Safe refactoring:** you could switch `#celsius` internally to `#kelvin` without breaking a single caller.
+  - **Safe refactoring:** you can switch `#celsius` to `#kelvin` internally without breaking any callers.
   - **Watch out for reference leaks:** returning a private array directly (`get items() { return this.#items; }`) lets callers call `obj.items.push(...)` and bypass encapsulation! Return a copy (`[...this.#items]`) or `readonly T[]`.
 
 ---
@@ -190,7 +190,7 @@ temp.celsius = -300; // RangeError!
 ### 🟢 Q4. How do `public`, `private`, `protected`, `readonly`, and `#private` differ?
 
 **Answer:**
-Access modifiers control **who can read or mutate class members**, with one critical TypeScript catch: `public`, `private`, `protected`, and `readonly` are enforced **only at compile time**, whereas JavaScript's `#private` fields are enforced **at runtime** by the JS engine.
+Access modifiers control **who can read or change class members**. The big TypeScript catch is that `public`, `private`, `protected`, and `readonly` only exist **at compile time**, while JavaScript's `#private` fields are enforced **at runtime** by the JS engine.
 
 | Modifier | Same class | Subclass | Outside | Runtime enforced? |
 | --- | --- | --- | --- | --- |
@@ -223,18 +223,18 @@ const session = new AuthSession("u_1", "tok_live_123", 60_000);
 // (session as any)["#runtimeToken"] -> undefined (truly private!)
 ```
 
-- **Interview gotcha:** Remember that `#private` fields are **not** accessible in subclasses (there is no `#protected`), and `JSON.stringify` or object spread `{ ...instance }` will silently ignore `#private` fields. (See `JavaScript.md` for `#private` runtime details.)
+- **Interview gotcha:** `#private` fields aren't accessible in subclasses (there's no `#protected`), and `JSON.stringify` or object spread `{ ...instance }` silently skips them. (See `JavaScript.md` for `#private` runtime details.)
 
 ---
 
 ### 🟢 Q5. What is abstraction, and how does it differ from encapsulation?
 
 **Answer:**
-**Abstraction** is about **designing a simple, high-level contract** ("*what* an object does, hiding unnecessary complexity"), whereas **encapsulation** is about **data hiding and access control** ("*how* the internal state is protected from direct tampering").
+**Abstraction** is about **exposing a simple, high-level contract** (*what* an object does, hiding the complex details). **Encapsulation** is about **hiding and protecting internal state** (*how* the data is stored and guarded from direct tampering).
 
 | Dimension | Abstraction | Encapsulation |
 | --- | --- | --- |
-| Primary goal | Reduce cognitive complexity for callers | Protect internal state & enforce invariants |
+| Primary goal | Keep things simple for callers | Protect internal state & enforce invariants |
 | Focus | External contract (*what* it does) | Internal implementation (*how* it's stored & guarded) |
 | TypeScript tools | `interface`, `abstract class`, public method signatures | `private`, `protected`, `#field`, closures, getters/setters |
 | Analogy | A car's steering wheel & pedals | Locking the engine under the hood so drivers can't poke pistons |
@@ -269,14 +269,14 @@ class StripeGateway implements PaymentGateway {
 }
 ```
 
-- **How they work together:** Encapsulation is often the *mechanism* that makes an abstraction safe — hiding the messy internals so callers can only interact through the clean abstract interface.
+- **How they work together:** Encapsulation is usually what keeps an abstraction safe — it hides the messy internals so callers can only go through the clean interface.
 
 ---
 
 ### 🟢 Q6. What is the difference between an `interface` and an `abstract class`?
 
 **Answer:**
-An **`interface`** is a pure compile-time contract with zero runtime output (and a class can implement many), whereas an **`abstract class`** compiles to a real JavaScript class that can hold shared state, constructors, and concrete helper methods (but a class can only extend one).
+An **`interface`** is a pure compile-time contract with zero runtime output, and a class can implement as many as it needs. An **`abstract class`** compiles to a real JavaScript class that can hold shared state, constructors, and helper methods, but a class can only extend one.
 
 | Feature | `interface` | `abstract class` |
 | --- | --- | --- |
@@ -351,18 +351,18 @@ const logger = new TimestampLogger("API");
 logger.log("Started"); // "2026-12-17T13:00:00.000Z [API] Started"
 ```
 
-- **Why `override` + `noImplicitOverride: true` is a must-know in TypeScript:** if a teammate renames `Logger.log` to `Logger.write`, without `override` your subclass method silently becomes an unused method instead of overriding anything. With `override`, TypeScript catches the mismatch immediately at compile time.
-- **Constructor rule:** in JavaScript/TypeScript, a derived class constructor **must** call `super(...)` before touching `this`, because the parent constructor is what allocates and initializes the instance.
+- **Why `override` + `noImplicitOverride: true` matters:** if a teammate renames `Logger.log` to `Logger.write`, your subclass method silently stops overriding anything and turns into dead code. With `override`, TypeScript catches the mismatch right away at compile time.
+- **Constructor rule:** in JS/TS, a subclass constructor **must** call `super(...)` before touching `this`, because the parent constructor creates and sets up the instance.
 
 ---
 
 ### 🟢 Q8. What is polymorphism, and what types exist in TypeScript?
 
 **Answer:**
-**Polymorphism** ("many forms") lets a single piece of code work uniformly with values of different types. In TypeScript OOP, three main kinds show up in interviews:
+**Polymorphism** ("many forms") lets the same code work with different types without knowing their exact details. In TypeScript OOP, three kinds come up in interviews:
 
-1. **Subtype (Runtime) Polymorphism** — Different subclasses or interface implementations override the same method; the right implementation is chosen at runtime via dynamic dispatch.
-2. **Parametric Polymorphism (Generics)** — One function or class works across arbitrary types `<T>` while preserving type safety.
+1. **Subtype (Runtime) Polymorphism** — Different subclasses or implementations define the same method, and JS picks the right one at runtime (dynamic dispatch).
+2. **Parametric Polymorphism (Generics)** — One function or class works with any type `<T>` while keeping type safety.
 3. **Ad-hoc Polymorphism (Overloading)** — One function name accepts multiple distinct parameter/return signatures.
 
 ```typescript
@@ -400,14 +400,14 @@ function format(value: Date | number, decimals = 2): string {
 }
 ```
 
-- **Why polymorphism matters:** it eliminates sprawling `if (type === 'A') ... else if (type === 'B') ...` chains across your codebase and lets you add new behaviors without modifying existing callers (Open/Closed Principle).
+- **Why it matters:** it replaces long `if (type === 'A') ... else if (type === 'B') ...` chains and lets you add new behaviors without editing existing callers (Open/Closed Principle).
 
 ---
 
 ### 🟢 Q9. What is the difference between `static` and instance members?
 
 **Answer:**
-**Instance members** live on each object created with `new` (or on `Class.prototype`) and have access to `this` as that specific object, whereas **`static` members** belong to the **class constructor itself** — shared across all instances and accessed as `ClassName.member`.
+**Instance members** live on each object created with `new` (or on `Class.prototype`), where `this` points to that specific object. **`static` members** belong to the **class itself** — shared across all instances and accessed as `ClassName.member`.
 
 ```typescript
 class User {
@@ -449,7 +449,7 @@ User.getTotalCreated(); // 1
 ```
 
 - **Best uses for `static`:**
-  - **Named factory methods** (`User.fromJSON(dto)`, `Money.fromCents(500)`, `Connection.connect()` for `async` construction since constructors cannot be `async`).
+  - **Named factory methods** (`User.fromJSON(dto)`, `Money.fromCents(500)`, `Connection.connect()` for `async` construction since constructors can't be `async`).
   - **Class constants** and pure helpers tightly tied to the class.
 - **When to avoid `static`:** avoid storing mutable global state or hardcoding `ApiService.fetch()` static calls inside business logic — static calls can't easily be swapped or mocked via Dependency Injection.
 
@@ -458,7 +458,7 @@ User.getTotalCreated(); // 1
 ### 🟢 Q10. What is the difference between coupling and cohesion?
 
 **Answer:**
-**Cohesion** measures how tightly related the responsibilities *inside* a single class or module are (you want **high cohesion**), while **coupling** measures how heavily separate classes or modules depend on each other's internals (you want **loose coupling**).
+**Cohesion** is how closely related the things *inside* a single class or module are — you want **high cohesion**. **Coupling** is how tightly separate classes depend on each other's internals — you want **loose coupling**.
 
 - **High cohesion (good):** everything inside `CartPricingService` exists to calculate cart totals, taxes, and discounts.
 - **Low cohesion (bad):** a `Utils` or `UserManager` class that handles auth tokens, date formatting, email templates, and CSV exports.
@@ -498,10 +498,10 @@ class OrderService {
 ### 🟡 Q11. Why do engineers say "favor composition over inheritance"?
 
 **Answer:**
-Inheritance locks classes into a rigid, compile-time **"is-a"** hierarchy that tightly couples subclasses to parent internals, whereas **composition** builds behavior by combining small, swappable **"has-a"** collaborators that can even change at runtime.
+Inheritance locks classes into a rigid **"is-a"** hierarchy that ties subclasses to their parent's internals. **Composition** builds behavior by plugging together small, swappable **"has-a"** parts that you can even change at runtime.
 
 ```typescript
-// ❌ Inheritance leads to combinatorial explosion:
+// ❌ Inheritance leads to a class explosion:
 // AuthHttpClient, CachedHttpClient, RetryHttpClient, AuthCachedRetryHttpClient...
 
 // ✅ Composition: inject small, independent behaviors
@@ -536,14 +536,14 @@ class UserService {
 ```
 
 - **Why composition wins in frontend apps:**
-  - **No class explosion:** 3 orthogonal features (logging, caching, retries) take 3 small classes instead of `2^3 = 8` subclasses.
+  - **No class explosion:** 3 independent features (logging, caching, retries) take 3 small classes instead of `2^3 = 8` subclasses.
   - **Runtime flexibility:** swap a `MemoryCache` for a `LocalStorageCache` or a mock in tests without changing `UserService`.
   - **Matches modern frameworks:** Angular components compose injected services and host directives (`hostDirectives`); React composes hooks and child components — neither encourages deep component inheritance.
 - **Deep-inheritance pitfalls to watch for:**
   - **Fragile Base Class Problem:** an internal tweak to a parent method (e.g., `addAll()` calling `this.add()`) can silently double-count or break subclasses that overrode `add()`.
   - **Gorilla-Banana & LSP traps:** inheriting one helper pulls in the entire ancestor chain and often forces `"Not supported"` overrides when a subclass doesn't truly fit (see Q15).
-  - **The Diamond Problem:** in multiple-inheritance languages, two parents overriding the same ancestor method create ambiguity. JS/TS avoids this with **single `extends`** plus **multiple `implements`** (interfaces have no runtime implementation), leaving horizontal reuse to composition.
-- **When inheritance IS appropriate:** small, shallow (1–2 levels), genuinely stable **"is-a"** hierarchies where the base class owns a fixed skeleton (e.g., custom `Error` subclasses like `HttpError extends Error`, or a tiny Template Method base class).
+  - **The Diamond Problem:** in languages with multiple inheritance, two parents overriding the same ancestor method create a conflict. JS/TS avoids this by allowing only one `extends` plus multiple `implements` (interfaces have no runtime code), leaving shared behavior to composition.
+- **When inheritance makes sense:** small, shallow (1–2 levels), stable **"is-a"** hierarchies where the base class owns a fixed skeleton — like custom `Error` subclasses (`HttpError extends Error`) or a tiny Template Method base class.
 - **See also:** `JavaScript.md` for how JavaScript's prototype delegation (`[[Prototype]]`) works under the hood and why detached class methods lose `this` in callbacks.
 
 ---
@@ -551,7 +551,7 @@ class UserService {
 ### 🟡 Q12. What is the subclass initialization order trap in JavaScript/TypeScript?
 
 **Answer:**
-When a subclass extends a parent class, **the parent constructor finishes running *before* the subclass's class field initializers execute** — so if a parent constructor calls an overridden method that reads a subclass field, that field is still `undefined`!
+When a subclass extends a parent class, **the parent constructor finishes *before* the subclass's field initializers run**. If the parent constructor calls an overridden method that reads a subclass field, that field is still `undefined`.
 
 ```typescript
 class BaseComponent {
@@ -596,7 +596,7 @@ new ProfileComponent();
 ### 🟡 Q13. How do structural typing and `instanceof` affect OOP in TypeScript?
 
 **Answer:**
-TypeScript is **structurally typed** ("if two classes have the same public shape, they are compatible"), whereas `instanceof` is a **runtime prototype-chain check** — and the mismatch between them creates several classic interview traps.
+TypeScript is **structurally typed** (if two classes have the same public shape, they're compatible), while `instanceof` checks the **runtime prototype chain**. That mismatch causes a few classic interview traps.
 
 #### 1. Structural compatibility between unrelated classes
 ```typescript
@@ -694,7 +694,7 @@ class UserRegistrationService {
 ### 🟡 Q15. Explain the Liskov Substitution Principle (LSP) with real-world violations.
 
 **Answer:**
-**LSP** states that if code works with a base type `T`, you must be able to substitute **any subtype `S`** without breaking behavior, assumptions, or throwing unexpected errors. Type-signature compatibility is not enough — **behavioral** compatibility is what counts.
+**LSP** says that if code works with a base type `T`, you should be able to drop in **any subtype `S`** without breaking behavior or throwing unexpected errors. Matching the type signature isn't enough — **behavior** has to match too.
 
 #### Real-world violation: `ReadOnlyDocument extends Document`
 ```typescript
@@ -751,7 +751,7 @@ function saveAll(docs: WritableDocument[]): void {
 ### 🟡 Q16. What are Dependency Injection (DI) and Inversion of Control (IoC)?
 
 **Answer:**
-**Inversion of Control (IoC)** is the broad principle where a framework or caller controls object creation and flow instead of the class doing it itself; **Dependency Injection (DI)** is the primary OOP technique for achieving IoC — **passing dependencies in** (usually via the constructor) rather than constructing them inside the class with `new`.
+**Inversion of Control (IoC)** is the broader idea of letting a framework or caller control object creation and flow instead of the class doing it itself. **Dependency Injection (DI)** is the main way to do that in OOP: you **pass dependencies in** (usually through the constructor) instead of creating them inside the class with `new`.
 
 ```typescript
 interface AnalyticsClient {
@@ -785,15 +785,15 @@ const testCheckout = new CheckoutService({
 testCheckout.completeOrder("ord_1");
 ```
 
-- **How Angular's DI system applies this:** you define an `InjectionToken<AnalyticsClient>` (or an `abstract class AnalyticsClient`), register `{ provide: AnalyticsClient, useClass: SegmentAnalytics }` in `app.config.ts`, and request it via `inject(AnalyticsClient)` — achieving **Dependency Inversion (DIP)** with zero manual plumbing.
-- **Constructor vs Setter vs Method injection:** prefer **constructor injection** for required dependencies (guarantees a valid object from line 1), and method/optional parameters only for truly optional per-call collaborators.
+- **How Angular's DI applies this:** define an `InjectionToken<AnalyticsClient>` (or an `abstract class AnalyticsClient`), register `{ provide: AnalyticsClient, useClass: SegmentAnalytics }` in `app.config.ts`, and pull it in with `inject(AnalyticsClient)`. You get **Dependency Inversion (DIP)** with zero manual wiring.
+- **Constructor vs Setter vs Method injection:** use **constructor injection** for required dependencies so the object is valid from line 1. Save method or optional parameters for things that are genuinely optional per call.
 
 ---
 
 ### 🟡 Q17. When should you use Factory, Abstract Factory, and Builder patterns?
 
 **Answer:**
-All three are **Creational patterns** that decouple *how* objects are constructed from *where* they are used — each solves a different construction problem.
+All three are **Creational patterns** that separate *how* objects are built from *where* they're used. Each solves a different setup problem:
 
 | Pattern | Problem it solves | Frontend example |
 | --- | --- | --- |
@@ -1000,7 +1000,7 @@ class ProfilePageFacade {
 ### 🟡 Q19. How do Strategy and State patterns differ?
 
 **Answer:**
-Structurally, **Strategy** and **State** look almost identical (a context delegates work to a composed object behind an interface), but their **intent and ownership of transitions** are completely different:
+In code, **Strategy** and **State** look almost identical — both delegate work to a swapped-in object behind an interface. The difference is **intent and who controls transitions**:
 
 - **Strategy:** the **caller chooses** an interchangeable algorithm up front (sorting strategy, pricing strategy, auth provider). Strategies don't know about each other and don't swap themselves.
 - **State:** an object's behavior changes automatically based on its **internal lifecycle state**, and the states (or context) manage **valid transitions** (`Draft → Submitted → Shipped`).
@@ -1056,14 +1056,14 @@ class ShippedState implements OrderState {
 }
 ```
 
-- **Modern TypeScript note:** for pure data-driven UI flows (like a checkout form), a **discriminated union + reducer** often models states more concisely than separate classes. The OOP State pattern shines when each state carries substantial polymorphic behavior.
+- **Modern TypeScript note:** for data-driven UI flows (like a checkout form), a **discriminated union + reducer** is usually cleaner than separate classes. The OOP State pattern shines when each state has a lot of its own behavior.
 
 ---
 
 ### 🟡 Q20. How do you implement the Observer pattern, and how does it compare to Pub/Sub and RxJS?
 
 **Answer:**
-The **Observer pattern** defines a one-to-many dependency where a subject maintains a list of subscribers and notifies them whenever state changes — forming the conceptual foundation of DOM events, RxJS `Subject`, and reactive signals.
+In the **Observer pattern**, a subject keeps a list of subscribers and notifies all of them whenever something changes. It's the core idea behind DOM events, RxJS `Subject`, and reactive signals.
 
 ```typescript
 interface Observer<T> {
@@ -1134,7 +1134,7 @@ export class HeaderComponent {
 }
 ```
 
-- **Why `asObservable()`:** components can listen but cannot call `next()`. Only the service decides when events happen.
+- **Why `asObservable()`:** components can listen, but they can't call `next()`. Only the service decides when events happen.
 - **`takeUntilDestroyed()`** must be called in an injection context (constructor or field initializer). Outside one, pass a `DestroyRef`: `takeUntilDestroyed(this.destroyRef)`.
 
 #### Observer vs Pub/Sub vs RxJS
@@ -1151,7 +1151,7 @@ export class HeaderComponent {
 ### 🔴 Q21. Why is Singleton often considered an anti-pattern, and what replaces it?
 
 **Answer:**
-The classic GoF **Singleton** (`MyService.getInstance()`) solves a simple problem ("only one instance") by introducing **global mutable state** and **hidden dependencies**, which severely hurts testability, modularity, and even **SSR security**.
+The classic GoF **Singleton** (`MyService.getInstance()`) solves a simple problem ("only one instance") by adding **global mutable state** and **hidden dependencies**. That hurts testing, modularity, and even **SSR security**.
 
 ```typescript
 // ❌ Classic Singleton anti-pattern
@@ -1166,7 +1166,7 @@ class CartStore {
 }
 
 class CheckoutController {
-  // Hidden dependency! Caller cannot tell CheckoutController touches CartStore,
+  // Hidden dependency! Caller can't tell CheckoutController touches CartStore,
   // and tests bleed state into each other unless manually reset.
   checkout() {
     const items = CartStore.getInstance().items;
@@ -1191,7 +1191,7 @@ Keep the class normal (no `getInstance()`), inject it through constructors, and 
 ### 🔴 Q22. How do Command and Memento patterns power undo/redo in frontend apps?
 
 **Answer:**
-Rich interactive apps (design tools, text editors, Kanban boards) implement undo/redo using **Command** (encapsulating each user action as an object with `execute()` and `undo()`) and/or **Memento** (capturing opaque state snapshots so an object can restore itself without exposing its private fields).
+Apps like design tools, text editors, and Kanban boards usually build undo/redo with **Command** (wrapping each user action in an object with `execute()` and `undo()`), **Memento** (saving opaque state snapshots so an object can restore itself without exposing private fields), or both.
 
 ```typescript
 interface Command {
@@ -1245,9 +1245,8 @@ class HistoryStack {
 
 #### Memento: snapshot private state without exposing it
 ```typescript
-// TypeScript has no C++ `friend` classes, so keeping snapshot data in a
-// module-private WeakMap ensures outside callers truly cannot read or mutate
-// a memento's state, while TextEditor in the same module can restore from it.
+// TypeScript has no `friend` classes, so a module-private WeakMap keeps
+// snapshot data hidden from outside callers while TextEditor can still read it.
 const mementoState = new WeakMap<
   EditorMemento,
   { readonly text: string; readonly cursor: number }
@@ -1297,15 +1296,15 @@ editor.restore(history.pop()!); // back to "Hello"
 ```
 
 - **Command vs Memento trade-off:**
-  - **Command (deltas):** very memory-efficient (stores only `dx, dy` instead of the whole canvas), supports macro recording and syncing operations over WebSockets, but every command needs an accurate inverse `undo()`.
-  - **Memento (snapshots):** trivially restores complex/irreversible mutations (e.g., "apply blur filter"), but full snapshots consume memory unless capped or backed by structural sharing (like Immer patches). Many real editors combine both!
+  - **Command (deltas):** uses very little memory (stores only `dx, dy` instead of the whole canvas) and works well for macros or WebSocket sync, but every command needs an exact `undo()` inverse.
+  - **Memento (snapshots):** makes it easy to undo complex or one-way changes (like applying a blur filter), but full snapshots eat up memory unless you cap history or use structural sharing (like Immer patches). Many real editors combine both.
 
 ---
 
 ### 🔴 Q23. How do you spot and fix classic OOP anti-patterns in code reviews?
 
 **Answer:**
-Strong senior engineers recognize OOP **code smells** early — before they turn into unmaintainable rewrites:
+Spot these classic OOP **code smells** early in code reviews before they turn into painful rewrites:
 
 | Anti-pattern / Smell | What it looks like | How to refactor it |
 | --- | --- | --- |
@@ -1313,20 +1312,20 @@ Strong senior engineers recognize OOP **code smells** early — before they turn
 | **Anemic Domain Model** | Classes with only dumb getters/setters while all business rules scatter across 10 external `*Helper` files | Move invariants and behavior onto the domain class ("Tell, Don't Ask") |
 | **Primitive Obsession** | Passing `string` for `userId`, `email`, `currency`, and `number` for cents/dollars interchangeably | Introduce Value Objects (`Money`, `Email`) or TS branded types |
 | **Refused Bequest** | Subclass overrides parent methods to throw `"Unsupported"` or do nothing | Break inheritance (LSP); extract smaller interfaces + compose |
-| **Speculative Generality** | `AbstractPaymentFactoryProviderImpl` when there is only one payment provider and zero plans for a second | YAGNI — start with a simple concrete class or interface; extract patterns when the 2nd/3rd real variation arrives |
+| **Speculative Generality** | `AbstractPaymentFactoryProviderImpl` when there's only one payment provider and zero plans for a second | YAGNI — start with a simple concrete class or interface; extract patterns when the 2nd/3rd real variation arrives |
 | **Feature Envy** | Method on Class A constantly reads 5 getters from Class B to compute a result | Move the method onto Class B where the data lives |
 
-- **Interview takeaway:** knowing **when NOT to add an abstraction** (avoiding Speculative Generality) is just as important at senior level as knowing every GoF pattern.
+- **Interview takeaway:** knowing **when not to add an abstraction** (avoiding Speculative Generality) matters just as much as knowing every GoF pattern.
 
 ---
 
 ### 🔴 Q24. How do you reconcile stateful OOP domain models with immutable UI state?
 
 **Answer:**
-Traditional OOP mutates encapsulated state in place (`cart.addItem(sku)`), whereas modern reactive UIs (React, Redux, Angular `OnPush` / Signals) rely on **immutable references** to detect changes cleanly. Trying to mutate a class instance directly inside UI state causes stale renders, broken memoization, and unserializable DevTools state.
+Classic OOP mutates internal state in place (`cart.addItem(sku)`), while reactive UIs (React, Redux, Angular `OnPush` / Signals) rely on **new immutable references** to spot changes. Mutating a class instance directly inside UI state leads to stale renders, broken memoization, and DevTools state that won't serialize.
 
 #### The hybrid architecture that works in production
-1. **Keep the UI store / Signals immutable and serializable:** store plain data snapshots (DTOs / Value records) in React state, Redux, or NgRx so change detection, time-travel debugging, and SSR hydration stay effortless.
+1. **Keep the UI store / Signals immutable and serializable:** store plain data snapshots (DTOs or value records) in React state, Redux, or NgRx so change detection, time-travel debugging, and SSR hydration just work.
 2. **Use OOP at the Domain & Service boundaries:**
    - **Immutable Value Objects / Rich Domain Models** whose methods return new instances (`cart.withItem(item)`), OR
    - **Stateful OOP Service / Store Facade** that encapsulates mutations internally and emits **fresh immutable snapshots** to the UI via Signals or `BehaviorSubject`.
@@ -1374,7 +1373,7 @@ class CartStore {
 ### 🔴 Q25. How do OOP and Functional Programming (FP) compare, and how do you combine them?
 
 **Answer:**
-**OOP** organizes code around **nouns** (encapsulated objects combining state and behavior) and excels at adding new **types** polymorphically; **FP** organizes code around **verbs** (pure functions transforming immutable data) and excels at adding new **operations** cleanly.
+**OOP** organizes code around **nouns** (objects that bundle state and behavior) and makes it easy to add new **types**. **FP** organizes code around **verbs** (pure functions transforming immutable data) and makes it easy to add new **operations**.
 
 | Dimension | Object-Oriented Programming (OOP) | Functional Programming (FP) |
 | --- | --- | --- |
@@ -1428,16 +1427,16 @@ export class SearchService {
 
 - **Why split it this way:** `toActiveProductSummaries` is a pure function, so you can unit-test it with plain arrays and no `TestBed`. The class only handles what classes are good at: dependency injection and talking to the outside world.
 
-- **Senior principle:** OOP and FP are not rivals in TypeScript — use **OOP in the large** (architectural boundaries, DI services, plugins, lifecycles) and **FP in the small** (pure calculations, immutable state updates, UI projections).
+- **Rule of thumb:** OOP and FP aren't rivals in TypeScript. Use **OOP in the large** (service boundaries, DI, plugins, lifecycles) and **FP in the small** (pure calculations, immutable state updates, UI transforms).
 
 ---
 
 ### 🔴 Q26. When are classes a bad choice in modern frontend applications?
 
 **Answer:**
-Classes are great for stateful services, custom errors, and domain entities, but forcing classes everywhere in frontend JavaScript/TypeScript creates real performance, ergonomics, and bundler problems:
+Classes work well for stateful services, custom errors, and domain entities, but forcing them everywhere in frontend JS/TS causes real bundle-size and ergonomics headaches:
 
-1. **Worse tree-shaking:** bundlers (esbuild, Rollup, webpack) remove unused *exports*, but they generally can't remove unused *methods* from a class that is used. A "utility class" with 30 static methods usually ships most or all of them even if you call one. Standalone exported functions tree-shake cleanly.
+1. **Worse tree-shaking:** bundlers (esbuild, Rollup, webpack) drop unused *exports*, but usually can't strip unused *methods* from a class that's imported. A "utility class" with 30 static methods ships almost all of them even if you only call one, while standalone exported functions tree-shake cleanly.
 2. **Serialization friction:** `JSON.stringify`, `structuredClone`, `postMessage` (Web Workers), SSR hydration, and Redux DevTools strip prototypes and `#private` fields, turning class instances back into plain objects (see Q27).
 3. **React & Signals ergonomics:** mutating a class instance in place keeps the same reference, so change detection that compares references misses it (see Q24 for the fix).
 4. **Unnecessary boilerplate for pure data/logic:** wrapping stateless helpers (`DateUtils`, `MathHelper`) in a class adds noise with zero encapsulation benefit.
@@ -1512,12 +1511,12 @@ user.getFullName(); // Works!
 ### 🔴 Q28. How do you approach an Object-Oriented Design (OOD / LLD) interview question?
 
 **Answer:**
-Senior interviews often ask open-ended Low-Level Design prompts (*"Design a notification system"*, *"Design a plugin-based form validator"*, *"Design a rate-limited cache"*). Jumping straight into classes is the #1 mistake — follow a structured 5-step process:
+Interviews often include open-ended Low-Level Design prompts like *"Design a notification system"*, *"Design a plugin-based form validator"*, or *"Design a rate-limited cache"*. Jumping straight into writing classes is the #1 mistake — use a 5-step approach instead:
 
-1. **Clarify scope & constraints (2–3 min):** What are the core use cases? Sync or async? Browser-only or SSR? Expected scale & extensibility points?
-2. **Identify core domain entities & invariants:** Name the key nouns, their state, and rules that must never be violated.
+1. **Clarify scope & constraints (2–3 min):** What are the core use cases? Sync or async? Browser-only or SSR? Where does it need to be extensible?
+2. **Identify core entities & invariants:** Name the main nouns, their state, and the rules that must never break.
 3. **Define clean interfaces & boundaries first:** Apply **ISP** and **DIP** — draw contracts between components before writing implementations.
-4. **Choose relationships & patterns intentionally:** Default to **composition**; only introduce a pattern (Strategy, Observer, Decorator, State) when it directly solves a stated requirement — explain *why*.
+4. **Pick relationships & patterns on purpose:** Default to **composition**. Only reach for a pattern (Strategy, Observer, Decorator, State) when it directly solves a requirement, and explain *why*.
 5. **Walk through edge cases & extensibility:** Error handling, retries, memory cleanup/unsubscribe, testability, and how adding a new requirement stays Open/Closed.
 
 #### Mini walkthrough: Extensible Frontend Notification System
@@ -1554,7 +1553,7 @@ class ErrorTelemetryChannel implements DeliveryChannel {
   }
 }
 
-// Orchestrator: composition + fault isolation across channels
+// Dispatcher: composes channels and isolates failures
 class NotificationDispatcher {
   constructor(private readonly channels: readonly DeliveryChannel[]) {}
 
