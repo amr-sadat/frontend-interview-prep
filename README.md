@@ -39,6 +39,7 @@ Each topic contains:
 | [OOP](OOP.md) | 🚧 In progress | 28 |
 | [SOLID Principles](SOLID.md) | 🚧 In progress | 22 |
 | [Angular](Angular.md) | 🚧 In progress | 46 |
+| [State Management](State-Management.md) | 🚧 In progress | 26 |
 
 ## How to Use
 
